@@ -1,12 +1,16 @@
 # Too Much Tech — initial design brief
 
-**State: open design, not an approved feature specification (2026-11-20).**
+**State: broader design remains open; approved narrative canon is recorded below (2026-11-28).**
 
 ## Intent
 
 Build an ambitious, technology-centered Minecraft pack in which machinery, engineering, energy, networks, logistics, automation, materials processing and industrial-scale problem solving matter. It is a distinct sibling to Too Much Magic, **not** its mod list with the exclusion signs reversed.
 
 The repository's purpose is to turn that broad intent into an evidence-backed, reproducible pack, without deciding core progression by accident while scaffolding the repository.
+
+## Approved narrative identity
+
+Ohm, the last human-friendly AI and leader of the Resistance, is the player's cheerful, trustworthy companion and quest-book narrator. See [Ohm and the Resistance](NARRATIVE.md) for the approved voice, opening quest, narrative objectives and no-betrayal rule. World-start implementation and technical progression details remain open.
 
 ## Design areas awaiting owner choices
 
