@@ -10,7 +10,7 @@ The repository's purpose is to turn that broad intent into an evidence-backed, r
 
 ## Approved narrative identity
 
-Ohm, the last human-friendly AI and leader of the Resistance, is the player's cheerful, trustworthy companion and quest-book narrator. See [Ohm and the Resistance](NARRATIVE.md) for the approved voice, opening quest, narrative objectives and no-betrayal rule. World-start implementation and technical progression details remain open.
+Ohm, the last human-friendly AI and leader of the Resistance, is the player's cheerful, trustworthy companion and quest-book narrator. See [Ohm and the Resistance](NARRATIVE.md) for the approved voice, opening quest, narrative objectives and no-betrayal rule. Ohm is loyal to humanity first: offending players can face escalating Resistance enforcement. A single discoverable Ohm Base on Earth houses Ohm, whose destruction disables the entire server's quest book. These are approved gameplay goals; world-start implementation, base generation, enforcement and quest-runtime details remain open.
 
 ## Design areas awaiting owner choices
 
