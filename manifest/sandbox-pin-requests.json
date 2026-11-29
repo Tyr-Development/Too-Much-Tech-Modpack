@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "mods": [
+    {
+      "id": "lost-cities",
+      "name": "The Lost Cities",
+      "project_id": "8VDCUS3b",
+      "version_id": "sb2ATJ1y",
+      "version": "1.21-8.4.8",
+      "slug": "the-lost-cities",
+      "release_channel": "release"
+    },
+    {
+      "id": "in-control",
+      "name": "In Control!",
+      "project_id": "KpICtuVx",
+      "version_id": "22Tx0R5U",
+      "version": "1.21-10.3.1",
+      "slug": "in-control",
+      "release_channel": "beta"
+    }
+  ]
+}

@@ -4075,6 +4075,42 @@
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
       "selection_state": "targeted"
+    },
+    {
+      "id": "lost-cities",
+      "name": "The Lost Cities",
+      "status": "pinned",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "category": "world-and-spawns",
+      "project_url": "https://modrinth.com/mod/the-lost-cities",
+      "survey_version": "1.21-8.4.8",
+      "release_channel": "release",
+      "provider_project_id": "8VDCUS3b",
+      "provider_version_id": "sb2ATJ1y",
+      "packwiz_installed": true,
+      "selection_source": "Owner 2026-11-28: install both; temporary Overworld start; Eden free of modded generated structures.",
+      "notes": "Exact provider metadata and declared required dependency closure validated by GitHub Actions run 46227866981. Packwiz pinned; JAR download and runtime QA not run. Do not activate city or special spawn rules globally.",
+      "version": "1.21-8.4.8",
+      "packwiz_file": "mods/lost-cities.pw.toml"
+    },
+    {
+      "id": "in-control",
+      "name": "In Control!",
+      "status": "pinned",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "category": "world-and-spawns",
+      "project_url": "https://modrinth.com/mod/in-control",
+      "survey_version": "1.21-10.3.1",
+      "release_channel": "beta",
+      "provider_project_id": "KpICtuVx",
+      "provider_version_id": "22Tx0R5U",
+      "packwiz_installed": true,
+      "selection_source": "Owner 2026-11-28: install both; temporary Overworld start; Eden free of modded generated structures.",
+      "notes": "Exact provider metadata and declared required dependency closure validated by GitHub Actions run 46227866981. Packwiz pinned; JAR download and runtime QA not run. Do not activate city or special spawn rules globally.",
+      "version": "1.21-10.3.1",
+      "packwiz_file": "mods/in-control.pw.toml"
     }
   ],
   "target_intake": {

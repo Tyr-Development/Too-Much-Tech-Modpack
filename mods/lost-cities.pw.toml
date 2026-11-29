@@ -1,0 +1,12 @@
+name = "The Lost Cities"
+filename = "lostcities-1.21-8.4.8.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/8VDCUS3b/versions/sb2ATJ1y/lostcities-1.21-8.4.8.jar"
+hash-format = "sha1"
+hash = "6f33bd8938b02ff9550eb8ebae73d0710876dc58"
+
+[update.modrinth]
+mod-id = "8VDCUS3b"
+version = "sb2ATJ1y"

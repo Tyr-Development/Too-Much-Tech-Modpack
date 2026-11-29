@@ -1,1 +1,11 @@
 hash-format = "sha256"
+
+[[files]]
+file = "mods/lost-cities.pw.toml"
+hash = "911a6e4ca1427938af73360be41d60e9be7a73756f56ef331e8fc6756cea0d12"
+metafile = true
+
+[[files]]
+file = "mods/in-control.pw.toml"
+hash = "d527e85fde6f4227e3893158583d4f5a3eba320ba4b555ea9013746f2171ad67"
+metafile = true
