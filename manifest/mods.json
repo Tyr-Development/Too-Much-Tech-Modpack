@@ -999,17 +999,25 @@
       "notes": "Forward port of Embers Rekindled to 1.21.1 NeoForge; dwarven magitech foundry, ember extraction, pipes, processing, alchemy and automation; advertises Create and Sable support. RECOMMENDED but user asked whether to include; NOT owner-selected yet. Another separate port Embers Reborn exists, likely same underlying registry/mod ID. Verify actual port identity, dependencies and compatibility before deciding.",
       "selection_conflict_group": "embers-implementation",
       "category": "magitech-research",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
       "priority": "owner_optional_magitech",
       "survey_date": "2026-11-20",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "Provider advertises NeoForge 1.21.1; not hash-pinned, licensed/dependency-closed, assembled, or game-tested",
       "selection_source": "owner 2026-11-20: 'Sounds good' approving both Embers and Botania as optional engineering-first inclusions",
       "goal_phase": "optional-engineering-track",
       "selection_gate": "Verify exact MC 1.21.1 NeoForge artifact, mod identity, deps/license and combined runtime before pin. Magic-themed industrial engineering must not gate conventional technology.",
-      "target_version_policy": "research version only; hash/metadata, dependency closure, license, and runtime QA before packwiz pin"
+      "target_version_policy": "research version only; hash/metadata, dependency closure, license, and runtime QA before packwiz pin",
+      "packwiz_file": "mods/embers-re-ignited.pw.toml",
+      "version": "1.21.1-1.5.9",
+      "provider_project_id": "8znVCTxA",
+      "provider_version_id": "2r51o0lC",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "embers-reborn",
@@ -1518,7 +1526,7 @@
     {
       "id": "mekanism",
       "name": "Mekanism",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/mekanism",
       "category": "tech",
       "survey_version": "10.7.19.85",
@@ -1527,12 +1535,99 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Owner-selected; rich machinery and logistics; design optional processing tiers, not a forced slog.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/mekanism.pw.toml",
+      "version": "10.7.19.85",
+      "provider_project_id": "Ce6I4WUE",
+      "provider_version_id": "5KzzycBT",
+      "provider_license": "MIT",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "R2OftAxM",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "nvQzSEkH",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "NTi7d3Xc",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "qXkLFB0L",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "EiEOyeoL",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "u6dRKJwZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "Xg35A4rS",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "6AQIaxuO",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "fRiHVvU7",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "gu7yAYhd",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "XxWD5pD3",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "bcOsQHnC",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "Eyw0UxEx",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "mekanism-additions",
@@ -1689,7 +1784,7 @@
     {
       "id": "pneumaticcraft-repressurized",
       "name": "PneumaticCraft: Repressurized",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/pneumaticcraft-repressurized/files/9363728",
       "category": "tech",
       "survey_version": "8.2.24",
@@ -1698,12 +1793,27 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Air pressure, programmable drones and systems puzzle; keep pressure learning optional rather than hard gate.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/pneumaticcraft-repressurized.pw.toml",
+      "version": "8.2.24",
+      "provider_project_id": "ncAcdgk7",
+      "provider_version_id": "C6xCLJPt",
+      "provider_license": "LGPL-2.1-only",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "nU0bVIaL",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "powah-rearchitected",
@@ -2219,7 +2329,7 @@
       "id": "crossroads",
       "name": "Crossroads",
       "category": "tech-core",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
       "priority": "core",
@@ -2252,13 +2362,34 @@
       "selection_source": "explicit owner approval 2026-11-20: Crossroads is a core mod; include Patchouli as well",
       "compatibility": "Published NeoForge Minecraft 1.21.1 file 2.12.1; no full TMT dependency lock, hash pin or runtime QA; Essentials dependency must be version-paired.",
       "qa_gate": "Verify exact release file and license, required Essentials >=2.17.6 and Patchouli 1.21.1 NeoForge artifact, book registration, heat/rotary/beam safety and machine interoperability, server-wide atmospheric FE incl cross-dimension, multi-user access and weather effects, native multi-path progression, save/restart, chunk-crossing entropy and recipe viewer.",
-      "packwiz_installed": false
+      "packwiz_installed": true,
+      "packwiz_file": "mods/crossroads.pw.toml",
+      "version": "1.21.1-2.12.1",
+      "provider_project_id": "AucYCd0o",
+      "provider_version_id": "KL1oMF9g",
+      "provider_license": "MIT",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "nU0bVIaL",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "M09T0qPI",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "essentials",
       "name": "Essentials (Technomancer)",
       "category": "tech-dependencies",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
       "priority": "required-dependency",
@@ -2277,13 +2408,21 @@
       "notes": "Crossroads developer Technomancer_isTaken's Essentials mod: utility circuits, wiring, valves and general machine control, plus a Patchouli guide. REQUIRED by Crossroads. Distinct mod ID/project from already targeted FTB Essentials (NeoForge), which is command/QoL software. Confirm 1.21.1 NeoForge and >=2.17.6 dependency version.",
       "selection_source": "implicit mandatory dependency of owner-approved Crossroads 2026-11-20",
       "compatibility": "Published NeoForge Minecraft 1.21.1 2.17.6; exact dependency metadata, hashes and compatibility with FTB Essentials to be verified, no runtime testing.",
-      "packwiz_installed": false
+      "packwiz_installed": true,
+      "packwiz_file": "mods/essentials.pw.toml",
+      "version": "1.21.1-2.17.6",
+      "provider_project_id": "M09T0qPI",
+      "provider_version_id": "JBj75QBi",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "geckolib",
       "name": "GeckoLib (NeoForge)",
       "category": "tech-dependencies",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
       "priority": "required-dependency",
@@ -2299,7 +2438,15 @@
       "notes": "GeckoLib >=4.9.3 is a required dependency for owner-approved CelesTech. Exact NeoForge 1.21.1 v4.9.3 provider file 8893490. One shared GeckoLib runtime should satisfy other mob/animation mods if their metadata ranges permit; do not install duplicate Forge/Fabric GeckoLib jars or multiple versions. No packwiz pin or runtime verification.",
       "selection_source": "required transitive dependency of owner-approved CelesTech target 2026-11-21",
       "compatibility": "Provider lists NeoForge Minecraft 1.21.1 4.9.3; no exact JAR hash or combined gameplay QA.",
-      "packwiz_installed": false
+      "packwiz_installed": true,
+      "packwiz_file": "mods/geckolib.pw.toml",
+      "version": "4.9.3",
+      "provider_project_id": "8BmcQJ2H",
+      "provider_version_id": "Grwn5rUB",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "ad-astra-galaxies",
@@ -2944,7 +3091,7 @@
     {
       "id": "appleskin",
       "name": "AppleSkin",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/EsAfCjCV",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -2956,11 +3103,19 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/appleskin.pw.toml",
+      "version": "3.0.9+mc1.21",
+      "provider_project_id": "EsAfCjCV",
+      "provider_version_id": "uAKA6Laj",
+      "provider_license": "Unlicense",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "aquaculture",
@@ -3028,7 +3183,7 @@
     {
       "id": "bountiful",
       "name": "Bountiful",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/bountiful/version/swTb6NU9",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -3040,11 +3195,19 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review. Beta; inspect bounty integration and reward balance; do not copy magic-specific reward pools.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/bountiful.pw.toml",
+      "version": "8.0.0-beta.2",
+      "provider_project_id": "BpwWFOVM",
+      "provider_version_id": "swTb6NU9",
+      "provider_license": "LGPL-3.0-only",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "brewin-and-chewin",
@@ -3070,7 +3233,7 @@
     {
       "id": "clumps",
       "name": "Clumps",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/Wnxd13zP",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -3082,11 +3245,19 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/clumps.pw.toml",
+      "version": "19.0.0.1",
+      "provider_project_id": "Wnxd13zP",
+      "provider_version_id": "jo7lDoK4",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "cocktails-delight",
@@ -3112,7 +3283,7 @@
     {
       "id": "colorful-hearts",
       "name": "Colorful Hearts",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/colorful-hearts/version/us0gze50",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -3124,16 +3295,24 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/colorful-hearts.pw.toml",
+      "version": "10.5.9",
+      "provider_project_id": "wQfMUdZT",
+      "provider_version_id": "us0gze50",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "comforts",
       "name": "Comforts",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/comforts/version/3kpPjcTc",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -3145,11 +3324,19 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/comforts.pw.toml",
+      "version": "9.0.5+1.21.1",
+      "provider_project_id": "SaCpeal4",
+      "provider_version_id": "3kpPjcTc",
+      "provider_license": "LGPL-3.0-or-later",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "controlling",
@@ -3259,7 +3446,7 @@
     {
       "id": "embeddium",
       "name": "Embeddium",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/sk9rgfiA",
       "category": "tmm-carryover",
       "tmm_category": "performance",
@@ -3271,11 +3458,32 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/embeddium.pw.toml",
+      "version": "1.0.15+mc1.21.1",
+      "provider_project_id": "sk9rgfiA",
+      "provider_version_id": "J7b96IEd",
+      "provider_license": "LGPL-3.0-only",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "4ZqxOvjD",
+          "file_name": null,
+          "dependency_type": "incompatible"
+        },
+        {
+          "version_id": null,
+          "project_id": "S1tndFDa",
+          "file_name": null,
+          "dependency_type": "incompatible"
+        }
+      ],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "enchantment-descriptions",
@@ -3322,7 +3530,7 @@
     {
       "id": "extreme-sound-muffler",
       "name": "Extreme Sound Muffler",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/5IIKsxiL",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -3334,11 +3542,19 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/extreme-sound-muffler.pw.toml",
+      "version": "3.57-1.21.1",
+      "provider_project_id": "5IIKsxiL",
+      "provider_version_id": "nUCCmquN",
+      "provider_license": "LGPL-3.0-only",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "farmers-delight",
@@ -3385,7 +3601,7 @@
     {
       "id": "ferritecore",
       "name": "FerriteCore",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/uXXizFIs",
       "category": "tmm-carryover",
       "tmm_category": "performance",
@@ -3397,11 +3613,19 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/ferritecore.pw.toml",
+      "version": "7.0.3-neoforge",
+      "provider_project_id": "uXXizFIs",
+      "provider_version_id": "x7kQWVju",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "ftb-essentials",
@@ -3470,7 +3694,7 @@
     {
       "id": "treechop",
       "name": "HT's TreeChop",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/treechop/version/iLXWmfax",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -3482,16 +3706,24 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/treechop.pw.toml",
+      "version": "0.19.3",
+      "provider_project_id": "gHoB7SHO",
+      "provider_version_id": "iLXWmfax",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "immediatelyfast",
       "name": "ImmediatelyFast",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/5ZwdcRci",
       "category": "tmm-carryover",
       "tmm_category": "performance",
@@ -3503,11 +3735,19 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/immediatelyfast.pw.toml",
+      "version": "1.6.15+1.21.1-neoforge",
+      "provider_project_id": "5ZwdcRci",
+      "provider_version_id": "EJzmEPZV",
+      "provider_license": "LGPL-3.0-or-later",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "inventory-tweaks-refoxed",
@@ -3722,7 +3962,7 @@
     {
       "id": "modernfix",
       "name": "ModernFix",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/nmDcB62a",
       "category": "tmm-carryover",
       "tmm_category": "performance",
@@ -3734,11 +3974,19 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/modernfix.pw.toml",
+      "version": "5.28.0+mc1.21.1",
+      "provider_project_id": "nmDcB62a",
+      "provider_version_id": "bxqTIGhS",
+      "provider_license": "LGPL-3.0-only",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "more-darkness",
@@ -3785,7 +4033,7 @@
     {
       "id": "mouse-tweaks",
       "name": "Mouse Tweaks",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/aC3cM3Vq",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -3797,11 +4045,19 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/mouse-tweaks.pw.toml",
+      "version": "1.21-2.26.1-neoforge",
+      "provider_project_id": "aC3cM3Vq",
+      "provider_version_id": "9I21YYxf",
+      "provider_license": "BSD-3-Clause",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "my-nethers-delight",
@@ -3953,7 +4209,7 @@
     {
       "id": "polymorph",
       "name": "Polymorph",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/tagwiZkJ",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -3965,11 +4221,19 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/polymorph.pw.toml",
+      "version": "1.1.0+1.21.1",
+      "provider_project_id": "tagwiZkJ",
+      "provider_version_id": "VEburL70",
+      "provider_license": "LGPL-3.0-or-later",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "prefab",
@@ -4016,7 +4280,7 @@
     {
       "id": "smart-keep-inventory",
       "name": "Smart Keep Inventory",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/smart-keep-inventory/version/1.21.1-1.0.1-neoforge",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -4028,11 +4292,19 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review. TMM has game-specific Newbie/boss conditions; only copy mod, not behavior without separate approval.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/smart-keep-inventory.pw.toml",
+      "version": "1.21.1-1.0.1-neoforge",
+      "provider_project_id": "qeGAjqzW",
+      "provider_version_id": "JqVOLkFB",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
     },
     {
       "id": "spark",
