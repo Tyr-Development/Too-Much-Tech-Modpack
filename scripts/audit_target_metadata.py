@@ -14,6 +14,21 @@ DONOR = "4675ce623c2a72d82f1e5d9849088a102f9a16b6"
 DONOR_ROOT = "https://raw.githubusercontent.com/heatwaveqc/Too-Much-Magic-Modpack/" + DONOR
 MC = "1.21.1"
 LOADER = "neoforge"
+# Explicit publisher mirrors, reviewed 2026-11-28; never fuzzy match a name.
+MIRRORS = {
+    "create": ("create", "UjX6dr61"),
+    "applied-energistics-2": ("ae2", "7Ac6mXbf"),
+    "draconic-evolution": ("draconic-evolution", "84xwXpNh"),
+    "actually-additions": ("actually-additions", "iNeJmgFj"),
+    "essentials": ("essentialsmod", "JBj75QBi"),
+    "mekanism": ("mekanism", "10.7.19.85"),
+    "oritech": ("oritech", "1.2.13"),
+    "crossroads": ("crossroads", "1.21.1-2.12.1"),
+    "pneumaticcraft-repressurized": ("pneumaticcraft-repressurized", "8.2.24"),
+    "patchouli": ("nU0bVIaL", "1.21.1-93-NEOFORGE"),
+    "geckolib": ("8BmcQJ2H", "4.9.3"),
+}
+
 
 def get(url, headers=None):
     request = Request(url, headers={"User-Agent":"heatwaveqc/Too-Much-Tech-Modpack metadata audit", **(headers or {})})
@@ -37,6 +52,8 @@ def source_identity(url):
 def mr(row, ident, ver):
     base = "https://api.modrinth.com/v2"
     project = api(base+"/project/"+quote(ident,safe=""))
+    if project.get("project_type") != "mod":
+        raise ValueError("provider project is not a mod")
     if project["id"] != ident and project["slug"] != ident:
         raise ValueError("project identity mismatch")
     args = urlencode({"loaders":json.dumps([LOADER]),"game_versions":json.dumps([MC])})
@@ -95,7 +112,12 @@ def inspect(row, donor_rows, key):
         result["donor_candidate"]={"source_commit":DONOR,"path":"mods/"+donor["packwiz_slug"]+".pw.toml","source":donor.get("source"),"version":donor.get("version")}
     try:
         provider,ident,ver=source_identity(row["project_url"])
-        result["candidate"]=mr(row,ident,ver) if provider=="modrinth" else cf(row,ident,ver,key)
+        if provider=="curseforge" and not key and rid in MIRRORS:
+            ident, ver = MIRRORS[rid]
+            result["mirror"] = "https://modrinth.com/mod/"+ident
+            result["candidate"]=mr(row,ident,ver)
+        else:
+            result["candidate"]=mr(row,ident,ver) if provider=="modrinth" else cf(row,ident,ver,key)
         result["status"]="candidate"
     except Exception as exc:
         result["status"]="unresolved"
