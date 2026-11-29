@@ -144,3 +144,63 @@ metafile = true
 file = "mods/mekanism-tools.pw.toml"
 hash = "1c08e8bfef8ef71db8cdc1a1ba13709c796c3719025a8fb114c786c737eb2a48"
 metafile = true
+
+[[files]]
+file = "mods/actually-additions.pw.toml"
+hash = "36d64682bb2897978223b24df42fdc6d05a066346c1f1305dc2936c9a52a11dd"
+metafile = true
+
+[[files]]
+file = "mods/dep-architectury-api.pw.toml"
+hash = "c92e267b20cfa100ee167fb9ba77089ae254c997c036e4ced561a90239400eb9"
+metafile = true
+
+[[files]]
+file = "mods/dep-athena-ctm.pw.toml"
+hash = "0a0102812c02bc6ab4479a3e7166d28d986945665162f33eed2dc3080c96bf51"
+metafile = true
+
+[[files]]
+file = "mods/dep-better-advanced-tooltips.pw.toml"
+hash = "4c1a0e9cc671e3f4e5c29922ced59f8f791e52e927eaa2526a01ba6e1cba303b"
+metafile = true
+
+[[files]]
+file = "mods/dep-codechicken-lib.pw.toml"
+hash = "d6749bd85dc1d4e9f5f5a0bbc5a5068f4012cc3fda309792e2bff628f5b2aec9"
+metafile = true
+
+[[files]]
+file = "mods/dep-mezzconfig.pw.toml"
+hash = "e9ec005ec8251aadbdc7377d4e754423da0cea80f2553a7ad738a7503b66cc0a"
+metafile = true
+
+[[files]]
+file = "mods/dep-rhino.pw.toml"
+hash = "1a5d3971c793daf3f3d5b62eaf95575eadc640331187f695f5deff2944990d24"
+metafile = true
+
+[[files]]
+file = "mods/jei.pw.toml"
+hash = "f8b7d798cebe1708da0fb9f5bc826038c1af8967fd2c9a777821ad7039dc6182"
+metafile = true
+
+[[files]]
+file = "mods/kubejs.pw.toml"
+hash = "4afde45f2c8e5f281f6631255e1124239d0b473998cec9c37d60d5069efbeac4"
+metafile = true
+
+[[files]]
+file = "mods/lootjs.pw.toml"
+hash = "25c7da0484fb3f8ace34022e4f18ea5fcc402b5a3c98c75a1a6a73c772a2416f"
+metafile = true
+
+[[files]]
+file = "mods/oritech.pw.toml"
+hash = "da7d5a182a1c18dec1758f81ce886f9f3409cff4e0250b8baedd02eea02ea2fc"
+metafile = true
+
+[[files]]
+file = "mods/patchouli.pw.toml"
+hash = "bf69f4953eb16f1a28316df6e9b20beab4b326acef6b1593c0feef18de4912f9"
+metafile = true

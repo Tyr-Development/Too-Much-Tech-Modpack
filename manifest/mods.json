@@ -928,7 +928,7 @@
       "id": "patchouli",
       "name": "Patchouli",
       "category": "documentation",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
       "priority": "owner-explicit-support",
@@ -945,7 +945,16 @@
       "notes": "Owner explicitly requests Patchouli to provide Crossroads/Essentials in-game manuals and future other mods' documentation. Optional upstream for Crossroads, but selected part of TMT intended roster. NeoForge 1.21.1 build 93, distinct from Fabric/Quilt build.",
       "selection_source": "explicit owner approval 2026-11-20: include Patchouli alongside Crossroads",
       "compatibility": "Published NeoForge Minecraft 1.21.1 build 93; verify actual file metadata, licenses, client/server behavior, manuals and recipe links after install.",
-      "packwiz_installed": false
+      "packwiz_installed": true,
+      "packwiz_file": "mods/patchouli.pw.toml",
+      "version": "1.21.1-93-neoforge",
+      "provider_project_id": "nU0bVIaL",
+      "provider_version_id": "BIogJv2D",
+      "provider_license": "CC-BY-NC-SA-3.0",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": true,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232825450"
     },
     {
       "id": "tmt-unified-progression",
@@ -1084,17 +1093,39 @@
     {
       "id": "kubejs",
       "name": "KubeJS",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/umyGl7zF",
       "category": "shared-infrastructure",
       "tmm_observed_version": "kubejs-neoforge-2101.7.2-build.381",
       "source_origin": "TMM live integration register",
       "notes": "Controlled interoperability and tech recipe scripting; reuse only generic tooling.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/kubejs.pw.toml",
+      "version": "2101.7.2-build.381",
+      "provider_project_id": "umyGl7zF",
+      "provider_version_id": "GDXCpKlp",
+      "provider_license": "LGPL-3.0-only",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "iHLDc0eo",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "sk9knFPE",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232825450"
     },
     {
       "id": "celestech",
@@ -1861,7 +1892,7 @@
     {
       "id": "oritech",
       "name": "Oritech",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/oritech/files/9070323",
       "category": "tech",
       "survey_version": "1.2.13",
@@ -1870,12 +1901,46 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Owner-selected; animated machines, processing, FE. Verify source dependencies and power balancing.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/oritech.pw.toml",
+      "version": "1.2.13",
+      "provider_project_id": "4sYI62kA",
+      "provider_version_id": "BR0KKypH",
+      "provider_license": "CC-BY-4.0",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "J8MMsNrL",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "8BmcQJ2H",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "b1ZV3DIJ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232825450"
     },
     {
       "id": "pipez",
@@ -3909,7 +3974,7 @@
     {
       "id": "jei",
       "name": "Just Enough Items",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/u6dRKJwZ",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -3921,11 +3986,33 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/jei.pw.toml",
+      "version": "19.64.0.455",
+      "provider_project_id": "u6dRKJwZ",
+      "provider_version_id": "iv3KiVkE",
+      "provider_license": "MIT",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "BOHUKqOz",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "7tEfOcA7",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232825450"
     },
     {
       "id": "just-enough-resources-jer",
@@ -4035,7 +4122,7 @@
     {
       "id": "lootjs",
       "name": "LootJS",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/fJFETWDN",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -4047,11 +4134,27 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/lootjs.pw.toml",
+      "version": "1.21.1-3.7.0+neoforge",
+      "provider_project_id": "fJFETWDN",
+      "provider_version_id": "5AZDyUSn",
+      "provider_license": "LGPL-3.0-only",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "umyGl7zF",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232825450"
     },
     {
       "id": "lootr",
@@ -4583,12 +4686,166 @@
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/actually-additions/files/8281896",
       "survey_version": "1.3.26",
       "category": "tech",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "selection_source": "Owner approval, PR #20",
-      "notes": "Beta; license and Patchouli/Curios review pending."
+      "notes": "Beta; license and Patchouli/Curios review pending.",
+      "packwiz_file": "mods/actually-additions.pw.toml",
+      "version": "1.3.26",
+      "provider_project_id": "4K7Q3nqd",
+      "provider_version_id": "iNeJmgFj",
+      "provider_license": "MIT",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "nU0bVIaL",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "vvuO3ImH",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "u6dRKJwZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232825450"
+    },
+    {
+      "id": "dep-architectury-api",
+      "name": "Architectury API",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/lhGA9TYQ",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of oritech",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-architectury-api.pw.toml",
+      "version": "13.0.12+neoforge",
+      "provider_project_id": "lhGA9TYQ",
+      "provider_version_id": "xGfBrBzj",
+      "provider_license": "LGPL-3.0-only",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232825450"
+    },
+    {
+      "id": "dep-athena-ctm",
+      "name": "Athena",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/b1ZV3DIJ",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of oritech",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-athena-ctm.pw.toml",
+      "version": "4.0.6",
+      "provider_project_id": "b1ZV3DIJ",
+      "provider_version_id": "dJgL278E",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232825450"
+    },
+    {
+      "id": "dep-better-advanced-tooltips",
+      "name": "Better Advanced Tooltips",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/iHLDc0eo",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of kubejs",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-better-advanced-tooltips.pw.toml",
+      "version": "2101.1.0-build.5",
+      "provider_project_id": "iHLDc0eo",
+      "provider_version_id": "uPFbnD32",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232825450"
+    },
+    {
+      "id": "dep-codechicken-lib",
+      "name": "CodeChicken Lib",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/2gq0ALnz",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of draconic-evolution",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-codechicken-lib.pw.toml",
+      "version": "4.6.1.529",
+      "provider_project_id": "2gq0ALnz",
+      "provider_version_id": "vLDGhjNJ",
+      "provider_license": "LGPL-2.1-or-later",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232825450"
+    },
+    {
+      "id": "dep-mezzconfig",
+      "name": "MezzConfig",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/7tEfOcA7",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of jei",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-mezzconfig.pw.toml",
+      "version": "0.7.1",
+      "provider_project_id": "7tEfOcA7",
+      "provider_version_id": "V6oWFnxW",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232825450"
+    },
+    {
+      "id": "dep-rhino",
+      "name": "Rhino",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/sk9knFPE",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of kubejs",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-rhino.pw.toml",
+      "version": "2101.2.7-build.85+Rhino-1.21",
+      "provider_project_id": "sk9knFPE",
+      "provider_version_id": "cQ4POTah",
+      "provider_license": "MPL-2.0",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232825450"
     }
   ],
   "target_intake": {
