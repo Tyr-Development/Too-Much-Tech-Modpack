@@ -1,0 +1,21 @@
+# Sandbox milestone 0 — owner direction, 2026-11-28
+
+- Install The Lost Cities and In Control! on the 1.21.1 NeoForge baseline.
+- Temporary player start is the ordinary Minecraft Overworld, not the Lost Cities world preset. Do not enable city generation or Earth-specific spawn overrides globally during this milestone.
+- Eden must be free of **modded generated structures**. This does not imply disabling vanilla structures, modded ores, or ordinary tech gameplay. Exact final dimension ID and Earth/Eden travel wiring remain open; do not equate the temporary Overworld with a finalized Eden implementation.
+- Later Earth can receive ruined-city generation and dimension-scoped cyborg spawn rules. Do not apply those to Eden.
+- Goal: normal survival and independent access to technology systems before quests, Ohm, custom paths or final travel gates.
+
+## First installation increment
+The provider IDs in `manifest/sandbox-pin-requests.json` are exact, researched Minecraft 1.21.1 NeoForge listings. In Control 10.3.1 is a beta (chosen for this sandbox); Lost Cities 8.4.8 is a release. Both are MIT-listed. Provider metadata and dependency closure are verified by the resolver; JAR runtime compatibility is not proven. No actual hash has been fabricated.
+
+Run `python3 scripts/prepare_modrinth_pins.py` to preview metadata (no JAR downloads). On the dedicated integration writer's isolated checkout, `python3 scripts/prepare_modrinth_pins.py --apply` writes exact Packwiz metadata, updates index and pack hashes, and marks only those rows pinned. Then run the existing quick checks and review/commit the resulting diff. A required dependency that is not explicitly pinned stops the operation; resolve it with a reviewed exact version rather than silently selecting latest.
+
+## Remaining infrastructure
+1. Reconcile approved selection PRs #16 and #20 and this increment on the single integration writer; #18 is a separate policy stream.
+2. Freeze the remaining approved, compatible target files with provider identity, exact artifact, dependencies, side, license and hashes. Resolve mutually exclusive binary forks and hold unavailable targets. Isolated alpha candidates may need separate runs. No mechanical-overlap exclusions.
+3. Add a CurseForge exact-file resolver and common metadata validation; carry over appropriate TMM methods, not magic-specific configs.
+4. Develop guarded full assembly, NeoForge server smoke and Prism packaging from immutable source. No full run is authorized by this source task; each run requires a separate owner-approved exact SHA/scope, manual-only trigger, default-false job guard and fresh authorization for retries.
+5. Before Eden acceptance, enumerate **all** modded structure providers, including procedural generation outside the vanilla structure registry, then disable their generation specifically in Eden; test multiple new seeds and dimensions. Ordinary Overworld start is not evidence of structure-free Eden.
+
+QA A: metadata fixture tests and quick CI; inspect approved/pinned counts and all hash/dependency records. QA B: after separate boot authorization, verify dimension/world preset and actual registry IDs before issuing commands. QA C: new-world survival, no city takeover of Overworld, normal resource acquisition, machine crafting, save/restart; later Eden structure census. All runtime QA NOT RUN.

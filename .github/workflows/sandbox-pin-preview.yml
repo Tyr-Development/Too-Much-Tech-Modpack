@@ -1,0 +1,36 @@
+name: Sandbox pin metadata preview
+on:
+  pull_request:
+    branches: [test/full-integration]
+    paths:
+      - 'scripts/prepare_modrinth_pins.py'
+      - 'manifest/sandbox-pin-requests.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve exact provider metadata only
+        run: |
+          python3 scripts/prepare_modrinth_pins.py --apply
+          python3 scripts/validate_repo.py
+          git diff --check
+          git diff --binary > sandbox-pins.patch
+          git ls-files --others --exclude-standard mods/ | while IFS= read -r f; do
+            git diff --no-index --binary /dev/null "$f" >> sandbox-pins.patch || test "$?" -eq 1
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sandbox-pins-review-only
+          path: sandbox-pins.patch
+          if-no-files-found: error
+# No JAR downloads, source assembly, game boot, publication or repository writes.
