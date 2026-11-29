@@ -7,7 +7,7 @@
 - Goal: normal survival and independent access to technology systems before quests, Ohm, custom paths or final travel gates.
 
 ## First installation increment
-The provider IDs in `manifest/sandbox-pin-requests.json` are exact, researched Minecraft 1.21.1 NeoForge listings. In Control 10.3.1 is a beta (chosen for this sandbox); Lost Cities 8.4.8 is a release. Both are MIT-listed. Provider metadata and dependency closure are verified by the resolver; JAR runtime compatibility is not proven. No actual hash has been fabricated.
+The provider IDs in `manifest/sandbox-pin-requests.json` are exact, researched Minecraft 1.21.1 NeoForge listings. In Control 10.3.1 is a beta (chosen for this sandbox); Lost Cities 8.4.8 is a release. Both are MIT-listed. Provider metadata and dependency closure are verified by the resolver; JAR runtime compatibility is not proven. The exact provider metadata was resolved and the resulting lock passed static validation in [CI run 46227866981](https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46227866981). Both Packwiz metadata files are committed on this workstream; JAR downloads and runtime remain untested.
 
 Run `python3 scripts/prepare_modrinth_pins.py` to preview metadata (no JAR downloads). On the dedicated integration writer's isolated checkout, `python3 scripts/prepare_modrinth_pins.py --apply` writes exact Packwiz metadata, updates index and pack hashes, and marks only those rows pinned. Then run the existing quick checks and review/commit the resulting diff. A required dependency that is not explicitly pinned stops the operation; resolve it with a reviewed exact version rather than silently selecting latest.
 
