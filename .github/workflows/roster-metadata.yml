@@ -26,9 +26,6 @@ jobs:
         run: python3 scripts/audit_target_metadata.py --output roster-census.json
       - name: Plan closed standard-license Modrinth subset (review only)
         run: python3 scripts/plan_sandbox_pins.py roster-census.json --output sandbox-pin-plan.json
-      - name: Audit exact JDT original (single JAR, no execution)
-        continue-on-error: true
-        run: python3 scripts/audit_jdt_file.py
       - uses: actions/upload-artifact@v4
         with:
           name: tmt-roster-census-review-only

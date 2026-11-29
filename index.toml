@@ -204,3 +204,73 @@ metafile = true
 file = "mods/patchouli.pw.toml"
 hash = "bf69f4953eb16f1a28316df6e9b20beab4b326acef6b1593c0feef18de4912f9"
 metafile = true
+
+[[files]]
+file = "mods/applied-energistics-2.pw.toml"
+hash = "b22753e3b08410e3e2ee832d8259aa2c293bb81b5409ff2ea1806efb7ae16249"
+metafile = true
+
+[[files]]
+file = "mods/dep-brandons-core.pw.toml"
+hash = "c032702edc060315da7e1d14e5c0eb7b1f5a0c99c2a7c5a070d17c4a04f6d226"
+metafile = true
+
+[[files]]
+file = "mods/dep-cloth-config.pw.toml"
+hash = "4517ac2439ff207e0eff4ada7b0093af14a8fd693f09846316b98a99a834ef4f"
+metafile = true
+
+[[files]]
+file = "mods/dep-common-storage-lib.pw.toml"
+hash = "ceba7554c309e59c2b095f39b3f6cd33faf65ec724411696a4f836cc55ebabc3"
+metafile = true
+
+[[files]]
+file = "mods/dep-ender-io-conduit-optimizer.pw.toml"
+hash = "90973ebac01d1d645378a333421ffffa71cf9d9f5e3b6b65bc2925807c009f17"
+metafile = true
+
+[[files]]
+file = "mods/dep-guideme.pw.toml"
+hash = "73acc3ee77bbfe95fe901270fb93f03229343ca73e5ed569a9e987708107f52e"
+metafile = true
+
+[[files]]
+file = "mods/dep-resourceful-config.pw.toml"
+hash = "777a0487c2b458701bc6689ce665df23990d2d9cf16213346d53c9cade35c2cf"
+metafile = true
+
+[[files]]
+file = "mods/dep-resourceful-lib.pw.toml"
+hash = "36c7e1d360de3bafd5c4b8c7cd2aa1bf9ccae8be5ed94379d95f69fd48aa5ca2"
+metafile = true
+
+[[files]]
+file = "mods/dep-titanium.pw.toml"
+hash = "10445a2ed61c23eef2abf2d6d57c8ad1db91577dbe412b587dd79c09c00301f7"
+metafile = true
+
+[[files]]
+file = "mods/draconic-evolution.pw.toml"
+hash = "43adf3c91d4f3110faf3cf5bf0632719ff2a61422c129fcbe8873cbb480731f7"
+metafile = true
+
+[[files]]
+file = "mods/enderio-evolution.pw.toml"
+hash = "e71fbf92e4093fe14fed34fad3ff5ac276161120a107e8e466b4aa733406b55f"
+metafile = true
+
+[[files]]
+file = "mods/industrial-foregoing.pw.toml"
+hash = "28cf41968c14675c7a687fda03be96161f74dcc47d2dd0cc6d3c6a3b089cecf8"
+metafile = true
+
+[[files]]
+file = "mods/powah-rearchitected.pw.toml"
+hash = "24bc23d8c0be522604d41a71f81ec88ffc8b188123c668605e04ad857986172e"
+metafile = true
+
+[[files]]
+file = "mods/prefab.pw.toml"
+hash = "491e79b19a754d3a9e4bfbb93fc50a97bdd38ca829e45acb02c74f6b887c13d7"
+metafile = true

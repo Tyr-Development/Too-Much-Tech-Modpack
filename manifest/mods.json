@@ -1189,7 +1189,7 @@
     {
       "id": "applied-energistics-2",
       "name": "Applied Energistics 2",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/applied-energistics-2",
       "category": "tech",
       "survey_version": "19.2.20",
@@ -1198,14 +1198,66 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Complex storage/autocrafting/logistics; decide against or alongside Refined Storage.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
       "selection_state": "targeted",
       "selection_conflict_group": "digital-storage",
-      "selection_gate": "both targeted; shared resources and autocrafting performance must be reviewed"
+      "selection_gate": "both targeted; shared resources and autocrafting performance must be reviewed",
+      "packwiz_file": "mods/applied-energistics-2.pw.toml",
+      "version": "19.2.20",
+      "provider_project_id": "XxWD5pD3",
+      "provider_version_id": "7Ac6mXbf",
+      "provider_license": "LicenseRef-Multiple",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ck4E7v7R",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "6AQIaxuO",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "tq47Uqpn",
+          "file_name": null,
+          "dependency_type": "incompatible"
+        },
+        {
+          "version_id": null,
+          "project_id": "fRiHVvU7",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "Eyw0UxEx",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "nfn13YXA",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "nvQzSEkH",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": true,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
     },
     {
       "id": "cc-tweaked",
@@ -1294,7 +1346,7 @@
     {
       "id": "draconic-evolution",
       "name": "Draconic Evolution",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/draconic-evolution/files/8797042",
       "category": "tech",
       "survey_version": "3.1.4.633",
@@ -1303,12 +1355,34 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Owner-selected; beta 1.21.1. TMM donor metadata also references this exact build; verify Brandons Core, CodeChickenLib and server/client behavior. Owner re-confirmed targeted inclusion 2026-11-20; beta still requires dependency and runtime testing.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/draconic-evolution.pw.toml",
+      "version": "3.1.4.633",
+      "provider_project_id": "nBqivi8H",
+      "provider_version_id": "84xwXpNh",
+      "provider_license": "LicenseRef-CoFH-Dont-Be-a-Jerk-License",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "2gq0ALnz",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "iFDWVIFV",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": true,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
     },
     {
       "id": "ender-io",
@@ -1373,7 +1447,7 @@
     {
       "id": "enderio-evolution",
       "name": "Ender IO: Evolution",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/enderio-evolution",
       "category": "tech",
       "survey_version": "3.1.6",
@@ -1382,7 +1456,7 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Unofficial Ender IO addon expanding Endergy-like high-tier capacitors, alloys, grinding balls, conduits and parallel machines. NOT a standalone alternate/fork. 1.21.1 NeoForge 3.x requires Ender IO 8.2.0+; version 3.1.6 is compatible by stated version range with official 8.2.14-beta; live test still required. License All Rights Reserved.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
@@ -1391,7 +1465,59 @@
       "selection_gate": "Depends on official Ender IO 8.2.0+; both targeted for co-installation after artifact, license and combined runtime verification.",
       "depends_on": [
         "ender-io"
-      ]
+      ],
+      "packwiz_file": "mods/enderio-evolution.pw.toml",
+      "version": "3.1.6-NeoForge-1.21.1",
+      "provider_project_id": "hNO5fwqf",
+      "provider_version_id": "FJ4ERZVi",
+      "provider_license": "LicenseRef-All-Rights-Reserved",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "YDA6eZ1t",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "49ZofO4f",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "Ce6I4WUE",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "3EOJbFm9",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "lWxpUd04",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "SgW9mQeM",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "XxWD5pD3",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": true,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
     },
     {
       "id": "extreme-reactors",
@@ -1491,7 +1617,7 @@
     {
       "id": "industrial-foregoing",
       "name": "Industrial Foregoing",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/industrial-foregoing",
       "category": "tech",
       "survey_version": "3.6.39",
@@ -1500,12 +1626,28 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Fun resource/animal/tree/farm automation; beta risk; verify Titanium/lib dependencies.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/industrial-foregoing.pw.toml",
+      "version": "1.21-3.6.27",
+      "provider_project_id": "lWxpUd04",
+      "provider_version_id": "erRsRPki",
+      "provider_license": "MIT",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "1Ro7m06l",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
     },
     {
       "id": "integrated-dynamics",
@@ -1562,7 +1704,12 @@
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "provider_file_id": 7463040,
+      "provider_project_id": 1002348,
+      "provider_filename": "justdirethings-1.5.7.jar",
+      "provider_license": "MIT",
+      "pin_blocker": "Official CurseForge file metadata confirmed; direct official CDN audit HTTP 403 in CI 46232933420; no hash or runtime claim. Resolve through authorized provider API or owner-supplied original."
     },
     {
       "id": "jdte",
@@ -1998,7 +2145,7 @@
     {
       "id": "powah-rearchitected",
       "name": "Powah!",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/powah-rearchitected",
       "category": "tech",
       "survey_version": "6.2.10",
@@ -2007,12 +2154,34 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Tiered energy infrastructure; calibrate against Mekanism and Draconic generation.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/powah-rearchitected.pw.toml",
+      "version": "6.2.10-neoforge",
+      "provider_project_id": "KZO4S4DO",
+      "provider_version_id": "1prWLuga",
+      "provider_license": "LGPL-3.0-only",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "Ck4E7v7R",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
     },
     {
       "id": "productivebees",
@@ -4456,7 +4625,7 @@
     {
       "id": "prefab",
       "name": "Prefab",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/prefab/version/1.0.9",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -4468,11 +4637,27 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/prefab.pw.toml",
+      "version": "1.0.9",
+      "provider_project_id": "pTJ1ZloG",
+      "provider_version_id": "1SASoUIC",
+      "provider_license": "MIT",
+      "declared_dependencies": [
+        {
+          "version_id": "izKINKFg",
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
     },
     {
       "id": "simple-backups",
@@ -4846,6 +5031,188 @@
       "runtime_tested": false,
       "distribution_review_pending": false,
       "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232825450"
+    },
+    {
+      "id": "dep-brandons-core",
+      "name": "Brandons Core",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/iFDWVIFV",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of draconic-evolution",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-brandons-core.pw.toml",
+      "version": "3.2.1.309",
+      "provider_project_id": "iFDWVIFV",
+      "provider_version_id": "56nwe5IX",
+      "provider_license": "LicenseRef-CoFH-Dont-Be-a-Jerk-License",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "2gq0ALnz",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": true,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
+    },
+    {
+      "id": "dep-cloth-config",
+      "name": "Cloth Config API",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/9s6osm5g",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of powah-rearchitected",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-cloth-config.pw.toml",
+      "version": "15.0.140+neoforge",
+      "provider_project_id": "9s6osm5g",
+      "provider_version_id": "izKINKFg",
+      "provider_license": "LGPL-3.0-only",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
+    },
+    {
+      "id": "dep-common-storage-lib",
+      "name": "Common Storage Lib",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/RgLrNK7l",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of ad-astra",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-common-storage-lib.pw.toml",
+      "version": "0.0.10",
+      "provider_project_id": "RgLrNK7l",
+      "provider_version_id": "SCkdlli6",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
+    },
+    {
+      "id": "dep-ender-io-conduit-optimizer",
+      "name": "Ender IO: Conduit Optimizer",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/SgW9mQeM",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of enderio-evolution",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-ender-io-conduit-optimizer.pw.toml",
+      "version": "1.1.7-1.21.1",
+      "provider_project_id": "SgW9mQeM",
+      "provider_version_id": "r86xhg9h",
+      "provider_license": "LicenseRef-All-Rights-Reserved",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "49ZofO4f",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": true,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
+    },
+    {
+      "id": "dep-guideme",
+      "name": "GuideME",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/Ck4E7v7R",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of applied-energistics-2",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-guideme.pw.toml",
+      "version": "21.1.22",
+      "provider_project_id": "Ck4E7v7R",
+      "provider_version_id": "QeYKsstN",
+      "provider_license": "LicenseRef-Multiple-OSS-Licenses",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": true,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
+    },
+    {
+      "id": "dep-resourceful-config",
+      "name": "Resourceful Config",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/M1953qlQ",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of ad-astra",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-resourceful-config.pw.toml",
+      "version": "3.0.11",
+      "provider_project_id": "M1953qlQ",
+      "provider_version_id": "lSbyRD6v",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
+    },
+    {
+      "id": "dep-resourceful-lib",
+      "name": "Resourceful Lib",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/G1hIVOrD",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of ad-astra",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-resourceful-lib.pw.toml",
+      "version": "3.0.12",
+      "provider_project_id": "G1hIVOrD",
+      "provider_version_id": "x99nCLTm",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
+    },
+    {
+      "id": "dep-titanium",
+      "name": "Titanium",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/1Ro7m06l",
+      "packwiz_installed": true,
+      "selection_source": "Required provider dependency of industrial-foregoing",
+      "notes": "Dependency only; provider-declared closure, runtime QA pending.",
+      "packwiz_file": "mods/dep-titanium.pw.toml",
+      "version": "1.21-4.0.56",
+      "provider_project_id": "1Ro7m06l",
+      "provider_version_id": "ipoFMkfv",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232933420"
     }
   ],
   "target_intake": {
