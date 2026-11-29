@@ -23,17 +23,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Scoped CurseForge authentication and JDT file probe
-        continue-on-error: true
-        env:
-          CF_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
-        run: python3 scripts/probe_curseforge_auth.py
       - name: Provider metadata census (no binaries)
         env:
           CF_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: python3 scripts/audit_target_metadata.py --output roster-census.json
-      - name: Preview exact JDT Packwiz metadata (review only)
-        run: python3 scripts/preview_jdt_pin.py
       - name: Plan closed standard-license Modrinth subset (review only)
         run: python3 scripts/plan_sandbox_pins.py roster-census.json --output sandbox-pin-plan.json
       - uses: actions/upload-artifact@v4

@@ -274,3 +274,8 @@ metafile = true
 file = "mods/prefab.pw.toml"
 hash = "491e79b19a754d3a9e4bfbb93fc50a97bdd38ca829e45acb02c74f6b887c13d7"
 metafile = true
+
+[[files]]
+file = "mods/just-dire-things.pw.toml"
+hash = "2adcb95e727cd131efe8948916c972ec3232b0aae99825699d06cc03b1987530"
+metafile = true

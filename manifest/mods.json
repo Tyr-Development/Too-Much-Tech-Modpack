@@ -1690,7 +1690,7 @@
     {
       "id": "just-dire-things",
       "name": "Just Dire Things",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/just-dire-things",
       "category": "tech",
       "survey_version": "1.5.7",
@@ -1699,7 +1699,7 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Owner-selected; unusual upgrades, time manipulation and automation; verify acceleration interactions.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
@@ -1709,7 +1709,12 @@
       "provider_project_id": 1002348,
       "provider_filename": "justdirethings-1.5.7.jar",
       "provider_license": "MIT",
-      "pin_blocker": "Official CurseForge file metadata confirmed; direct official CDN audit HTTP 403 in CI 46232933420; no hash or runtime claim. Resolve through authorized provider API or owner-supplied original."
+      "packwiz_file": "mods/just-dire-things.pw.toml",
+      "version": "1.5.7",
+      "declared_dependencies": [],
+      "binary_sha256": "6e5f7dd7091cc271fee66b0df62bde2250e8b52397b51dd911f79c088eb22d2f",
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46323056511"
     },
     {
       "id": "jdte",
