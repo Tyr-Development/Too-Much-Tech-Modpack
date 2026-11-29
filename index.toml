@@ -9,3 +9,103 @@ metafile = true
 file = "mods/in-control.pw.toml"
 hash = "d527e85fde6f4227e3893158583d4f5a3eba320ba4b555ea9013746f2171ad67"
 metafile = true
+
+[[files]]
+file = "mods/appleskin.pw.toml"
+hash = "43e2d4365fb5e804dbed3488005273e814a32e990f04d31d871d3d2ddf6d9d8d"
+metafile = true
+
+[[files]]
+file = "mods/bountiful.pw.toml"
+hash = "19ba68bafd916af627866330c97385b5747af040eb8ab3955830e6c63204883c"
+metafile = true
+
+[[files]]
+file = "mods/clumps.pw.toml"
+hash = "d46195b57b77b66bb7a9fed8aac664d182135a0933b1f5b1fab50d7f07257335"
+metafile = true
+
+[[files]]
+file = "mods/colorful-hearts.pw.toml"
+hash = "a2b843d0fe161cd7ea9ce0e040480e0c97480af3002657bc05700d214a3dd16e"
+metafile = true
+
+[[files]]
+file = "mods/comforts.pw.toml"
+hash = "89199c111f8c500fd0aa215ee13582420befe1979b3330df60513b54064e0f92"
+metafile = true
+
+[[files]]
+file = "mods/crossroads.pw.toml"
+hash = "38c214a212f093c6408c2cef211d42c8ab8fdd90c19bc77997bd879be42b4d77"
+metafile = true
+
+[[files]]
+file = "mods/embeddium.pw.toml"
+hash = "055efc7feaf6bae715aa7272c05806a2d5310de1620c475ff13a2e286e9b8d4e"
+metafile = true
+
+[[files]]
+file = "mods/embers-re-ignited.pw.toml"
+hash = "cd7c7a8f57bd36bc93d4a5e361e7bd26de18c215078d0221d7d804c382267b14"
+metafile = true
+
+[[files]]
+file = "mods/essentials.pw.toml"
+hash = "06f67e063e4cc4d8620bdb8cd6d878883aacfe5b695275a48db0ca266b96cede"
+metafile = true
+
+[[files]]
+file = "mods/extreme-sound-muffler.pw.toml"
+hash = "bfd21862b3fcc2a8c5b77afd86d391bf49f5065727a639ed172fb69a9b913c35"
+metafile = true
+
+[[files]]
+file = "mods/ferritecore.pw.toml"
+hash = "9eb90b689acf910b85ed636870deef8589aa00c002d29919918ffe2918c2443c"
+metafile = true
+
+[[files]]
+file = "mods/geckolib.pw.toml"
+hash = "1655d6bd0f9b82d31388cecf3a3680f3caacf2d816dc30a81e039ada0e5b3140"
+metafile = true
+
+[[files]]
+file = "mods/immediatelyfast.pw.toml"
+hash = "e0b6dcd277c36c1b24917f69d6c8bdc12029cc14451c279ff623d78ce38ef284"
+metafile = true
+
+[[files]]
+file = "mods/mekanism.pw.toml"
+hash = "6e9ab3e94f8179e6d36a426e122fd115c5d8cfda92852553908d8d396cdc2bf0"
+metafile = true
+
+[[files]]
+file = "mods/modernfix.pw.toml"
+hash = "8f535b8107c191dc78e34288edfcdc7068512f60e7ed49716c77891ac995ab2d"
+metafile = true
+
+[[files]]
+file = "mods/mouse-tweaks.pw.toml"
+hash = "4e6b7fdd2fed48727870a04d70370968b9c6a578d302d1e11b2b641ccb48648b"
+metafile = true
+
+[[files]]
+file = "mods/pneumaticcraft-repressurized.pw.toml"
+hash = "e1ff666831bfd0a2d628dfc80cb3cab4cdc0099c31436b4907b9fa84683e63a0"
+metafile = true
+
+[[files]]
+file = "mods/polymorph.pw.toml"
+hash = "965ce7894aa8651410e9b8d51fcb22d77cf0c6749471f08bfe9685613d4f3188"
+metafile = true
+
+[[files]]
+file = "mods/smart-keep-inventory.pw.toml"
+hash = "ead7132f4b00d923db6b0675b4e24b3f8275c8196f66062e3483e1038e94b74b"
+metafile = true
+
+[[files]]
+file = "mods/treechop.pw.toml"
+hash = "add3e02300f96550b7744c0f8769fffe66918cc33489474e22fc8352a4e32ce6"
+metafile = true

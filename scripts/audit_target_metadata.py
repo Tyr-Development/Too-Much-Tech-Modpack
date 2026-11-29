@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""Read-only provider metadata census. No JAR downloads, no pins or source writes."""
+import argparse
+import json
+import os
+import re
+import tomllib
+from pathlib import Path
+from urllib.parse import urlencode, urlsplit, quote
+from urllib.request import Request, urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+DONOR = "4675ce623c2a72d82f1e5d9849088a102f9a16b6"
+DONOR_ROOT = "https://raw.githubusercontent.com/heatwaveqc/Too-Much-Magic-Modpack/" + DONOR
+MC = "1.21.1"
+LOADER = "neoforge"
+# Explicit publisher mirrors, reviewed 2026-11-28; never fuzzy match a name.
+MIRRORS = {
+    "create": ("create", "UjX6dr61"),
+    "applied-energistics-2": ("ae2", "7Ac6mXbf"),
+    "draconic-evolution": ("draconic-evolution", "84xwXpNh"),
+    "actually-additions": ("actually-additions", "iNeJmgFj"),
+    "essentials": ("essentialsmod", "JBj75QBi"),
+    "mekanism": ("mekanism", "10.7.19.85"),
+    "oritech": ("oritech", "1.2.13"),
+    "crossroads": ("crossroads", "1.21.1-2.12.1"),
+    "pneumaticcraft-repressurized": ("pneumaticcraft-repressurized", "8.2.24"),
+    "patchouli": ("nU0bVIaL", "1.21.1-93-NEOFORGE"),
+    "geckolib": ("8BmcQJ2H", "4.9.3"),
+}
+
+
+def get(url, headers=None):
+    request = Request(url, headers={"User-Agent":"heatwaveqc/Too-Much-Tech-Modpack metadata audit", **(headers or {})})
+    with urlopen(request, timeout=20) as response:
+        return response.read()
+
+def api(url, headers=None):
+    return json.loads(get(url, headers))
+
+def source_identity(url):
+    u = urlsplit(url)
+    p = u.path.strip("/").split("/")
+    if u.scheme != "https":
+        raise ValueError("not HTTPS")
+    if u.hostname == "modrinth.com" and len(p) >= 2 and p[0] == "mod":
+        return "modrinth", p[1], p[3] if len(p)>=4 and p[2]=="version" else None
+    if u.hostname in {"www.curseforge.com", "curseforge.com"} and len(p)>=3 and p[:2]==["minecraft","mc-mods"]:
+        return "curseforge", p[2], p[4] if len(p)>=5 and p[3]=="files" and p[4].isdigit() else None
+    raise ValueError("unsupported provider identity")
+
+def mr(row, ident, ver):
+    base = "https://api.modrinth.com/v2"
+    project = api(base+"/project/"+quote(ident,safe=""))
+    if project.get("project_type") != "mod":
+        raise ValueError("provider project is not a mod")
+    if project["id"] != ident and project["slug"] != ident:
+        raise ValueError("project identity mismatch")
+    args = urlencode({"loaders":json.dumps([LOADER]),"game_versions":json.dumps([MC])})
+    versions = api(base+"/project/"+project["id"]+"/version?"+args)
+    eligible = [v for v in versions if MC in v["game_versions"] and LOADER in v["loaders"]]
+    if ver:
+        # URL version component can be an exact ID or a version-number slug.
+        eligible = [v for v in eligible if v["id"] == ver or v["version_number"] == ver]
+    elif row.get("survey_version"):
+        exact = [v for v in eligible if v["version_number"] == row["survey_version"]]
+        if exact: eligible = exact
+    if not eligible:
+        raise ValueError("no matching compatible version")
+    v = eligible[0] if ver else next((v for v in eligible if v["version_type"]=="release"), eligible[0])
+    f = [f for f in v["files"] if f["primary"] and f["filename"].endswith(".jar")]
+    if len(f)!=1: raise ValueError("no unique primary JAR")
+    return {"provider":"modrinth","project_id":project["id"],"version_id":v["id"],"version":v["version_number"],"channel":v["version_type"],"side":{"client":project.get("client_side"),"server":project.get("server_side")},"license":project.get("license"),"file":f[0],"dependencies":v.get("dependencies",[])}
+
+def cf(row, ident, ver, key):
+    if not key: raise ValueError("CurseForge API key unavailable; no unverified pin")
+    base = "https://api.curseforge.com/v1"
+    headers = {"x-api-key":key}
+    if ident.isdigit():
+        project = api(base+"/mods/"+ident,headers)["data"]
+    else:
+        q=urlencode({"gameId":432,"classId":6,"slug":ident})
+        projects=api(base+"/mods/search?"+q,headers)["data"]
+        matches=[p for p in projects if p["slug"]==ident]
+        if len(matches)!=1: raise ValueError("no unique CurseForge project")
+        project=matches[0]
+    pid=project["id"]
+    if ver:
+        files=[api(f"{base}/mods/{pid}/files/{ver}",headers)["data"]]
+    else:
+        files=api(f"{base}/mods/{pid}/files?"+urlencode({"gameVersion":MC,"modLoaderType":6,"pageSize":50}),headers)["data"]
+    eligible=[f for f in files if f["modId"]==pid and MC in f.get("gameVersions",[]) and "NeoForge" in f.get("gameVersions",[]) and f["fileName"].endswith(".jar")]
+    if not eligible: raise ValueError("no exact compatible NeoForge file")
+    if not ver and row.get("survey_version"):
+        s=row["survey_version"]
+        exact=[f for f in eligible if re.search(r"(?<![0-9.])"+re.escape(s)+r"(?![0-9.])",f["fileName"])]
+        if exact: eligible=exact
+    f=eligible[0] if ver else next((f for f in eligible if f["releaseType"]==1),eligible[0])
+    return {"provider":"curseforge","project_id":pid,"file_id":f["id"],"channel":f["releaseType"],"filename":f["fileName"],"hashes":f.get("hashes",[]),"download_url":f.get("downloadUrl"),"dependencies":f.get("dependencies",[]),"allow_distribution":project.get("allowModDistribution"),"license":"review official project license separately","project_url":project.get("links",{}).get("websiteUrl")}
+
+def inspect(row, donor_rows, key):
+    rid=row["id"]
+    if row["status"]=="pinned":
+        return {"id":rid,"status":"already-pinned","path":row["packwiz_file"]}
+    if row["status"]!="approved" or not row.get("targeted_inclusion"):
+        return {"id":rid,"status":"not-active","reason":row["status"]}
+    if row.get("selection_state")=="targeted_alternative" or row.get("goal_phase")=="isolated-experiment" or rid=="scorched-guns-2":
+        return {"id":rid,"status":"isolated-review","reason":"alternative or isolated test selection required"}
+    result={"id":rid}
+    donor=donor_rows.get(rid)
+    if donor:
+        result["donor_candidate"]={"source_commit":DONOR,"path":"mods/"+donor["packwiz_slug"]+".pw.toml","source":donor.get("source"),"version":donor.get("version")}
+    try:
+        provider,ident,ver=source_identity(row["project_url"])
+        if provider=="curseforge" and not key and rid in MIRRORS:
+            ident, ver = MIRRORS[rid]
+            result["mirror"] = "https://modrinth.com/mod/"+ident
+            result["candidate"]=mr(row,ident,ver)
+        else:
+            result["candidate"]=mr(row,ident,ver) if provider=="modrinth" else cf(row,ident,ver,key)
+        result["status"]="candidate"
+    except Exception as exc:
+        result["status"]="unresolved"
+        result["reason"]=f"{type(exc).__name__}: {exc}"
+    return result
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--output",type=Path,required=True)
+    args=p.parse_args()
+    rows=json.loads((ROOT/"manifest/mods.json").read_text())["mods"]
+    donor_rows={}
+    try:
+        donor_pack=tomllib.loads(get(DONOR_ROOT+"/pack.toml").decode())
+        current_pack=tomllib.loads((ROOT/"pack.toml").read_text())
+        if donor_pack["versions"]==current_pack["versions"]:
+            donor_rows={r["id"]:r for r in api(DONOR_ROOT+"/manifest/mods.json")["mods"] if r.get("enabled_in_pack") and r.get("packwiz_slug")}
+    except Exception as exc:
+        print("Donor lookup unavailable:",type(exc).__name__)
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results=list(pool.map(lambda row: inspect(row,donor_rows,os.environ.get("CF_API_KEY")),rows))
+    counts={}
+    for row in results:
+        counts[row["status"]]=counts.get(row["status"],0)+1
+        if row.get("status")=="candidate":
+            c=row["candidate"]
+            print("CANDIDATE",row["id"],c["provider"],c.get("version_id",c.get("file_id")))
+        elif row.get("status")=="unresolved":
+            print("UNRESOLVED",row["id"],row["reason"],"donor="+str("donor_candidate" in row))
+    args.output.write_text(json.dumps({"schema":1,"counts":counts,"rows":results},indent=2)+"\n")
+    print("Metadata-only census",counts,"donor candidates",sum("donor_candidate" in r for r in results))
+if __name__=="__main__": main()

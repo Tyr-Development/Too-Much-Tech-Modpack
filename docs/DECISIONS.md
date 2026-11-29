@@ -47,4 +47,8 @@ This ledger separates confirmed owner direction, bootstrap technical assumptions
 
 | TMT-0031 | 2026-11-21 | Owner-directed / high-priority experiment | CelesTech space technology | **Target CelesTech** as a high-priority technology inclusion, **not** a new core prerequisite. Its published 0.1.4 alpha (2026-11-21) supports Minecraft 1.21.1 NeoForge and needs GeckoLib 4.9.3+. Select GeckoLib as a shared required dependency, not a second gameplay system. Owner accepts speculative, very early alpha for *isolated tests first*, not a production-ready assertion. Star harvesting/creation, black holes, mining rockets, robotic fabrication/drones, cybernetic implants and replacement sky coexist as research goals alongside existing space/cyber mods. No JAR pinned, no game or server QA. |
 
+| TMT-0032 | 2026-11-28 | Owner-directed | Sandbox world | Install Lost Cities and In Control!; temporary start in ordinary Overworld. Eden has no modded generated structures; Earth city/spawn rules scoped to Earth when implemented. |
+| TMT-0033 | 2026-11-28 | Owner-directed | Roster extensions | Approve Scorched Guns 2 (one port), Create Gunsmithing, Big Cannons, New Age, Going Nuclear, Diesel Generators and Actually Additions; PRs #16/#20, subject to exact pin and compatibility review. |
+| TMT-0034 | 2026-11-28 | Owner-directed | Integration ownership | This integration-agent workstream is designated single writer for shared integration and packwiz; no automatic full build or release permission. |
+
 See [DESIGN.md](DESIGN.md) for the specific choices awaiting discussion.
