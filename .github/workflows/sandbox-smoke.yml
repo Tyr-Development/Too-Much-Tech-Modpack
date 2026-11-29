@@ -1,0 +1,23 @@
+name: Authorized sandbox server smoke
+on:
+  workflow_dispatch:
+    inputs:
+      approve_smoke:
+        type: boolean
+        default: false
+      expected_sha:
+        type: string
+        required: true
+      request_nonce:
+        type: string
+        required: false
+        default: ''
+permissions:
+  contents: read
+jobs:
+  refuse-default-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo 'Main registers the workflow only. Dispatch exact reviewed test/full-integration ref.'
+          exit 1
