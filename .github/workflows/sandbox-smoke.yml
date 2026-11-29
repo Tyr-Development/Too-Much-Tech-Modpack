@@ -1,0 +1,67 @@
+name: Authorized sandbox server smoke
+on:
+  workflow_dispatch:
+    inputs:
+      approve_smoke:
+        description: 'Owner authorizes this exact pinned roster assembly and disposable server boot (not Prism)'
+        type: boolean
+        default: false
+      expected_sha:
+        description: 'Exact reviewed integration SHA'
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  smoke:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.approve_smoke == true && github.ref == 'refs/heads/test/full-integration' && github.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify owner-approved SHA and scope
+        env:
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          assert not json.loads(Path("manifest/integration-sources.json").read_text())["streams"], "Donor assembly not implemented; refuse"
+          PY
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Quick checks
+        run: |
+          python3 scripts/validate_repo.py
+          python3 scripts/validate_integration.py
+          python3 -m unittest discover -s tests -v
+          python3 scripts/download_pinned_mods.py
+      - name: Record exact source and pinned roster
+        run: |
+          mkdir -p "${{ runner.temp }}/tmt-evidence"
+          git rev-parse HEAD > "${{ runner.temp }}/tmt-evidence/source-sha.txt"
+          cp pack.toml index.toml "${{ runner.temp }}/tmt-evidence/"
+          cp -a mods "${{ runner.temp }}/tmt-evidence/"
+      - name: Disposable assembly and server boot
+        run: bash scripts/smoke_sandbox.sh "${{ runner.temp }}/tmt-sandbox"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tmt-sandbox-smoke-evidence
+          path: |
+            ${{ runner.temp }}/tmt-evidence/
+            ${{ runner.temp }}/tmt-sandbox/server.log
+            ${{ runner.temp }}/tmt-sandbox/logs/latest.log
+            ${{ runner.temp }}/tmt-sandbox/crash-reports/
+          if-no-files-found: warn
