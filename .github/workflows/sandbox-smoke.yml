@@ -10,11 +10,16 @@ on:
         description: 'Exact reviewed integration SHA'
         type: string
         required: true
+      request_nonce:
+        description: 'One-use TMT bridge receipt; empty for direct owner manual dispatch'
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
 jobs:
   smoke:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.approve_smoke == true && github.ref == 'refs/heads/test/full-integration' && github.run_attempt == 1 }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.approve_smoke == true && github.ref == 'refs/heads/test/full-integration' && github.run_attempt == 1 && (github.actor_id == '22598785' || inputs.request_nonce != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -25,10 +30,18 @@ jobs:
       - name: Verify owner-approved SHA and scope
         env:
           EXPECTED_SHA: ${{ inputs.expected_sha }}
+          REQUEST_NONCE: ${{ inputs.request_nonce }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
           [[ "$(git rev-parse HEAD)" == "$EXPECTED_SHA" ]]
+          if [[ -n "$REQUEST_NONCE" ]]; then
+            [[ "$REQUEST_NONCE" =~ ^[0-9a-f]{32}$ ]]
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/tmt-qa-request/$REQUEST_NONCE" --jq .object.sha)" == "$EXPECTED_SHA" ]]
+          else
+            [[ "$GITHUB_ACTOR_ID" == 22598785 ]]
+          fi
           python3 - <<'PY'
           import json
           from pathlib import Path

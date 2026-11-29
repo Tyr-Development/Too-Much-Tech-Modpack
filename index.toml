@@ -109,3 +109,168 @@ metafile = true
 file = "mods/treechop.pw.toml"
 hash = "add3e02300f96550b7744c0f8769fffe66918cc33489474e22fc8352a4e32ce6"
 metafile = true
+
+[[files]]
+file = "mods/cc-tweaked.pw.toml"
+hash = "f221885e14a77b4b7684d11d1a8c1cf25b33a157bd3fcb75b732eef66910575d"
+metafile = true
+
+[[files]]
+file = "mods/create.pw.toml"
+hash = "067a87c37ba756516d5461b9c356130bbfa91a69b835f8e3738e218f9a5ed707"
+metafile = true
+
+[[files]]
+file = "mods/createaddition.pw.toml"
+hash = "01743a8ffce604348433702b80d2f6ce9f9967fbc5e275fa64f980e1d6c59f5f"
+metafile = true
+
+[[files]]
+file = "mods/ender-io.pw.toml"
+hash = "c96633bcad8cff8f7521d10200d1328fed314ef8ed04d65d032b7e07a797cc82"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-additions.pw.toml"
+hash = "16bd5037b30b197de816101a74ed1e6e12a8b990b358631476a68611fc5fc83d"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-generators.pw.toml"
+hash = "601d2b8be2d03dab2e6b82248d50a95ba8b8b8fd2f91a86086bcea11f4156df7"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-tools.pw.toml"
+hash = "1c08e8bfef8ef71db8cdc1a1ba13709c796c3719025a8fb114c786c737eb2a48"
+metafile = true
+
+[[files]]
+file = "mods/actually-additions.pw.toml"
+hash = "36d64682bb2897978223b24df42fdc6d05a066346c1f1305dc2936c9a52a11dd"
+metafile = true
+
+[[files]]
+file = "mods/dep-architectury-api.pw.toml"
+hash = "c92e267b20cfa100ee167fb9ba77089ae254c997c036e4ced561a90239400eb9"
+metafile = true
+
+[[files]]
+file = "mods/dep-athena-ctm.pw.toml"
+hash = "0a0102812c02bc6ab4479a3e7166d28d986945665162f33eed2dc3080c96bf51"
+metafile = true
+
+[[files]]
+file = "mods/dep-better-advanced-tooltips.pw.toml"
+hash = "4c1a0e9cc671e3f4e5c29922ced59f8f791e52e927eaa2526a01ba6e1cba303b"
+metafile = true
+
+[[files]]
+file = "mods/dep-codechicken-lib.pw.toml"
+hash = "d6749bd85dc1d4e9f5f5a0bbc5a5068f4012cc3fda309792e2bff628f5b2aec9"
+metafile = true
+
+[[files]]
+file = "mods/dep-mezzconfig.pw.toml"
+hash = "e9ec005ec8251aadbdc7377d4e754423da0cea80f2553a7ad738a7503b66cc0a"
+metafile = true
+
+[[files]]
+file = "mods/dep-rhino.pw.toml"
+hash = "1a5d3971c793daf3f3d5b62eaf95575eadc640331187f695f5deff2944990d24"
+metafile = true
+
+[[files]]
+file = "mods/jei.pw.toml"
+hash = "f8b7d798cebe1708da0fb9f5bc826038c1af8967fd2c9a777821ad7039dc6182"
+metafile = true
+
+[[files]]
+file = "mods/kubejs.pw.toml"
+hash = "4afde45f2c8e5f281f6631255e1124239d0b473998cec9c37d60d5069efbeac4"
+metafile = true
+
+[[files]]
+file = "mods/lootjs.pw.toml"
+hash = "25c7da0484fb3f8ace34022e4f18ea5fcc402b5a3c98c75a1a6a73c772a2416f"
+metafile = true
+
+[[files]]
+file = "mods/oritech.pw.toml"
+hash = "da7d5a182a1c18dec1758f81ce886f9f3409cff4e0250b8baedd02eea02ea2fc"
+metafile = true
+
+[[files]]
+file = "mods/patchouli.pw.toml"
+hash = "bf69f4953eb16f1a28316df6e9b20beab4b326acef6b1593c0feef18de4912f9"
+metafile = true
+
+[[files]]
+file = "mods/applied-energistics-2.pw.toml"
+hash = "b22753e3b08410e3e2ee832d8259aa2c293bb81b5409ff2ea1806efb7ae16249"
+metafile = true
+
+[[files]]
+file = "mods/dep-brandons-core.pw.toml"
+hash = "c032702edc060315da7e1d14e5c0eb7b1f5a0c99c2a7c5a070d17c4a04f6d226"
+metafile = true
+
+[[files]]
+file = "mods/dep-cloth-config.pw.toml"
+hash = "4517ac2439ff207e0eff4ada7b0093af14a8fd693f09846316b98a99a834ef4f"
+metafile = true
+
+[[files]]
+file = "mods/dep-common-storage-lib.pw.toml"
+hash = "ceba7554c309e59c2b095f39b3f6cd33faf65ec724411696a4f836cc55ebabc3"
+metafile = true
+
+[[files]]
+file = "mods/dep-ender-io-conduit-optimizer.pw.toml"
+hash = "90973ebac01d1d645378a333421ffffa71cf9d9f5e3b6b65bc2925807c009f17"
+metafile = true
+
+[[files]]
+file = "mods/dep-guideme.pw.toml"
+hash = "73acc3ee77bbfe95fe901270fb93f03229343ca73e5ed569a9e987708107f52e"
+metafile = true
+
+[[files]]
+file = "mods/dep-resourceful-config.pw.toml"
+hash = "777a0487c2b458701bc6689ce665df23990d2d9cf16213346d53c9cade35c2cf"
+metafile = true
+
+[[files]]
+file = "mods/dep-resourceful-lib.pw.toml"
+hash = "36c7e1d360de3bafd5c4b8c7cd2aa1bf9ccae8be5ed94379d95f69fd48aa5ca2"
+metafile = true
+
+[[files]]
+file = "mods/dep-titanium.pw.toml"
+hash = "10445a2ed61c23eef2abf2d6d57c8ad1db91577dbe412b587dd79c09c00301f7"
+metafile = true
+
+[[files]]
+file = "mods/draconic-evolution.pw.toml"
+hash = "43adf3c91d4f3110faf3cf5bf0632719ff2a61422c129fcbe8873cbb480731f7"
+metafile = true
+
+[[files]]
+file = "mods/enderio-evolution.pw.toml"
+hash = "e71fbf92e4093fe14fed34fad3ff5ac276161120a107e8e466b4aa733406b55f"
+metafile = true
+
+[[files]]
+file = "mods/industrial-foregoing.pw.toml"
+hash = "28cf41968c14675c7a687fda03be96161f74dcc47d2dd0cc6d3c6a3b089cecf8"
+metafile = true
+
+[[files]]
+file = "mods/powah-rearchitected.pw.toml"
+hash = "24bc23d8c0be522604d41a71f81ec88ffc8b188123c668605e04ad857986172e"
+metafile = true
+
+[[files]]
+file = "mods/prefab.pw.toml"
+hash = "491e79b19a754d3a9e4bfbb93fc50a97bdd38ca829e45acb02c74f6b887c13d7"
+metafile = true
