@@ -133,6 +133,40 @@ def inspect(row, donor_rows, key):
         result["reason"]=f"{type(exc).__name__}: {exc}"
     return result
 
+
+def required_libraries(results, rows):
+    # Only dependencies explicitly declared by an approved tech/infrastructure candidate.
+    # Return reviewable candidate rows; actual promotion requires integration writer.
+    known = {r["candidate"]["project_id"] for r in results if r.get("candidate",{}).get("provider")=="modrinth"}
+    known |= {r.get("provider_project_id") for r in rows if r["status"]=="pinned"}
+    ids={r["id"] for r in rows}
+    parent_ids={r["id"] for r in rows if r.get("category") in {"tech","shared-infrastructure"} or r["id"] in {"crossroads","essentials","patchouli","geckolib","jei","almostunified","lootjs","create-new-age"}}
+    pending=[r for r in results if r["id"] in parent_ids and r.get("candidate",{}).get("provider")=="modrinth"]
+    extra=[]
+    while pending and len(extra)<50:
+        parent=pending.pop(0)
+        for dep in parent["candidate"].get("dependencies",[]):
+            if dep.get("dependency_type")!="required":continue
+            pid,vid=dep.get("project_id"),dep.get("version_id")
+            if not pid or pid in known:continue
+            known.add(pid)
+            try:
+                candidate=mr({},pid,vid)
+                proj=api("https://api.modrinth.com/v2/project/"+pid)
+                slug=proj["slug"]
+                if slug in ids: raise ValueError("existing manifest ID requires reconciliation")
+                # Declared provider dependency, not a separately chosen gameplay feature.
+                rid="dep-"+slug
+                if rid in ids: raise ValueError("duplicate dependency row")
+                ids.add(rid)
+                entry={"id":rid,"name":proj["title"],"status":"approved","category":"required-library","targeted_inclusion":True,"selection_state":"targeted","project_url":"https://modrinth.com/mod/"+pid,"packwiz_installed":False,"selection_source":"Required provider dependency of "+parent["id"],"notes":"Dependency only; provider-declared closure, runtime QA pending."}
+                result={"id":rid,"status":"candidate","candidate":candidate,"dependency_row":entry}
+                extra.append(result);pending.append(result)
+                print("DEPENDENCY_CANDIDATE",rid,pid,"required by",parent["id"])
+            except Exception as exc:
+                print("DEPENDENCY_UNRESOLVED",pid,type(exc).__name__,str(exc))
+    return extra
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--output",type=Path,required=True)
@@ -149,6 +183,7 @@ def main():
     from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max_workers=4) as pool:
         results=list(pool.map(lambda row: inspect(row,donor_rows,os.environ.get("CF_API_KEY")),rows))
+    results.extend(required_libraries(results, rows))
     counts={}
     for row in results:
         counts[row["status"]]=counts.get(row["status"],0)+1

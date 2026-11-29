@@ -12,7 +12,7 @@ from download_pinned_mods import check_url
 ROOT=Path(__file__).resolve().parents[1]
 STANDARD_LICENSES={"MIT","Apache-2.0","BSD-2-Clause","BSD-3-Clause","ISC","MPL-2.0","LGPL-2.1-only","LGPL-2.1-or-later","LGPL-3.0-only","LGPL-3.0-or-later","GPL-2.0-only","GPL-2.0-or-later","GPL-3.0-only","GPL-3.0-or-later","AGPL-3.0-only","AGPL-3.0-or-later","CC0-1.0","Unlicense","CC-BY-4.0","CC-BY-SA-4.0"}
 # Exact publisher-hosted originals for private QA only; no rehosting or redistribution.
-DOWNLOAD_ONLY={"create":"LicenseRef-Create-Mod-License","draconic-evolution":"LicenseRef-CoFH-Dont-Be-a-Jerk-License","applied-energistics-2":"LicenseRef-Multiple","cc-tweaked":"LicenseRef-CCPL"}
+DOWNLOAD_ONLY={"create":"LicenseRef-Create-Mod-License","draconic-evolution":"LicenseRef-CoFH-Dont-Be-a-Jerk-License","applied-energistics-2":"LicenseRef-Multiple","cc-tweaked":"LicenseRef-CCPL","patchouli":"CC-BY-NC-SA-3.0","enderio-evolution":"LicenseRef-All-Rights-Reserved"}
 
 def sha(data): return hashlib.sha256(data.encode()).hexdigest()
 def q(value): return json.dumps(value,ensure_ascii=True)
@@ -38,6 +38,13 @@ def describe(c, rid):
 def plan(root, census):
     reg=json.loads((root/"manifest/mods.json").read_text())
     rows={r["id"]:r for r in reg["mods"]}
+    dependency_rows={}
+    for result in census["rows"]:
+        row=result.get("dependency_row")
+        if row:
+            if row["id"] in rows: raise ValueError("dependency row collision")
+            rows[row["id"]]=row
+            dependency_rows[row["id"]]=row
     index=(root/"index.toml").read_text()
     current=tomllib.loads(index)
     existing={p["file"] for p in current.get("files",[])}
@@ -91,7 +98,7 @@ def plan(root, census):
         content="\n".join(["name = "+q(rows[rid]["name"]),"filename = "+q(name),"side = "+q(side),"","[download]","url = "+q(url),'hash-format = "sha512"',"hash = "+q(h),"","[update.modrinth]","mod-id = "+q(c["project_id"]),"version = "+q(c["version_id"]),""])
         files[rel]=content
         index+="\n[[files]]\nfile = "+q(rel)+"\nhash = "+q(sha(content))+"\nmetafile = true\n"
-        records[rid]={"status":"pinned","packwiz_installed":True,"packwiz_file":rel,"version":c["version"],"provider_project_id":c["project_id"],"provider_version_id":c["version_id"],"provider_license":lic,"declared_dependencies":c["dependencies"],"runtime_tested":False,"distribution_review_pending":lic in DOWNLOAD_ONLY.values()}
+        records[rid]={**dependency_rows.get(rid,{}),"status":"pinned","packwiz_installed":True,"packwiz_file":rel,"version":c["version"],"provider_project_id":c["project_id"],"provider_version_id":c["version_id"],"provider_license":lic,"declared_dependencies":c["dependencies"],"runtime_tested":False,"distribution_review_pending":lic in DOWNLOAD_ONLY.values()}
     pack=(root/"pack.toml").read_text()
     pack,n=re.subn(r'(?m)^hash = "[0-9a-f]{64}"$',"hash = "+q(sha(index)),pack)
     if n!=1: raise ValueError("ambiguous index hash")

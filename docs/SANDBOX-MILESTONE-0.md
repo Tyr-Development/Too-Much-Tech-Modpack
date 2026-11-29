@@ -30,3 +30,5 @@ CI [46229674115](https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/run
 
 ### Second pin pass and dispatch wiring
 Publisher Modrinth mirrors expanded to Mekanism modules, Create Crafts & Additions, Ender IO and Evolution; Patchouli uses exact NeoForge release ID BIogJv2D. CC-BY permitted for private metadata-linked QA. Four identified custom-license tech releases are eligible for official provider downloads only, not redistribution; distribution review remains pending. Independent console #23 and main bridge PR #24; integration runner validates exact TMT receipt or direct owner identity. No smoke or release authorized by this change. See CI evidence before merging.
+
+Second reviewed batch: seven exact pins from CI 46232732742: Create, Create Crafts & Additions, Ender IO, CC:Tweaked, Mekanism Generators/Additions/Tools. 29 total. Runtime NOT RUN.

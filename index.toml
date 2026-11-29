@@ -109,3 +109,38 @@ metafile = true
 file = "mods/treechop.pw.toml"
 hash = "add3e02300f96550b7744c0f8769fffe66918cc33489474e22fc8352a4e32ce6"
 metafile = true
+
+[[files]]
+file = "mods/cc-tweaked.pw.toml"
+hash = "f221885e14a77b4b7684d11d1a8c1cf25b33a157bd3fcb75b732eef66910575d"
+metafile = true
+
+[[files]]
+file = "mods/create.pw.toml"
+hash = "067a87c37ba756516d5461b9c356130bbfa91a69b835f8e3738e218f9a5ed707"
+metafile = true
+
+[[files]]
+file = "mods/createaddition.pw.toml"
+hash = "01743a8ffce604348433702b80d2f6ce9f9967fbc5e275fa64f980e1d6c59f5f"
+metafile = true
+
+[[files]]
+file = "mods/ender-io.pw.toml"
+hash = "c96633bcad8cff8f7521d10200d1328fed314ef8ed04d65d032b7e07a797cc82"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-additions.pw.toml"
+hash = "16bd5037b30b197de816101a74ed1e6e12a8b990b358631476a68611fc5fc83d"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-generators.pw.toml"
+hash = "601d2b8be2d03dab2e6b82248d50a95ba8b8b8fd2f91a86086bcea11f4156df7"
+metafile = true
+
+[[files]]
+file = "mods/mekanism-tools.pw.toml"
+hash = "1c08e8bfef8ef71db8cdc1a1ba13709c796c3719025a8fb114c786c737eb2a48"
+metafile = true

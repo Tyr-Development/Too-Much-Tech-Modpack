@@ -1179,7 +1179,7 @@
     {
       "id": "cc-tweaked",
       "name": "CC: Tweaked",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/cc-tweaked/version/KNdTEfUA",
       "category": "tech",
       "survey_version": "1.121.0",
@@ -1188,17 +1188,26 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "TMM compatible version reference; programmable turtles are optional fun rather than mandatory progression.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/cc-tweaked.pw.toml",
+      "version": "1.121.0",
+      "provider_project_id": "gu7yAYhd",
+      "provider_version_id": "KNdTEfUA",
+      "provider_license": "LicenseRef-CCPL",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": true,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232732742"
     },
     {
       "id": "create",
       "name": "Create",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/create",
       "category": "tech",
       "survey_version": "6.0.10",
@@ -1207,17 +1216,26 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Kinetic contraptions and engineering creativity; avoid making Create compulsory for every machine.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/create.pw.toml",
+      "version": "6.0.10+mc1.21.1",
+      "provider_project_id": "LNytGWDc",
+      "provider_version_id": "UjX6dr61",
+      "provider_license": "LicenseRef-Create-Mod-License",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": true,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232732742"
     },
     {
       "id": "createaddition",
       "name": "Create Crafts & Additions",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/createaddition",
       "category": "tech",
       "survey_version": "1.7.2",
@@ -1226,12 +1244,21 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Bridge FE to kinetic power (motor/alternator); verify conversion loop exploits.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/createaddition.pw.toml",
+      "version": "neoforge-1.21.1-1.7.2",
+      "provider_project_id": "kU1G12Nn",
+      "provider_version_id": "hsjVajlP",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232732742"
     },
     {
       "id": "draconic-evolution",
@@ -1255,7 +1282,7 @@
     {
       "id": "ender-io",
       "name": "Ender IO",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/ender-io",
       "category": "tech",
       "survey_version": "8.2.14-beta",
@@ -1264,13 +1291,53 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Official Ender IO base mod (team rewrite), 1.21.1 NeoForge 8.2.14-beta; Evolution is its separate dependent addon, NOT a competing implementation. Upstream recent beta notes include server crash fixes.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
       "selection_state": "targeted",
-      "selection_gate": "Base requirement for Ender IO: Evolution; confirm exact beta artifact/dependencies and runtime compatibility before packwiz pin."
+      "selection_gate": "Base requirement for Ender IO: Evolution; confirm exact beta artifact/dependencies and runtime compatibility before packwiz pin.",
+      "packwiz_file": "mods/ender-io.pw.toml",
+      "version": "v8.2.14-beta",
+      "provider_project_id": "49ZofO4f",
+      "provider_version_id": "dwJgjnxp",
+      "provider_license": "Unlicense",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "b1ZV3DIJ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "Ce6I4WUE",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "u6dRKJwZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "XxWD5pD3",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "gu7yAYhd",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232732742"
     },
     {
       "id": "enderio-evolution",
@@ -1632,7 +1699,7 @@
     {
       "id": "mekanism-additions",
       "name": "Mekanism Additions",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/mekanism-additions",
       "category": "tech",
       "survey_version": "10.7.19.85",
@@ -1641,17 +1708,33 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Needs independent target file verification; main page search showed stale older releases.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/mekanism-additions.pw.toml",
+      "version": "10.7.19.85",
+      "provider_project_id": "a6F3uASn",
+      "provider_version_id": "6mkdykZa",
+      "provider_license": "MIT",
+      "declared_dependencies": [
+        {
+          "version_id": "5KzzycBT",
+          "project_id": "Ce6I4WUE",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232732742"
     },
     {
       "id": "mekanism-generators",
       "name": "Mekanism Generators",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/mekanism-generators",
       "category": "tech",
       "survey_version": "10.7.19.85",
@@ -1660,17 +1743,33 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Matching separately distributed module, critical to full power progression; verify dependency lock.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/mekanism-generators.pw.toml",
+      "version": "10.7.19.85",
+      "provider_project_id": "OFVYKsAk",
+      "provider_version_id": "a6gl7srE",
+      "provider_license": "MIT",
+      "declared_dependencies": [
+        {
+          "version_id": "5KzzycBT",
+          "project_id": "Ce6I4WUE",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232732742"
     },
     {
       "id": "mekanism-tools",
       "name": "Mekanism Tools",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/mekanism-tools",
       "category": "tech",
       "survey_version": "10.7.19.85",
@@ -1679,12 +1778,28 @@
       "review_date": "2026-11-20",
       "source_origin": "upstream-release-survey",
       "notes": "Matching separate module; gear choice should not trivialize early tools.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "1.21.1 NeoForge release metadata; full dependency/runtime compatibility NOT tested",
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted"
+      "selection_state": "targeted",
+      "packwiz_file": "mods/mekanism-tools.pw.toml",
+      "version": "10.7.19.85",
+      "provider_project_id": "tqQpq1lt",
+      "provider_version_id": "v5zlSE9s",
+      "provider_license": "MIT",
+      "declared_dependencies": [
+        {
+          "version_id": "5KzzycBT",
+          "project_id": "Ce6I4WUE",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46232732742"
     },
     {
       "id": "mob-grinding-utils",
