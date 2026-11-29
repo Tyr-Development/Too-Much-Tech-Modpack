@@ -22,4 +22,8 @@ Owner explicitly approved the character, voice, opening dialogue and narrative r
 
 Owner follow-up on 2026-11-28: Ohm protects humanity even against the player. Villager massacres can provoke Resistance Murderbots; the player may find the singular Earth structure Ohm Base and destroy Ohm, disabling the quest book for the entire server. This deliberately rejects player-only quest penalties and an indestructible narrator. The advancement **Ohm My God, What Have I Done?** recognizes defeating the first Resistance Murderbot. Exact implementation, balance and administrative recovery remain open; see the narrative specification.
 
+### TMT-WORLD-20261128-01 — Eden–Nether seamless excavation (owner-directed, experimental)
+
+Owner approved the development target on 2026-11-28: persistent, bidirectional 1:1-coordinate bedrock breaches linking Eden to the subterranean Nether (The Below), preferably using local horizontal Immersive Portals CE portals. Local breaches are preferred over global stacking to limit server overhead. Compare no-mod, local-breach and globally stacked baselines; target less than 10% additional steady-state server MSPT in ordinary gameplay. Validate compatibility, safe traversal, persistence, claims and entity migration. If the experiment fails, preserve excavation access with a lightweight custom transition. See [development issue #26](https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/26) for acceptance and benchmark details. This is an approved development goal, not an installed mod, runtime acceptance or full-build authorization. Ore-free Eden remains an open choice.
+
 See [DESIGN.md](DESIGN.md) for the specific choices awaiting discussion.
