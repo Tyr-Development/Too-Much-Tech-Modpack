@@ -67,6 +67,8 @@ jobs:
           cp pack.toml index.toml "${{ runner.temp }}/tmt-evidence/"
           cp -a mods "${{ runner.temp }}/tmt-evidence/"
       - name: Disposable assembly and server boot
+        env:
+          CF_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: bash scripts/smoke_sandbox.sh "${{ runner.temp }}/tmt-sandbox"
       - uses: actions/upload-artifact@v4
         if: always()

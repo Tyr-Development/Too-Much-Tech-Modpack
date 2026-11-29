@@ -7,7 +7,11 @@ import re
 import tomllib
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit, quote
-from urllib.request import Request, urlopen
+from urllib.request import Request, urlopen, build_opener, HTTPRedirectHandler
+from urllib.error import HTTPError
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs): return None
 
 ROOT = Path(__file__).resolve().parents[1]
 DONOR = "4675ce623c2a72d82f1e5d9849088a102f9a16b6"
@@ -42,6 +46,9 @@ MIRRORS = {
 
 def get(url, headers=None):
     request = Request(url, headers={"User-Agent":"heatwaveqc/Too-Much-Tech-Modpack metadata audit", **(headers or {})})
+    if headers and "x-api-key" in headers:
+        if urlsplit(url).netloc!="api.curseforge.com" or urlsplit(url).scheme!="https": raise ValueError("invalid credential destination")
+        with build_opener(NoRedirect()).open(request,timeout=20) as response: return response.read()
     with urlopen(request, timeout=20) as response:
         return response.read()
 
@@ -109,7 +116,7 @@ def cf(row, ident, ver, key):
         exact=[f for f in eligible if re.search(r"(?<![0-9.])"+re.escape(s)+r"(?![0-9.])",f["fileName"])]
         if exact: eligible=exact
     f=eligible[0] if ver else next((f for f in eligible if f["releaseType"]==1),eligible[0])
-    return {"provider":"curseforge","project_id":pid,"file_id":f["id"],"channel":f["releaseType"],"filename":f["fileName"],"hashes":f.get("hashes",[]),"download_url":f.get("downloadUrl"),"dependencies":f.get("dependencies",[]),"allow_distribution":project.get("allowModDistribution"),"license":"review official project license separately","project_url":project.get("links",{}).get("websiteUrl")}
+    return {"provider":"curseforge","project_id":pid,"file_id":f["id"],"channel":f["releaseType"],"filename":f["fileName"],"hashes":f.get("hashes",[]),"download_available":bool(f.get("downloadUrl")),"dependencies":f.get("dependencies",[]),"allow_distribution":project.get("allowModDistribution"),"license":"review official project license separately","project_url":project.get("links",{}).get("websiteUrl")}
 
 def inspect(row, donor_rows, key):
     rid=row["id"]
@@ -134,7 +141,7 @@ def inspect(row, donor_rows, key):
         result["status"]="candidate"
     except Exception as exc:
         result["status"]="unresolved"
-        result["reason"]=f"{type(exc).__name__}: {exc}"
+        result["reason"]=f"HTTP {exc.code}" if isinstance(exc,HTTPError) else (str(exc) if isinstance(exc,ValueError) else type(exc).__name__)
     return result
 
 
