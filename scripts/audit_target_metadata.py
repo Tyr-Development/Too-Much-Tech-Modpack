@@ -22,10 +22,16 @@ MIRRORS = {
     "actually-additions": ("actually-additions", "iNeJmgFj"),
     "essentials": ("essentialsmod", "JBj75QBi"),
     "mekanism": ("mekanism", "10.7.19.85"),
+    "mekanism-generators": ("mekanism-generators", "10.7.19.85"),
+    "mekanism-additions": ("mekanism-additions", "10.7.19.85"),
+    "mekanism-tools": ("mekanism-tools", "10.7.19.85"),
+    "createaddition": ("createaddition", None),
+    "ender-io": ("enderio", None),
+    "enderio-evolution": ("enderio_evolution", None),
     "oritech": ("oritech", "1.2.13"),
     "crossroads": ("crossroads", "1.21.1-2.12.1"),
     "pneumaticcraft-repressurized": ("pneumaticcraft-repressurized", "8.2.24"),
-    "patchouli": ("nU0bVIaL", "1.21.1-93-NEOFORGE"),
+    "patchouli": ("nU0bVIaL", "BIogJv2D"),
     "geckolib": ("8BmcQJ2H", "4.9.3"),
 }
 
@@ -65,6 +71,9 @@ def mr(row, ident, ver):
     elif row.get("survey_version"):
         exact = [v for v in eligible if v["version_number"] == row["survey_version"]]
         if exact: eligible = exact
+        elif row.get("id") in {"ender-io","enderio-evolution","createaddition"}:
+            version = row["survey_version"]
+            eligible = [v for v in eligible if version.lower() in v["version_number"].lower() or any(version.lower() in f["filename"].lower() for f in v["files"])]
     if not eligible:
         raise ValueError("no matching compatible version")
     v = eligible[0] if ver else next((v for v in eligible if v["version_type"]=="release"), eligible[0])

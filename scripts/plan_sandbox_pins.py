@@ -10,12 +10,14 @@ from urllib.parse import urlsplit
 from download_pinned_mods import check_url
 
 ROOT=Path(__file__).resolve().parents[1]
-STANDARD_LICENSES={"MIT","Apache-2.0","BSD-2-Clause","BSD-3-Clause","ISC","MPL-2.0","LGPL-2.1-only","LGPL-2.1-or-later","LGPL-3.0-only","LGPL-3.0-or-later","GPL-2.0-only","GPL-2.0-or-later","GPL-3.0-only","GPL-3.0-or-later","AGPL-3.0-only","AGPL-3.0-or-later","CC0-1.0","Unlicense"}
+STANDARD_LICENSES={"MIT","Apache-2.0","BSD-2-Clause","BSD-3-Clause","ISC","MPL-2.0","LGPL-2.1-only","LGPL-2.1-or-later","LGPL-3.0-only","LGPL-3.0-or-later","GPL-2.0-only","GPL-2.0-or-later","GPL-3.0-only","GPL-3.0-or-later","AGPL-3.0-only","AGPL-3.0-or-later","CC0-1.0","Unlicense","CC-BY-4.0","CC-BY-SA-4.0"}
+# Exact publisher-hosted originals for private QA only; no rehosting or redistribution.
+DOWNLOAD_ONLY={"create":"LicenseRef-Create-Mod-License","draconic-evolution":"LicenseRef-CoFH-Dont-Be-a-Jerk-License","applied-energistics-2":"LicenseRef-Multiple","cc-tweaked":"LicenseRef-CCPL"}
 
 def sha(data): return hashlib.sha256(data.encode()).hexdigest()
 def q(value): return json.dumps(value,ensure_ascii=True)
 
-def describe(c):
+def describe(c, rid):
     f=c["file"]
     name=f["filename"]
     if Path(name).name!=name or "\\" in name or not name.endswith(".jar"): raise ValueError("invalid filename")
@@ -24,7 +26,7 @@ def describe(c):
     h=f["hashes"].get("sha512")
     if not h or not re.fullmatch("[0-9a-f]{128}",h): raise ValueError("missing SHA512")
     license_id=(c.get("license") or {}).get("id")
-    if license_id not in STANDARD_LICENSES: raise ValueError("manual license review: "+str(license_id))
+    if license_id not in STANDARD_LICENSES and DOWNLOAD_ONLY.get(rid)!=license_id: raise ValueError("manual license review: "+str(license_id))
     client,server=c["side"]["client"],c["side"]["server"]
     active={"required","optional"}
     if client in active and server in active: side="both"
@@ -57,7 +59,7 @@ def plan(root, census):
         if result["status"]!="candidate" or c.get("provider")!="modrinth": continue
         if row["status"]!="approved" or not row.get("targeted_inclusion"): continue
         try:
-            name,url,h,side,lic=describe(c)
+            name,url,h,side,lic=describe(c, rid)
             if c["project_id"] in old or c["project_id"] in by_project or name in names: raise ValueError("duplicate project or filename")
             by_project[c["project_id"]]=rid
             names.add(name)
@@ -89,7 +91,7 @@ def plan(root, census):
         content="\n".join(["name = "+q(rows[rid]["name"]),"filename = "+q(name),"side = "+q(side),"","[download]","url = "+q(url),'hash-format = "sha512"',"hash = "+q(h),"","[update.modrinth]","mod-id = "+q(c["project_id"]),"version = "+q(c["version_id"]),""])
         files[rel]=content
         index+="\n[[files]]\nfile = "+q(rel)+"\nhash = "+q(sha(content))+"\nmetafile = true\n"
-        records[rid]={"status":"pinned","packwiz_installed":True,"packwiz_file":rel,"version":c["version"],"provider_project_id":c["project_id"],"provider_version_id":c["version_id"],"provider_license":lic,"declared_dependencies":c["dependencies"],"runtime_tested":False}
+        records[rid]={"status":"pinned","packwiz_installed":True,"packwiz_file":rel,"version":c["version"],"provider_project_id":c["project_id"],"provider_version_id":c["version_id"],"provider_license":lic,"declared_dependencies":c["dependencies"],"runtime_tested":False,"distribution_review_pending":lic in DOWNLOAD_ONLY.values()}
     pack=(root/"pack.toml").read_text()
     pack,n=re.subn(r'(?m)^hash = "[0-9a-f]{64}"$',"hash = "+q(sha(index)),pack)
     if n!=1: raise ValueError("ambiguous index hash")
