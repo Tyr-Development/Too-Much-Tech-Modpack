@@ -2,6 +2,7 @@
 """Hash-verified indexed artifacts only; static check is safe for quick CI."""
 import argparse
 import hashlib
+import os
 from pathlib import Path, PurePosixPath
 import re
 import tomllib
@@ -17,10 +18,25 @@ def check_url(url):
         raise ValueError("Unapproved artifact origin")
     return url
 
+CF_CDN={"mediafilez.forgecdn.net","edge.forgecdn.net"}
+
+def artifact_request(url, key=None):
+    check_url(url)
+    req=Request(url,headers={"User-Agent":"TooMuchTech-CI/1.0"})
+    if urlsplit(url).hostname in CF_CDN:
+        if not key: raise ValueError("Missing CURSEFORGE_API_KEY; add repository Actions secret")
+        req.add_unredirected_header("x-api-key",key)
+    return req
+
 class SafeRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         check_url(newurl)
-        return super().redirect_request(req,fp,code,msg,headers,newurl)
+        # Never forward credentials across redirects, even to another approved CDN.
+        result=super().redirect_request(req,fp,code,msg,headers,newurl)
+        if result is not None and urlsplit(newurl).hostname in CF_CDN and urlsplit(req.full_url).hostname in CF_CDN:
+            key=req.get_header("X-api-key")
+            if key: result.add_unredirected_header("x-api-key",key)
+        return result
 
 def pins(root):
     idx=tomllib.loads((root/"index.toml").read_text())
@@ -48,7 +64,7 @@ def pins(root):
         yield m,url
 
 def fetch(m,url):
-    with build_opener(SafeRedirect()).open(Request(url,headers={"User-Agent":"TooMuchTech-CI/1.0"}),timeout=90) as response:
+    with build_opener(SafeRedirect()).open(artifact_request(url,os.environ.get("CF_API_KEY")),timeout=90) as response:
         data=response.read()
     d=m["download"]
     if hashlib.new(d["hash-format"],data).hexdigest()!=d["hash"].lower(): raise ValueError("hash mismatch: "+m["filename"])

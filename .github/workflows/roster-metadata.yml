@@ -4,6 +4,9 @@ on:
     branches: [test/full-integration]
     paths:
       - 'scripts/audit_target_metadata.py'
+      - 'scripts/probe_curseforge_auth.py'
+      - 'scripts/preview_jdt_pin.py'
+      - 'scripts/download_pinned_mods.py'
       - 'scripts/plan_sandbox_pins.py'
       - 'manifest/mods.json'
       - '.github/workflows/roster-metadata.yml'
