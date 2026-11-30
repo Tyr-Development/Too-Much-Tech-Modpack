@@ -9,6 +9,9 @@ on:
   workflow_run:
     workflows: ["Authorized sandbox server smoke"]
     types: [completed]
+  # Recovery for suppressed/missed workflow_run events; publication only.
+  schedule:
+    - cron: '17,47 * * * *'
   push:
     branches: [main]
     paths: ['manifest/unstable-publication-seed.json']
@@ -20,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: ${{ github.repository == 'heatwaveqc/Too-Much-Tech-Modpack' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.actor_id == '22598785') || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.head_branch == 'test/full-integration')) }}
+    if: ${{ github.repository == 'heatwaveqc/Too-Much-Tech-Modpack' && (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.actor_id == '22598785') || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.head_branch == 'test/full-integration')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -35,4 +38,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SOURCE_RUN: ${{ github.event.inputs.source_run || github.event.workflow_run.id }}
+          RECONCILE_LATEST: ${{ github.event_name == 'schedule' && '1' || '' }}
         run: python3 scripts/publish_unstable_prism.py

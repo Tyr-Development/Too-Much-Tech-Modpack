@@ -145,13 +145,14 @@ def publish(run_id, attempt, snap, artifact, path, digest, meta):
            "--title",TITLE,"--notes",notes)
         rel = release_or_none()
     staged_name = f"Too-Much-Tech-Unstable-{run_id}-{attempt}.zip"
-    require(not any(a["name"] == staged_name for a in rel["assets"]), "Stage already exists; inspect publication before retry")
     staged_file = path.with_name(staged_name)
     path.rename(staged_file)
-    gh("release","upload",RELEASE,str(staged_file)+"#"+label,"--repo",REPO)
-    rel = release_or_none()
-    staged = next(a for a in rel["assets"] if a["name"] == staged_name)
-    require(staged["state"] == "uploaded" and staged["digest"] == "sha256:"+digest and staged["size"] == staged_file.stat().st_size, "Uploaded staged asset failed integrity check")
+    staged = next((a for a in rel["assets"] if a["name"] == staged_name),None)
+    if staged is None:
+        gh("release","upload",RELEASE,str(staged_file)+"#"+label,"--repo",REPO)
+        rel = release_or_none()
+        staged = next(a for a in rel["assets"] if a["name"] == staged_name)
+    require(staged["state"] == "uploaded" and staged["digest"] == "sha256:"+digest and staged["size"] == staged_file.stat().st_size and staged["label"] == label, "Staged asset failed integrity/provenance check")
     existing = current_asset(rel)
     archived = None
     if existing:
@@ -171,8 +172,41 @@ def publish(run_id, attempt, snap, artifact, path, digest, meta):
             patch_asset(archived,existing["name"],archived["label"])
         raise
     gh("release","edit",RELEASE,"--repo",REPO,"--prerelease","--latest=false","--title",TITLE,"--notes",notes)
+    verify_fixed(run_id,attempt,snap,"sha256:"+digest)
     print("PUBLISHED https://github.com/"+REPO+"/releases/download/unstable/"+FIXED)
     print("SHA-256 "+digest)
+
+def latest_prism_run():
+    # A successful server-only smoke is not a Prism candidate. Inspect actual
+    # package/upload step conclusions before choosing the newest eligible run.
+    runs = api("actions/workflows/sandbox-smoke.yml/runs?branch=test%2Ffull-integration&event=workflow_dispatch&status=success&per_page=100")["workflow_runs"]
+    for run in sorted(runs,key=lambda r:r["id"],reverse=True):
+        if not (run["status"]=="completed" and run["conclusion"]=="success" and run["event"]=="workflow_dispatch" and run["head_branch"]=="test/full-integration" and run["run_attempt"]==1 and run["path"].split("@")[0]==".github/workflows/sandbox-smoke.yml"):
+            continue
+        jobs=api(f"actions/runs/{run['id']}/attempts/1/jobs?per_page=100")["jobs"]
+        matches=[j for j in jobs if j["name"]=="smoke" and j["conclusion"]=="success"]
+        require(len(matches)==1,"No unique passing smoke job in successful run")
+        steps={s["name"]:s["conclusion"] for s in matches[0]["steps"]}
+        if steps.get("Upload direct-import Prism instance") in (None,"skipped"):
+            continue
+        require(steps.get("Upload direct-import Prism instance")=="success","Unexpected Prism upload status")
+        return str(run["id"])
+    raise RuntimeError("No successful Prism run in reconciliation window")
+
+def verify_fixed(run_id, attempt, snap, digest, download_bytes=True):
+    # Verify the public fixed-name asset independently of upload/rename response.
+    rel=release_or_none()
+    asset=current_asset(rel)
+    require(asset is not None and asset["state"]=="uploaded","Fixed asset missing")
+    require(label_identity(asset)==(int(run_id),attempt,snap),"Fixed asset provenance mismatch")
+    require(asset["digest"]==digest,"Fixed asset digest mismatch")
+    if download_bytes:
+        with tempfile.TemporaryDirectory(prefix="tmt-public-verify-") as tmp:
+            dest=Path(tmp)/FIXED
+            subprocess.run(["curl","--fail","--silent","--show-error","--location","--retry","2","--header","Cache-Control: no-cache","--output",str(dest),f"https://github.com/{REPO}/releases/download/{RELEASE}/{FIXED}"],check=True)
+            require("sha256:"+hashlib.sha256(dest.read_bytes()).hexdigest()==digest,"Public fixed URL serves wrong bytes")
+            validate_zip(dest,snap,run_id,attempt)
+    print("FIXED_URL_VERIFIED",run_id,snap,digest)
 
 def main():
     parser = argparse.ArgumentParser()
@@ -180,15 +214,21 @@ def main():
     args = parser.parse_args()
     seed = json.loads((ROOT/"manifest/unstable-publication-seed.json").read_text())
     source_run = os.environ.get("SOURCE_RUN")
-    run_id = source_run or str(seed["run_id"])
+    reconcile = os.environ.get("RECONCILE_LATEST") == "1"
+    require(not (source_run and reconcile),"Ambiguous publication source")
+    run_id = source_run or (latest_prism_run() if reconcile else str(seed["run_id"]))
     run, attempt, snap, artifact = read_run(run_id)
-    if not source_run:
+    if not source_run and not reconcile:
         require((attempt,snap,artifact["id"],artifact["digest"]) ==
                 (seed["attempt"],seed["snapshot"],seed["artifact_id"],seed["digest"]), "Seed identity changed")
     if not args.check:
         existing = current_asset(release_or_none())
-        if existing and label_identity(existing)[:2] >= (int(run_id),attempt):
-            print("Publication already current/newer; no changes")
+        if existing and label_identity(existing)[:2] > (int(run_id),attempt):
+            print("Publication already newer; no changes")
+            return
+        if existing and label_identity(existing)[:2] == (int(run_id),attempt):
+            verify_fixed(run_id,attempt,snap,artifact["digest"])
+            print("Publication already current; verified fixed URL")
             return
     with tempfile.TemporaryDirectory(prefix="tmt-unstable-") as tmp:
         path = Path(tmp)/FIXED
