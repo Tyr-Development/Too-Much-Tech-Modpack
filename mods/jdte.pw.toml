@@ -1,0 +1,12 @@
+name = "Just Dire Things Extra"
+filename = "jdte-0.6.5.8.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "95fbea13eb538fabdfa7084ee779f7c798a81565"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9865323
+project-id = 1566414

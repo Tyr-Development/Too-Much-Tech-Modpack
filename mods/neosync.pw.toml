@@ -1,0 +1,12 @@
+name = "NeoSync"
+filename = "NeoSync-1.21.1-1.7.8.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "ea6cdae4bb9efad41fad4e2c2d2164d7f98e3fcc"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9763484
+project-id = 1521718

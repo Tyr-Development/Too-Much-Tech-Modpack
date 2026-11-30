@@ -1,0 +1,12 @@
+name = "Genetics: Resequenced"
+filename = "geneticsresequenced-1.21.1-1.15.0-build.51.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "05788053b9352a15cb0cca48bf531e37add204c3"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9284672
+project-id = 1040563

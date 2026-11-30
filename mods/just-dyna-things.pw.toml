@@ -1,0 +1,12 @@
+name = "Just Dyna Things"
+filename = "justdynathings-1.20.7.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "807a5557e90b70b91039db0b3aa800f5e28f9d35"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9056387
+project-id = 1189855

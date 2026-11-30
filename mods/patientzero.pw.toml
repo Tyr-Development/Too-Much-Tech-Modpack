@@ -1,0 +1,12 @@
+name = "PatientZero"
+filename = "patientzero-1.0-SNAPSHOT.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/wJzAh2aA/versions/lcKd6j5f/patientzero-1.0-SNAPSHOT.jar"
+hash-format = "sha512"
+hash = "092cf7ff6eca20c67d814bb3adbc5669b87f1d757a3db7026f1a7c6d44293356516a4e42ce65ffe331b7f891921c5a0f6638cfd2607476592667acc91df93920"
+
+[update.modrinth]
+mod-id = "wJzAh2aA"
+version = "lcKd6j5f"

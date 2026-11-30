@@ -1,0 +1,12 @@
+name = "Create: Bio-Factory (Unofficial Port)"
+filename = "biofactory-neoforge-1.21.1-0.6.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7221f317bcb2f866d6163d1af8acf9127b0702fe"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9188244
+project-id = 1700114

@@ -1,0 +1,12 @@
+name = "Genetic Playground"
+filename = "genetic_playground-1.0.1-neoforge-1.21.1.jar"
+side = "server"
+
+[download]
+url = "https://cdn.modrinth.com/data/rsjeOmiH/versions/iZyQjc5o/genetic_playground-1.0.1-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "61c1ca31aef00b0151b250a5084721c67fef6fca707c36d9171664c85254ace0d6f5fffa84f7e0873b90c2e52716e72f1f46606737d4ae775c3522b95f5e3538"
+
+[update.modrinth]
+mod-id = "rsjeOmiH"
+version = "iZyQjc5o"

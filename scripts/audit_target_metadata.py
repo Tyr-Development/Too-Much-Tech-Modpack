@@ -41,6 +41,29 @@ MIRRORS = {
     "pneumaticcraft-repressurized": ("pneumaticcraft-repressurized", "8.2.24"),
     "patchouli": ("nU0bVIaL", "BIogJv2D"),
     "geckolib": ("8BmcQJ2H", "4.9.3"),
+    "extreme-reactors": ("extreme-reactors", None),
+    "flux-networks": ("flux-networks", None),
+    "functional-storage": ("functional-storage", None),
+    "integrated-dynamics": ("integrated-dynamics", None),
+    "integrated-tunnels": ("integrated-tunnels", None),
+    "laserio": ("laserio", None),
+    "mob-grinding-utils": ("mob-grinding-utils", None),
+    "modular-routers": ("modular-routers", None),
+    "mystical-agriculture": ("mystical-agriculture", None),
+    "pipez": ("pipez", None),
+    "productivebees": ("productive-bees", None),
+    "refined-storage": ("refined-storage", None),
+    "rftools-builder": ("rftools-builder", None),
+    "rftools-power": ("rftools-power", None),
+    "rftools-utility": ("rftools-utility", None),
+    "rftools-dimensions": ("rftools-dimensions", None),
+    "sophisticated-storage": ("sophisticated-storage", None),
+    "xnet": ("xnet", None),
+    "stargate-journey": ("stargate-journey", None),
+    "infinite-dimensions": ("infinite-dimensions", None),
+    "create-big-cannons": ("create-big-cannons", None),
+    "create-new-age": ("create-new-age", None),
+    "create-diesel-generators": ("create-diesel-generators", None),
 }
 
 
@@ -60,7 +83,7 @@ def source_identity(url):
     p = u.path.strip("/").split("/")
     if u.scheme != "https":
         raise ValueError("not HTTPS")
-    if u.hostname == "modrinth.com" and len(p) >= 2 and p[0] == "mod":
+    if u.hostname == "modrinth.com" and len(p) >= 2 and p[0] in {"mod","project"}:
         return "modrinth", p[1], p[3] if len(p)>=4 and p[2]=="version" else None
     if u.hostname in {"www.curseforge.com", "curseforge.com"} and len(p)>=3 and p[:2]==["minecraft","mc-mods"]:
         return "curseforge", p[2], p[4] if len(p)>=5 and p[3]=="files" and p[4].isdigit() else None
@@ -105,11 +128,12 @@ def cf(row, ident, ver, key):
         if len(matches)!=1: raise ValueError("no unique CurseForge project")
         project=matches[0]
     pid=project["id"]
+    if not isinstance(pid,int): raise ValueError("invalid project ID")
     if ver:
         files=[api(f"{base}/mods/{pid}/files/{ver}",headers)["data"]]
     else:
         files=api(f"{base}/mods/{pid}/files?"+urlencode({"gameVersion":MC,"modLoaderType":6,"pageSize":50}),headers)["data"]
-    eligible=[f for f in files if f["modId"]==pid and MC in f.get("gameVersions",[]) and "NeoForge" in f.get("gameVersions",[]) and f["fileName"].endswith(".jar")]
+    eligible=[f for f in files if f["modId"]==pid and MC in f.get("gameVersions",[]) and "NeoForge" in f.get("gameVersions",[]) and f["fileName"].endswith(".jar") and (not ver or str(f["id"])==str(ver))]
     if not eligible: raise ValueError("no exact compatible NeoForge file")
     if not ver and row.get("survey_version"):
         s=row["survey_version"]
@@ -124,7 +148,7 @@ def inspect(row, donor_rows, key):
         return {"id":rid,"status":"already-pinned","path":row["packwiz_file"]}
     if row["status"]!="approved" or not row.get("targeted_inclusion"):
         return {"id":rid,"status":"not-active","reason":row["status"]}
-    if row.get("selection_state")=="targeted_alternative" or row.get("goal_phase")=="isolated-experiment" or rid=="scorched-guns-2":
+    if row.get("selection_state")=="targeted_alternative" or row.get("goal_phase")=="isolated-experiment":
         return {"id":rid,"status":"isolated-review","reason":"alternative or isolated test selection required"}
     result={"id":rid}
     donor=donor_rows.get(rid)
@@ -132,12 +156,28 @@ def inspect(row, donor_rows, key):
         result["donor_candidate"]={"source_commit":DONOR,"path":"mods/"+donor["packwiz_slug"]+".pw.toml","source":donor.get("source"),"version":donor.get("version")}
     try:
         provider,ident,ver=source_identity(row["project_url"])
-        if provider=="curseforge" and not key and rid in MIRRORS:
-            ident, ver = MIRRORS[rid]
-            result["mirror"] = "https://modrinth.com/mod/"+ident
-            result["candidate"]=mr(row,ident,ver)
+        if provider=="modrinth": result["candidate"]=mr(row,ident,ver)
         else:
-            result["candidate"]=mr(row,ident,ver) if provider=="modrinth" else cf(row,ident,ver,key)
+            # Exact frozen donor metadata can supply numeric project/file IDs, avoiding forbidden slug search.
+            if donor:
+                try:
+                    dm=tomllib.loads(get(DONOR_ROOT+"/mods/"+donor["packwiz_slug"]+".pw.toml").decode())
+                    upd=dm.get("update",{}).get("curseforge",{})
+                    if upd and (not ver or str(upd["file-id"])==str(ver)):
+                        result["candidate"]=cf(row,str(upd["project-id"]),str(upd["file-id"]),key)
+                        result["donor_side"]=dm["side"]
+                        result["donor_hash"]=dm["download"]["hash"]
+                    elif dm.get("update",{}).get("modrinth"):
+                        upd=dm["update"]["modrinth"]
+                        result["candidate"]=mr(row,upd["mod-id"],upd["version"])
+                except Exception: pass
+            if not result.get("candidate"):
+                try: result["candidate"]=cf(row,ident,ver,key)
+                except (HTTPError,ValueError):
+                    if rid not in MIRRORS: raise
+                    ident,ver=MIRRORS[rid]
+                    result["mirror"]="https://modrinth.com/mod/"+ident
+                    result["candidate"]=mr(row,ident,ver)
         result["status"]="candidate"
     except Exception as exc:
         result["status"]="unresolved"
@@ -151,7 +191,7 @@ def required_libraries(results, rows):
     known = {r["candidate"]["project_id"] for r in results if r.get("candidate",{}).get("provider")=="modrinth"}
     known |= {r.get("provider_project_id") for r in rows if r["status"]=="pinned"}
     ids={r["id"] for r in rows}
-    parent_ids={r["id"] for r in rows if r.get("category") in {"tech","shared-infrastructure"} or r["id"] in {"crossroads","essentials","patchouli","geckolib","jei","almostunified","lootjs","create-new-age"}}
+    parent_ids={r["id"] for r in rows if r.get("status")=="approved" and r.get("targeted_inclusion")}
     pending=[r for r in results if r["id"] in parent_ids and r.get("candidate",{}).get("provider")=="modrinth"]
     extra=[]
     while pending and len(extra)<50:
@@ -201,6 +241,8 @@ def main():
         if row.get("status")=="candidate":
             c=row["candidate"]
             print("CANDIDATE",row["id"],c["provider"],c.get("version_id",c.get("file_id")))
+            if c["provider"]=="curseforge": print("CF_REVIEW",json.dumps({"id":row["id"],"candidate":c,"donor_side":row.get("donor_side"),"donor_hash":row.get("donor_hash")},separators=(",",":")))
+            else: print("MR_REVIEW",json.dumps({"id":row["id"],"license":c.get("license",{}).get("id"),"version":c["version"],"project":c["project_id"]},separators=(",",":")))
         elif row.get("status")=="unresolved":
             print("UNRESOLVED",row["id"],row["reason"],"donor="+str("donor_candidate" in row))
     args.output.write_text(json.dumps({"schema":1,"counts":counts,"rows":results},indent=2)+"\n")

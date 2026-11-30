@@ -1,0 +1,12 @@
+name = "Harvest with Ease"
+filename = "harvest-with-ease-neoforge-1.21-9.4.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "26d0f6f428f04110351f0274fda4ffe3620df38d"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 5968872
+project-id = 602171

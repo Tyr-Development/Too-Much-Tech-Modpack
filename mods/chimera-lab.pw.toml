@@ -1,0 +1,12 @@
+name = "Chimera Lab"
+filename = "chimera_lab-neoforge-1.21.1-1.3.6.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "feead4bffcc4090e0cbc581625cffdf15c0b6eb6"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9778827
+project-id = 1794700

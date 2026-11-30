@@ -1,0 +1,12 @@
+name = "Scorched Guns 2"
+filename = "scguns-1.1.6.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "c4ad004e382b152d744e6badc9a3091e39ce9aa8"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9747357
+project-id = 1709719

@@ -1,0 +1,12 @@
+name = "Project Helix"
+filename = "project-helix-0.3.2-integrations.1[1].jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "d17ed5bb6aedaedc2b4af14c291aa489f45ab47c"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9322879
+project-id = 1751354

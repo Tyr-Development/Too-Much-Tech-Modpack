@@ -1,0 +1,12 @@
+name = "Symbiont"
+filename = "symbiont-0.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/Y0nBUMnD/versions/aoI0zLD0/symbiont-0.2.jar"
+hash-format = "sha512"
+hash = "ef9eea9cbeac184c28d91e8e20990b36f078e3d4c4a804f80bc5982d8da8e7bcfba1d085c7d9c12e04c5df41d059658223bea37be27cfacae62c5c24094f9552"
+
+[update.modrinth]
+mod-id = "Y0nBUMnD"
+version = "aoI0zLD0"

@@ -1,0 +1,12 @@
+name = "FACTAS"
+filename = "BETA-factas-0.2.1-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3b70dff0c35fb8378254cbf5fc3a38630c8a031b"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 8966777
+project-id = 1513424

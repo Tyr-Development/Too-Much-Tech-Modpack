@@ -39,3 +39,49 @@ Fourth reviewed batch: 14 exact pins from CI 46232933420, including Draconic Evo
 
 ### CurseForge authentication resolved
 Owner configured `CURSEFORGE_API_KEY`; CI 46322965836 and 46323056511 authenticated to official API, retrieved JDT 1.5.7 file 7463040 from official CDN, matched provider SHA-1, inspected mod ID/version and required Minecraft/NeoForge ranges (no additional required mod dependency). Pinned original release, no source rebuild. Credential scoped to approved CF hosts; never stored in pack or emitted in logs. 56 total pins. Census before JDT promotion: 34 compatible metadata candidates, 67 unresolved, nine isolated review, 62 inactive, 55 already pinned; 18 CF candidates, no bulk CF pin promotion yet. No full assembly, boot or client QA. Future CF metadata promotion needs side/license/dependency review; Prism client installation authentication needs verification.
+
+### Comprehensive sandbox roster expansion
+CI 46334436366 resolved 102 metadata candidates; 18 Modrinth pins promoted. CI 46334596640 generated 95 permitted CurseForge pins, including required libraries; 169 total pins. Provider-declared dependency closure reviewed; original provider downloads only, no public binary redistribution; mixed-provider aliases validated against CF project identity. This is static metadata evidence, not binary version-range closure or runtime proof. Exact donor version pins used where identity/digest verified. Biomancy unofficial port selected because BioFactory requires it; do not co-install alternative. Existing isolated-test gates retained. No unselected research mods added. Remaining approved unpinned:
+- `biogene`: No unique official provider project returned.
+- `biomancy-reforged`: Alternative to dependency-selected Biomancy unofficial port; do not co-install.
+- `biomation`: Existing isolated-test gate; not selected for combined sandbox without individual QA.
+- `biotech-machinery`: provider does not permit third-party download
+- `cloning-bug`: Existing isolated-test gate; not selected for combined sandbox without individual QA.
+- `create-biotech`: provider does not permit third-party download
+- `enhanced-genetics`: provider does not permit third-party download
+- `micro-mayhem`: Existing isolated-test gate; not selected for combined sandbox without individual QA.
+- `patientzero`: Manual custom-license/download-only and side/dependency review pending.
+- `tmt-unified-progression`: TMT-specific source implementation not available; TMM is not a compatible donor.
+- `celestech`: Existing isolated-test gate; not selected for combined sandbox without individual QA.
+- `ad-astra-planets`: provider does not permit third-party download
+- `create-universe`: Existing isolated-test gate; not selected for combined sandbox without individual QA.
+- `infinite-dimensions`: provider does not permit third-party download
+- `machina-mod`: Existing isolated-test gate; not selected for combined sandbox without individual QA.
+- `cocktails-delight`: missing required CF project 637808
+- `cooking-for-blockheads`: Metadata plan not yet promoted; dependency/side/license review required.
+- `default-options`: Metadata plan not yet promoted; dependency/side/license review required.
+- `keysets`: GitHub exact asset origin not yet integrated.
+- `trashslot`: Metadata plan not yet promoted; dependency/side/license review required.
+- `scorched-guns-2`: Competing port identity and compatibility review outstanding.
+
+Draft mechanical crafter PR #29 is not source-ready and Eden–Nether #27 is design only. No progression, Earth/Eden dimension implementation or superhero/Ohm runtime source is included. Ordinary Overworld sandbox only. Exact frozen candidate and one smoke authorization required before dispatch.
+
+### Final alias/port reconciliation
+CI 46334830635 verified all 169 existing exact provider pins; additional eight pins promoted (four MR, four CF): PatientZero, Cooking for Blockheads, Default Options, TrashSlot, Cocktails Delight, Scorched Guns 2 and its two required libraries. Balm cross-provider byte identity and Brewin' and Chewin' provider identity resolve duplicate dependencies; single Scorched Guns port selected. **177 exact pins**, 15 remaining approved entries (including the alternative Biomancy port and isolated experiments):
+- `biogene`: No unique official provider project returned.
+- `biomancy-reforged`: Alternative to dependency-selected Biomancy unofficial port; do not co-install.
+- `biomation`: Existing isolated-test gate; not selected for combined sandbox without individual QA.
+- `biotech-machinery`: provider does not permit third-party download
+- `cloning-bug`: Existing isolated-test gate; not selected for combined sandbox without individual QA.
+- `create-biotech`: provider does not permit third-party download
+- `enhanced-genetics`: provider does not permit third-party download
+- `micro-mayhem`: Existing isolated-test gate; not selected for combined sandbox without individual QA.
+- `tmt-unified-progression`: TMT-specific source implementation not available; TMM is not a compatible donor.
+- `celestech`: Existing isolated-test gate; not selected for combined sandbox without individual QA.
+- `ad-astra-planets`: provider does not permit third-party download
+- `create-universe`: Existing isolated-test gate; not selected for combined sandbox without individual QA.
+- `infinite-dimensions`: provider does not permit third-party download
+- `machina-mod`: Existing isolated-test gate; not selected for combined sandbox without individual QA.
+- `keysets`: GitHub exact asset origin not yet integrated.
+
+Retain exact versions for first smoke rather than updating known pins again. Pending full exact provider audit of 177 pins, static CI, frozen candidate and exact SHA owner approval. No full build or server runtime evidence yet.

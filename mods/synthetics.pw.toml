@@ -1,0 +1,12 @@
+name = "Synthetics"
+filename = "synthetics-1.0.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "635279fb69ad190db2e65bd2c8837fdaf7ca55b0"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 7167970
+project-id = 1366384
