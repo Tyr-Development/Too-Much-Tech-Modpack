@@ -1,0 +1,12 @@
+name = "InGen Genes"
+filename = "ingen_genes-neoforge-2.0.6.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "eaf1bfee4abeb4338308cc28018961f56be12d32"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9917821
+project-id = 1551580

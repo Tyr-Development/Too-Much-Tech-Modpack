@@ -1,0 +1,12 @@
+name = "Gendustry: CE Unofficial Port"
+filename = "gendustry-1.21.1-1.0.10.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "562587a3a9aeb70b7362bd0e6563bda3470ceaae"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9547666
+project-id = 1766720

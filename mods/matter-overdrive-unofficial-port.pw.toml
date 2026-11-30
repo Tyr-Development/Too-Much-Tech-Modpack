@@ -1,0 +1,12 @@
+name = "Matter Overdrive (Unofficial Port)"
+filename = "matteroverdrive-neoforge-1.0.3+1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "d40eac395139bd9257c1cb5aaf5c97c79f625c84"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9297704
+project-id = 1750996

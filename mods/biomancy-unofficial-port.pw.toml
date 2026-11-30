@@ -1,0 +1,12 @@
+name = "Biomancy (Unofficial Port)"
+filename = "biomancy-neoforge-1.21.1-2.9.8.10.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "e44c8e46c0c637d70461e8ed057c3fecc8981ace"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9436213
+project-id = 1687930

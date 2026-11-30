@@ -1,0 +1,12 @@
+name = "BioForge"
+filename = "BioForge 2.2 1.21.1 NeoForge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "737b8c3fc7548f44536ae7fc40e230fe63976e25"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9248896
+project-id = 1155051

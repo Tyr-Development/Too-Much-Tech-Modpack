@@ -1,0 +1,12 @@
+name = "Deep Space (Unofficial Port)"
+filename = "deepspace-1.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "f13e44a1b019f40b8ad32441b29069c296e4e197"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9088209
+project-id = 1723566

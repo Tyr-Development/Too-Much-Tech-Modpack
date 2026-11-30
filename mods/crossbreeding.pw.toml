@@ -1,0 +1,12 @@
+name = "Crossbreeding"
+filename = "crossbreeding-1.1.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "ee6df161a9ca99eaaece4f35e56975a34d9c3670"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 8963154
+project-id = 1693652

@@ -1,0 +1,12 @@
+name = "The Galaxy Comes Alive (Avali Project)"
+filename = "avaliproject-1.5.5.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "8a4779b874cb17858e8ebf7adb35adeafaf7018b"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9656519
+project-id = 1143745

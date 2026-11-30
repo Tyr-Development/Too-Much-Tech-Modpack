@@ -1,0 +1,12 @@
+name = "Create: Bio-Chemical Genetics & Fermentation"
+filename = "create_biochemical-1.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "fc5f08b6093b7fd2210e7e4056849624d0948d46"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9480988
+project-id = 1783043
