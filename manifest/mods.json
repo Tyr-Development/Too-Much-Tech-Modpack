@@ -4819,7 +4819,7 @@
       "source_ref": "heatwaveqc/Too-Much-Magic-Modpack@test/full-integration:manifest/mods.json",
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
-      "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review. Beta; inspect bounty integration and reward balance; do not copy magic-specific reward pools.",
+      "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review. Beta; inspect bounty integration and reward balance; do not copy magic-specific reward pools. Mandatory runtime dependency kambrik 8.0.0-beta.2 identified in smoke 46354434855; exact compatible pin added from TMM donor with independently reviewed metadata. Kotlin for Forge 5.13.0 already present.",
       "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
@@ -7750,6 +7750,24 @@
       "distribution_review_pending": true,
       "runtime_tested": false,
       "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46334830635"
+    },
+    {
+      "id": "dep-kambrik",
+      "name": "Kambrik",
+      "status": "pinned",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://modrinth.com/mod/kambrik/version/rCSmCZpX",
+      "packwiz_installed": true,
+      "packwiz_file": "mods/dep-kambrik.pw.toml",
+      "version": "8.0.0-beta.2",
+      "provider_project_id": "zfbCkvdZ",
+      "provider_version_id": "rCSmCZpX",
+      "selection_source": "Mandatory dependency of Bountiful identified by NeoForge runtime loader",
+      "notes": "Exact pin from frozen TMM a9ccb9783ba0c2677f9b68cff414aebcff5bccec; TMM verified bytes in run 44613539906; Kotlin for Forge >=5 already installed; Percale embedded. Publisher metadata audit pending. No donor runtime config.",
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46354434855"
     }
   ],
   "target_intake": {
