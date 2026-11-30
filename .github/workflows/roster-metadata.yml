@@ -8,6 +8,7 @@ on:
       - 'scripts/preview_jdt_pin.py'
       - 'scripts/download_pinned_mods.py'
       - 'scripts/plan_sandbox_pins.py'
+      - 'scripts/plan_cf_pins.py'
       - 'manifest/mods.json'
       - '.github/workflows/roster-metadata.yml'
 permissions:
@@ -29,10 +30,15 @@ jobs:
         run: python3 scripts/audit_target_metadata.py --output roster-census.json
       - name: Plan closed standard-license Modrinth subset (review only)
         run: python3 scripts/plan_sandbox_pins.py roster-census.json --output sandbox-pin-plan.json
+      - name: Plan permitted CurseForge original metadata subset (review only)
+        env:
+          CF_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: python3 scripts/plan_cf_pins.py roster-census.json --output cf-pin-plan.json
       - uses: actions/upload-artifact@v4
         with:
           name: tmt-roster-census-review-only
           path: |
             roster-census.json
             sandbox-pin-plan.json
+            cf-pin-plan.json
           if-no-files-found: error

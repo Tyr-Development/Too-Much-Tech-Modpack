@@ -279,3 +279,93 @@ metafile = true
 file = "mods/just-dire-things.pw.toml"
 hash = "2adcb95e727cd131efe8948916c972ec3232b0aae99825699d06cc03b1987530"
 metafile = true
+
+[[files]]
+file = "mods/almostunified.pw.toml"
+hash = "76bc680f2ba1953b7c327db5fde8c15b1cd25e8e378af716711c3ddac02ec8ee"
+metafile = true
+
+[[files]]
+file = "mods/brewin-and-chewin.pw.toml"
+hash = "d1a2a0c0bbefc267a890af171f2d2a407d99d97f2c98df9838708ce0f9ce8ca4"
+metafile = true
+
+[[files]]
+file = "mods/controlling.pw.toml"
+hash = "690f6fb24f9c0dc8bb59fa1aa7865f453da9b872acff8148864ff1a33cafa75f"
+metafile = true
+
+[[files]]
+file = "mods/corail-tombstone.pw.toml"
+hash = "0e9c3b7628faed459af3e9b022aa054382c97166f8b313f6a99e8a7c1e00c7b2"
+metafile = true
+
+[[files]]
+file = "mods/dep-konkrete.pw.toml"
+hash = "e83e25327def2a57040c78ff0f7871474a5a9e751fad96c8eb44230f68b5cc5d"
+metafile = true
+
+[[files]]
+file = "mods/dep-puzzles-lib.pw.toml"
+hash = "342d99ff66bf69ee936ecf06fcf95f2f1e930b5225169774e3d9ca6b2e6c1b1d"
+metafile = true
+
+[[files]]
+file = "mods/dep-searchables.pw.toml"
+hash = "3e4f10e6a4af780cc628cfec8a59c3aeaf28a986761ab7973168e8571a22b4bc"
+metafile = true
+
+[[files]]
+file = "mods/dep-yacl.pw.toml"
+hash = "8a92e0e3599a585b05f258c4f5c3edec72998a852d4ab5dc704c4ee6b47da972"
+metafile = true
+
+[[files]]
+file = "mods/entity-culling.pw.toml"
+hash = "7261ac7e25ca599ce2daa8dbede4d70b876f41472cfce3f52b8d133398f714b8"
+metafile = true
+
+[[files]]
+file = "mods/genetic-playground.pw.toml"
+hash = "a1912bde240c68d8e56a9f5fe3814856f27ff81bf7303e4288eb852f16a80219"
+metafile = true
+
+[[files]]
+file = "mods/jade.pw.toml"
+hash = "51c2f79519a2a3a6bf30b1f54dbc68a6cb956135039c633a91505277e82adb9b"
+metafile = true
+
+[[files]]
+file = "mods/just-enough-resources-jer.pw.toml"
+hash = "87ea8c3d0b94239419f38f0d6107564bd2c35a52d0e1d32de4d72e53d11c1334"
+metafile = true
+
+[[files]]
+file = "mods/just-zoom.pw.toml"
+hash = "bbc93c38d0d05d2b209d1da2036ccb921e3087fac370b671f2ee0f2a77907ab8"
+metafile = true
+
+[[files]]
+file = "mods/leaves-be-gone.pw.toml"
+hash = "14d334b077c8265c733b275f10815e4642eb21a847329afbe1e84e73c617028d"
+metafile = true
+
+[[files]]
+file = "mods/lootr.pw.toml"
+hash = "d5db84604d1e854129174147148966b264662bc49ca8c3e0eb8efdbab71ef47e"
+metafile = true
+
+[[files]]
+file = "mods/more-darkness.pw.toml"
+hash = "4011979fe01cedb063223a84ff21b7464f7a26f1e9f11e8d3eb9e8914a2d6cfd"
+metafile = true
+
+[[files]]
+file = "mods/more-overlays-updated.pw.toml"
+hash = "2667f9947f8bf1eaf8f9435e7e75b45949bdd76a38cea42a5ff66898217efe18"
+metafile = true
+
+[[files]]
+file = "mods/symbiont.pw.toml"
+hash = "e819519d2e50858b5a22bae2038e00956224f18fba7f2b93522bb8e1b2905481"
+metafile = true
