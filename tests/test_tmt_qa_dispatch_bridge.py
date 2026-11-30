@@ -42,6 +42,10 @@ class Tests(unittest.TestCase):
         self.assertEqual(f.posts[1][1]["inputs"]["request_nonce"],NONCE)
         with self.assertRaises(b.Refused):b.execute(f,e,NOW)
         self.assertEqual(len(f.posts),2)
+    def test_prism_explicit(self):
+        e=event('/tmt prism '+SHA+' '+NONCE); f=Fake(e)
+        self.assertTrue(b.execute(f,e,NOW)['dispatched'])
+        self.assertEqual(f.posts[1][1]['inputs']['package_prism'],'true')
     def test_stale_or_red(self):
         e=event("/tmt smoke "+SHA+" "+NONCE)
         for f in (Fake(e,sha="c"*40),Fake(e,green=False)):
@@ -50,5 +54,5 @@ class Tests(unittest.TestCase):
     def test_wrong_actor_and_command(self):
         e=event("/tmt check "+SHA);e["sender"]={"id":1}
         with self.assertRaises(b.Refused):b.validate_event(e)
-        with self.assertRaises(b.Refused):b.parse("/tmt prism "+SHA+" "+NONCE)
+        with self.assertRaises(b.Refused):b.parse("/tmt prism "+SHA+" invalid")
         with self.assertRaises(b.Refused):b.parse("/tmt smoke "+SHA+" "+NONCE+"; echo bad")
