@@ -49,6 +49,10 @@ jobs:
           data=fetch(m,u)
           print('JDT_DOWNLOADER_PASS',len(data))
           PY
+      - name: Scoped renderer regression (Sodium and Veil only)
+        env:
+          CF_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: python3 scripts/audit_renderer_pair.py
       - uses: actions/upload-artifact@v4
         with:
           name: tmt-roster-census-review-only
