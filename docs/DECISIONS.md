@@ -52,3 +52,5 @@ This ledger separates confirmed owner direction, bootstrap technical assumptions
 | TMT-0034 | 2026-11-28 | Owner-directed | Integration ownership | This integration-agent workstream is designated single writer for shared integration and packwiz; no automatic full build or release permission. |
 
 See [DESIGN.md](DESIGN.md) for the specific choices awaiting discussion.
+
+| TMT-0035 | 2026-11-30 | Owner-directed | Client renderer | Replace Embeddium with Sodium 0.8.13 (NeoForge 1.21.1). Keep Veil 4.5.2 and Deep Space. Do not add Sodium Veil Fix unless newer Sodium requires it; it addresses 0.8.14 beta and is inert on 0.8.13. Client launch reported Embeddium incompatibility after server PASS. No other gameplay roster changes. |

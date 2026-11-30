@@ -5165,7 +5165,7 @@
     {
       "id": "embeddium",
       "name": "Embeddium",
-      "status": "pinned",
+      "status": "excluded",
       "project_url": "https://modrinth.com/mod/sk9rgfiA",
       "category": "tmm-carryover",
       "tmm_category": "performance",
@@ -5176,13 +5176,11 @@
       "source_ref": "heatwaveqc/Too-Much-Magic-Modpack@test/full-integration:manifest/mods.json",
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
-      "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": true,
-      "targeted_inclusion": true,
+      "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review. Owner approved removal 2026-11-30 following reported Veil incompatibility on first client launch.",
+      "packwiz_installed": false,
+      "targeted_inclusion": false,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
-      "selection_state": "targeted",
-      "packwiz_file": "mods/embeddium.pw.toml",
       "version": "1.0.15+mc1.21.1",
       "provider_project_id": "sk9rgfiA",
       "provider_version_id": "J7b96IEd",
@@ -5202,7 +5200,8 @@
         }
       ],
       "runtime_tested": false,
-      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115"
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46229674115",
+      "replaced_by": "sodium"
     },
     {
       "id": "enchantment-descriptions",
@@ -7768,6 +7767,25 @@
       "notes": "Exact pin from frozen TMM a9ccb9783ba0c2677f9b68cff414aebcff5bccec; TMM verified bytes in run 44613539906; Kotlin for Forge >=5 already installed; Percale embedded. Publisher metadata audit pending. No donor runtime config.",
       "runtime_tested": false,
       "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46354434855"
+    },
+    {
+      "id": "sodium",
+      "name": "Sodium",
+      "status": "pinned",
+      "project_url": "https://modrinth.com/mod/sodium/version/uMOpc5uV",
+      "category": "performance",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "packwiz_installed": true,
+      "packwiz_file": "mods/sodium.pw.toml",
+      "version": "0.8.13+mc1.21.1",
+      "provider_project_id": "AANobbMI",
+      "provider_version_id": "uMOpc5uV",
+      "provider_license": "Publisher original; redistribution review pending",
+      "distribution_review_pending": true,
+      "selection_source": "Owner-approved Embeddium replacement following client incompatibility with Veil",
+      "notes": "Exact TMM donor a9ccb9783ba0c2677f9b68cff414aebcff5bccec; TMM #507, audit 45543055707. Veil 4.5.2 supports 0.8.13; separate Sodium Veil Fix targets 0.8.14 beta, so not included. Client runtime pending.",
+      "runtime_tested": false
     }
   ],
   "target_intake": {

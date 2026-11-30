@@ -7,6 +7,7 @@ mkdir -p "$WORK"
 VERSION="$(python3 -c 'import tomllib,sys; print(tomllib.load(open(sys.argv[1],"rb"))["versions"]["neoforge"])' "$ROOT/pack.toml")"
 python3 "$ROOT/scripts/validate_repo.py"
 python3 "$ROOT/scripts/download_pinned_mods.py" --target "$WORK/mods"
+unset CF_API_KEY # Never expose provider credential to the modded JVM.
 cd "$WORK"
 URL="https://maven.neoforged.net/releases/net/neoforged/neoforge/$VERSION/neoforge-$VERSION-installer.jar"
 curl -fL --retry 2 -o installer.jar "$URL"

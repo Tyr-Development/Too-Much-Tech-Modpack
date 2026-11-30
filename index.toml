@@ -41,8 +41,8 @@ hash = "38c214a212f093c6408c2cef211d42c8ab8fdd90c19bc77997bd879be42b4d77"
 metafile = true
 
 [[files]]
-file = "mods/embeddium.pw.toml"
-hash = "055efc7feaf6bae715aa7272c05806a2d5310de1620c475ff13a2e286e9b8d4e"
+file = "mods/sodium.pw.toml"
+hash = "f5f890cb378cb7f47b156f95b467ffa07091c2468ae6b3d9d15fb417b0b845c7"
 metafile = true
 
 [[files]]
