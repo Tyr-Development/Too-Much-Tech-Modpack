@@ -6,6 +6,10 @@ on:
         description: 'Owner authorizes this exact pinned roster assembly and disposable server boot (not Prism)'
         type: boolean
         default: false
+      package_prism:
+        description: 'Also package exact pinned Prism instance after successful server smoke'
+        type: boolean
+        default: false
       expected_sha:
         description: 'Exact reviewed integration SHA'
         type: string
@@ -70,6 +74,18 @@ jobs:
         env:
           CF_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: bash scripts/smoke_sandbox.sh "${{ runner.temp }}/tmt-sandbox"
+      - name: Obtain official packwiz bootstrap and produce Prism QA instance
+        if: ${{ inputs.package_prism == true }}
+        run: |
+          curl -fL --retry 2 -o "$RUNNER_TEMP/packwiz-installer-bootstrap.jar" https://github.com/packwiz/packwiz-installer-bootstrap/releases/download/v0.0.3/packwiz-installer-bootstrap.jar
+          python3 scripts/package_prism.py "$RUNNER_TEMP/packwiz-installer-bootstrap.jar" "$RUNNER_TEMP/tmt-prism" "$(git rev-parse HEAD)"
+      - name: Upload direct-import Prism instance
+        if: ${{ inputs.package_prism == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: Too-Much-Tech-Experimental-Prism
+          path: ${{ runner.temp }}/tmt-prism/
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -6,6 +6,7 @@ import argparse,hashlib,json,os,re,tomllib
 from pathlib import Path
 from audit_target_metadata import cf,api
 from plan_sandbox_pins import q,sha
+from download_pinned_mods import GITHUB_ASSETS
 
 ROOT=Path(__file__).resolve().parents[1]
 # Independently known cross-provider identities of already indexed projects.
@@ -25,7 +26,7 @@ ALIASES={
 }
 # Only shared provider-required dependencies, not optional add-ons.
 # TMT owns final review of newly required gameplay-bearing dependencies.
-SIDE_CLIENT={"better-advancements","enchantment-descriptions","inventory-tweaks-refoxed","keybind-bundles","oracle-index","more-overlays-updated"}
+SIDE_CLIENT={"keysets","better-advancements","enchantment-descriptions","inventory-tweaks-refoxed","keybind-bundles","oracle-index","more-overlays-updated"}
 SIDE_SERVER={"simple-backups","spark"}
 def main():
     p=argparse.ArgumentParser();p.add_argument("census",type=Path);p.add_argument("--output",type=Path,required=True);args=p.parse_args()
@@ -52,11 +53,19 @@ def main():
     for item in data["rows"]:
         rid=item["id"];c=item.get("candidate",{})
         if c.get("provider")!="curseforge" or rows.get(rid,{}).get("status")!="approved":continue
-        if not c["allow_distribution"] or not c["download_available"]:
+        gh=GITHUB_ASSETS.get(rid)
+        if gh:
+            release=api(gh["api"]);assert any(a["name"]==gh["name"] and a["browser_download_url"]==gh["url"] and a["digest"]=="sha256:"+gh["sha"] for a in release["assets"])
+            if c["filename"]!=gh["name"]:blocked[rid]="GitHub/CF filename mismatch";continue
+            c={**c,"github_asset":gh}
+        if not gh and (not c["allow_distribution"] or not c["download_available"]):
             blocked[rid]="provider does not permit third-party download";continue
         if c["project_id"] in pinned or c["project_id"] in project_to_id:
             blocked[rid]="duplicate provider project";continue
         candidates[rid]=c;project_to_id[c["project_id"]]=rid
+    if rows.get("keysets",{}).get("status")=="approved":
+        gh=GITHUB_ASSETS["keysets"];release=api(gh["api"]);assert any(a["name"]==gh["name"] and a["browser_download_url"]==gh["url"] and a["digest"]=="sha256:"+gh["sha"] for a in release["assets"])
+        candidates["keysets"]={"project_id":-1,"file_id":0,"filename":gh["name"],"hashes":[],"dependencies":[],"github_asset":gh}
     # Resolve numeric required deps only, with hard cap and explicit dependency provenance.
     pending=list(candidates);attempted=set()
     while pending:
@@ -90,7 +99,7 @@ def main():
     for rid,c in list(candidates.items()):
         name=c["filename"]
         h=next((x["value"] for x in c["hashes"] if x["algo"]==1),"")
-        if Path(name).name!=name or "\\" in name or not name.endswith(".jar") or not re.fullmatch("[0-9a-fA-F]{40}",h) or name in names:
+        if Path(name).name!=name or "\\" in name or not name.endswith(".jar") or (not c.get("github_asset") and not re.fullmatch("[0-9a-fA-F]{40}",h)) or name in names:
             blocked[rid]="unsafe/duplicate filename or missing SHA1";del candidates[rid]
         else:names.add(name)
     while True:
@@ -114,13 +123,19 @@ def main():
         row=rows.get(rid) or extra[rid]
         rel="mods/"+rid+".pw.toml"
         if (ROOT/rel).exists():raise ValueError("would overwrite "+rel)
-        h=next(x["value"].lower() for x in c["hashes"] if x["algo"]==1)
+        h=next((x["value"].lower() for x in c["hashes"] if x["algo"]==1),"")
         # Known UI-only targets and exact donor sides; gameplay and required libraries both pending actual server validation.
         side=donor.get(rid) or ("client" if rid in SIDE_CLIENT else "server" if rid in SIDE_SERVER else "both")
         content="\n".join(["name = "+q(row["name"]),"filename = "+q(c["filename"]),"side = "+q(side),"","[download]",'hash-format = "sha1"',"hash = "+q(h),'mode = "metadata:curseforge"',"","[update.curseforge]","file-id = "+str(c["file_id"]),"project-id = "+str(c["project_id"]),""])
+        if c.get("github_asset"):
+            gh=c["github_asset"];content="\n".join(["name = "+q(row["name"]),"filename = "+q(gh["name"]),"side = "+q(side),"","[download]","url = "+q(gh["url"]),'hash-format = "sha256"',"hash = "+q(gh["sha"]),""])
         files[rel]=content
         index+="\n[[files]]\nfile = "+q(rel)+"\nhash = "+q(sha(content))+"\nmetafile = true\n"
         records[rid]={**extra.get(rid,{}),"status":"pinned","packwiz_installed":True,"packwiz_file":rel,"version":c["filename"][:-4],"provider_project_id":c["project_id"],"provider_file_id":c["file_id"],"declared_dependencies":c["dependencies"],"provider_license":"original provider download permitted; redistribution review pending","distribution_review_pending":True,"runtime_tested":False}
+        if c.get("github_asset"):
+            records[rid]["provider_license"]="Publisher GitHub release; private QA download only; distribution review pending"
+            records[rid]["provider_asset_url"]=c["github_asset"]["url"]
+            if rid=="keysets":records[rid].pop("provider_project_id");records[rid].pop("provider_file_id")
     pack,n=re.subn(r'(?m)^hash = "[0-9a-f]{64}"$',"hash = "+q(sha(index)),pack);assert n==1
     files["pack.toml"]=pack;files["index.toml"]=index
     result={"records":records,"files":files,"blocked":blocked}

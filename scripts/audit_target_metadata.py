@@ -148,7 +148,7 @@ def inspect(row, donor_rows, key):
         return {"id":rid,"status":"already-pinned","path":row["packwiz_file"]}
     if row["status"]!="approved" or not row.get("targeted_inclusion"):
         return {"id":rid,"status":"not-active","reason":row["status"]}
-    if row.get("selection_state")=="targeted_alternative" or row.get("goal_phase")=="isolated-experiment":
+    if row.get("selection_state")=="targeted_alternative":
         return {"id":rid,"status":"isolated-review","reason":"alternative or isolated test selection required"}
     result={"id":rid}
     donor=donor_rows.get(rid)
@@ -156,6 +156,12 @@ def inspect(row, donor_rows, key):
         result["donor_candidate"]={"source_commit":DONOR,"path":"mods/"+donor["packwiz_slug"]+".pw.toml","source":donor.get("source"),"version":donor.get("version")}
     try:
         provider,ident,ver=source_identity(row["project_url"])
+        if rid=="biogene":ident="1367211"
+        if rid in {"create-biotech","infinite-dimensions","enhanced-genetics"}:
+            try:
+                result["candidate"]=mr(row,{"create-biotech":"create-biotech","infinite-dimensions":"infinite-dimensions","enhanced-genetics":"enhanced-genetics"}[rid], {"create-biotech":"trH2kDWS"}.get(rid))
+                result["status"]="candidate";return result
+            except (HTTPError,ValueError):pass
         if provider=="modrinth": result["candidate"]=mr(row,ident,ver)
         else:
             # Exact frozen donor metadata can supply numeric project/file IDs, avoiding forbidden slug search.
