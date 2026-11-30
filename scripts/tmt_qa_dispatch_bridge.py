@@ -31,7 +31,7 @@ class Request:
 
 def parse(body: str) -> Request:
     if not isinstance(body, str): raise Refused("Non-text request")
-    match = re.fullmatch(r"/tmt (smoke) (" + SHA + r") (" + NONCE + r")", body.strip())
+    match = re.fullmatch(r"/tmt (smoke|prism) (" + SHA + r") (" + NONCE + r")", body.strip())
     if match: return Request(*match.groups())
     match = re.fullmatch(r"/tmt check (" + SHA + r")", body.strip())
     if match: return Request("check", match.group(1))
