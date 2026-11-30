@@ -1,18 +1,15 @@
 # Too Much Tech — current test status
 
-**Snapshot:** bootstrap-only source, updated 2026-11-20.
+**Latest tested frozen commit:** `26af7758710be27ed8d8ba419265c09497172283` — [smoke and Prism run 46354434855](https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46354434855).
 
-| Test level | Evidence | Result |
-| --- | --- | --- |
-| CI-REPO | GitHub quick workflow `Verify bootstrap / metadata`, succeeded on initial main and integration source SHA `11b4ac80833e11b0b72335985bb1454eb19dfa27` | PASS for that bootstrap SHA only |
-| CI-MODULE | No game module yet | NOT RUN |
-| CI-PREFLIGHT | Initial metadata validator; no frozen external donors to verify | NOT RUN for full donor reachability; static schema coverage only |
-| QA-ASSEMBLY | No authorized assembly runner | NOT RUN |
-| QA-SERVER | No authorized NeoForge server boot | NOT RUN |
-| QA-PRISM | No launcher ZIP | NOT RUN |
-| QA-CLIENT | No graphical client acceptance | NOT RUN |
-| QA-GAMEPLAY | No mechanics tested | NOT RUN |
+| QA level | Evidence | Result |
+|---|---|---|
+| Repository CI | Exact SHA quick checks | PASS |
+| Integration preflight | 184 exact provider metadata pins reviewed | PASS |
+| Integration assembly | 165 server-side JARs fetched and hash-verified; NeoForge installed | ASSEMBLED |
+| Server boot smoke | Loader pre-loading failure; Bountiful requires missing Kambrik 8.0.0-beta.2 | FAIL |
+| Prism QA package | Skipped after failed smoke | NOT RUN |
+| Client launch | No graphical launch | NOT RUN |
+| Gameplay acceptance | No world reached | NOT RUN |
 
-[Original bootstrap main CI](https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/44813239051) and [integration CI](https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/44813244201).
-
-**Future rule:** replace/update this ledger for a *specific frozen QA artifact* only when a new run actually occurs. Do not retroactively mark higher levels as passed after docs/CI additions. Feature-level evidence belongs in `manifest/feature-checklist.json` with per-test links; readiness belongs in `manifest/live-test-inclusion.json`.
+[Archived server/crash logs](https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46354434855/artifacts/15347686431). Sole reported mandatory dependency failure was Kambrik; subsequent runtime issues are unknown. Earlier download failure 46335173806 is resolved. Add exact Kambrik pin from frozen TMM donor a9ccb9783ba0c2677f9b68cff414aebcff5bccec; Kotlin for Forge 5.13.0 already indexed. The revised source candidate is not yet runtime-tested. No retry without explicit fresh owner authorization.

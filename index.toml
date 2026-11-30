@@ -919,3 +919,8 @@ metafile = true
 file = "mods/micro-mayhem.pw.toml"
 hash = "390b3209bf175e680960232c4754c8faa6a2b8c0c85e44dcc97772c76e788c48"
 metafile = true
+
+[[files]]
+file = "mods/dep-kambrik.pw.toml"
+hash = "8a5e76693f22343bb2306011ad8018337971256a6f3b25cb03680b1d7d7470c1"
+metafile = true
