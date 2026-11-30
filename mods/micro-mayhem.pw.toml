@@ -1,0 +1,12 @@
+name = "Micro Mayhem"
+filename = "micromayhem-2.5.5.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "62b4f376706ff5fb88e9730f0fb06be7c0f71eb5"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 8055051
+project-id = 1534289

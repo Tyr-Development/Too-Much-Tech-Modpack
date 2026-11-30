@@ -39,6 +39,16 @@ jobs:
         env:
           CF_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: python3 scripts/review_active_pins.py --output active-pin-review.json
+      - name: Scoped regression for failed JDT download (one JAR)
+        env:
+          CF_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: |
+          PYTHONPATH=scripts python3 - <<'PY'
+          from download_pinned_mods import pins,fetch,ROOT
+          m,u=next((m,u) for m,u in pins(ROOT) if m['filename']=='justdirethings-1.5.7.jar')
+          data=fetch(m,u)
+          print('JDT_DOWNLOADER_PASS',len(data))
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: tmt-roster-census-review-only

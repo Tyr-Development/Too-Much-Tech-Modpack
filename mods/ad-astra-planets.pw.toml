@@ -1,0 +1,8 @@
+name = "Ad Astra: Planets"
+filename = "adastraplanets-1.21.1-1.0.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/duduslugee/ad-astra-planets/releases/download/v1.0.1/adastraplanets-1.21.1-1.0.1.jar"
+hash-format = "sha256"
+hash = "10a0064c49257765323394f2b7ced8a517059962972fa7f47f2467878d91e3ca"

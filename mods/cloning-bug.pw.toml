@@ -1,0 +1,12 @@
+name = "Cloning Bug"
+filename = "bugclonagem-0.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "4e57538f364cdfff782fdcafc1e73aa51c9e0a9d"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 8289427
+project-id = 1582454
