@@ -5,6 +5,9 @@ on:
       approve_smoke:
         type: boolean
         default: false
+      package_prism:
+        type: boolean
+        default: false
       expected_sha:
         type: string
         required: true

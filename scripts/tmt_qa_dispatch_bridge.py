@@ -35,7 +35,7 @@ def parse(body: str) -> Request:
     if match: return Request(*match.groups())
     match = re.fullmatch(r"/tmt check (" + SHA + r")", body.strip())
     if match: return Request("check", match.group(1))
-    raise Refused("Expected exactly one standalone /tmt check or smoke command with complete lowercase SHA and nonce when required")
+    raise Refused("Expected exactly one standalone /tmt check, smoke or prism command with complete lowercase SHA and nonce when required")
 
 def owner(user: dict) -> bool:
     return user.get("login") == OWNER and user.get("id") == OWNER_ID and user.get("type") == "User"
@@ -140,7 +140,7 @@ def execute(api, event, now, audit=None):
     if head(api) != req.sha: raise Refused("Integration advanced after reservation; no dispatch, nonce consumed")
     check_no_active(api)
     result = api("actions/workflows/sandbox-smoke.yml/dispatches","POST",
-                 {"ref":BRANCH,"inputs":{"approve_smoke":"true","expected_sha":req.sha,"request_nonce":req.nonce}})
+                 {"ref":BRANCH,"inputs":{"approve_smoke":"true","package_prism":"true" if req.mode=="prism" else "false","expected_sha":req.sha,"request_nonce":req.nonce}})
     return {"status":"DISPATCH-ACCEPTED","mode":req.mode,"sha":req.sha,
             "nonce":req.nonce,"quick_ci":evidence,"dispatched":True,"api_receipt":result}
 
