@@ -54,3 +54,5 @@ This ledger separates confirmed owner direction, bootstrap technical assumptions
 See [DESIGN.md](DESIGN.md) for the specific choices awaiting discussion.
 
 | TMT-0035 | 2026-11-30 | Owner-directed | Client renderer | Replace Embeddium with Sodium 0.8.13 (NeoForge 1.21.1). Keep Veil 4.5.2 and Deep Space. Do not add Sodium Veil Fix unless newer Sodium requires it; it addresses 0.8.14 beta and is inert on 0.8.13. Client launch reported Embeddium incompatibility after server PASS. No other gameplay roster changes. |
+
+| TMT-0036 | 2026-11-30 | Owner-directed | World creation UI | Suppress the vanilla Experimental Settings warning with a dedicated client-only mod (Yeetus Experimentus preferred; avoids adding Collective); preserve actual world settings, error dialogs and backup prompts. Include next authorized build after pin validation. |

@@ -7786,6 +7786,18 @@
       "selection_source": "Owner-approved Embeddium replacement following client incompatibility with Veil",
       "notes": "Exact TMM donor a9ccb9783ba0c2677f9b68cff414aebcff5bccec; TMM #507, audit 45543055707. Veil 4.5.2 supports 0.8.13; separate Sodium Veil Fix targets 0.8.14 beta, so not included. Client runtime pending.",
       "runtime_tested": false
+    },
+    {
+      "id": "yeetus-experimentus",
+      "name": "Yeetus Experimentus",
+      "status": "approved",
+      "project_url": "https://modrinth.com/mod/yeetus-experimentus/version/Pp0TjcvD",
+      "category": "qol",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "packwiz_installed": false,
+      "selection_source": "Owner requested removal of Experimental Settings warning during first playtest 2026-11-30",
+      "notes": "Dedicated client popup suppressor; prefer standalone Yeetus Experimentus over Hide Experimental Warning, which requires Collective. Publisher original via Modrinth, no rehosting of ARR binary. Verify exact release/side/dependencies before pin."
     }
   ],
   "target_intake": {
