@@ -22,6 +22,7 @@ ALIASES={
   306770:("patchouli","patchouli"),
   238222:("jei","jei"),
   637808:("brewin-and-chewin","brewin-and-chewin"),
+  348521:("dep-cloth-config","cloth-config"),
   309927:("dep-curios","curios")
 }
 # Only shared provider-required dependencies, not optional add-ons.

@@ -156,7 +156,8 @@ def inspect(row, donor_rows, key):
         result["donor_candidate"]={"source_commit":DONOR,"path":"mods/"+donor["packwiz_slug"]+".pw.toml","source":donor.get("source"),"version":donor.get("version")}
     try:
         provider,ident,ver=source_identity(row["project_url"])
-        if rid=="biogene":ident="1367211"
+        if rid=="biogene":ident,ver="1367211","7131732"
+        if rid=="biomation":ident,ver="1678130","8793326"
         if rid in {"create-biotech","infinite-dimensions","enhanced-genetics"}:
             try:
                 result["candidate"]=mr(row,{"create-biotech":"create-biotech","infinite-dimensions":"infinite-dimensions","enhanced-genetics":"enhanced-genetics"}[rid], {"create-biotech":"trH2kDWS"}.get(rid))
