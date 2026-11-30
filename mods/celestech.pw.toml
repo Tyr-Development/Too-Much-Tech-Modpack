@@ -1,0 +1,12 @@
+name = "CelesTech"
+filename = "celestech-0.1.12-alpha-1.21.1-neoforge.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7bdf747cdfa30ebb7628cae5d7d82bc2fdf13be1"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9921040
+project-id = 1797008

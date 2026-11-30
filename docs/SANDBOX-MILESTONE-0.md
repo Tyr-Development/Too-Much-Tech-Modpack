@@ -85,3 +85,15 @@ CI 46334830635 verified all 169 existing exact provider pins; additional eight p
 - `keysets`: GitHub exact asset origin not yet integrated.
 
 Retain exact versions for first smoke rather than updating known pins again. Pending full exact provider audit of 177 pins, static CI, frozen candidate and exact SHA owner approval. No full build or server runtime evidence yet.
+
+### Owner-approved experimental Prism pass
+First smoke 46335173806 failed fetching the first CurseForge artifact after 51 verified JARs (JDT by index), prior to NeoForge startup. Resolver now retrieves exact API-returned URL and logs filename; no guessed CDN URL for actual fetch. Exact GitHub releases supported. CI 46353984123 resolved seven more pins; 184 total: Create Biotech 2.0.1, Infinite Dimensions, Ad Astra Planets, CelesTech 0.1.12-alpha, Cloning Bug, KeySets, Micro Mayhem. Eight remaining:
+- biogene: Numeric project 1367211 returned no compatible NeoForge file; identity needs further review.
+- biomation: Provider slug did not resolve to unique project.
+- biotech-machinery: GitHub release exact 2.5 exists; required CF project 1149915 lacks permitted compatible file; 1661978 resolved but orphaned.
+- enhanced-genetics: No authorized alternate binary; CF opted out; source build unverified.
+- create-universe: Required CF project 676721 unresolved; physics dependencies not closed.
+- machina-mod: Provider requires GeckoLib version not satisfied by current exact pin; check version compatibility.
+- tmt-unified-progression: Shared engine integration not source-ready.
+- biomancy-reforged: Alternative port, would conflict with BioFactory-required installed port.
+Prism package uses exact commit and official Packwiz bootstrap; no credential, third-party binary or user settings shipped. Client provider auth and launch still require testing. Server smoke first; one explicitly authorized combined run only. No Stable or public release promotion.

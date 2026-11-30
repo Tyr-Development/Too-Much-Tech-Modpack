@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import os
+import json
+from urllib.error import HTTPError
 from pathlib import Path, PurePosixPath
 import re
 import tomllib
@@ -11,10 +13,13 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 ROOT=Path(__file__).resolve().parents[1]
 CDN={"cdn.modrinth.com","mediafilez.forgecdn.net","edge.forgecdn.net"}
+GITHUB_ASSETS={"biotech-machinery":{"name":"biotech-neoforge-1.21.1-2.5.jar","url":"https://github.com/UpperMoon0/Biotech/releases/download/v2.5/biotech-neoforge-1.21.1-2.5.jar","sha":"b305e67e4b03a2c1fe894fd1e6297891a50a3e5b1a0cde77f463226a99f094d1","api":"https://api.github.com/repos/UpperMoon0/Biotech/releases/tags/v2.5"},"ad-astra-planets":{"name":"adastraplanets-1.21.1-1.0.1.jar","url":"https://github.com/duduslugee/ad-astra-planets/releases/download/v1.0.1/adastraplanets-1.21.1-1.0.1.jar","sha":"10a0064c49257765323394f2b7ced8a517059962972fa7f47f2467878d91e3ca","api":"https://api.github.com/repos/duduslugee/ad-astra-planets/releases/tags/v1.0.1"},"keysets":{"name":"keyset-neoforge-1.3.0+mc1.21.1.jar","url":"https://github.com/Meneleet-official/keyset/releases/download/v1.3.0/keyset-neoforge-1.3.0%2Bmc1.21.1.jar","sha":"25fbfbc5f03265eb31215adda90430146cbfb2ed8f00d7098fac10a13d94bceb","api":"https://api.github.com/repos/Meneleet-official/keyset/releases/tags/v1.3.0"}}
+GITHUB_URLS={a["url"] for a in GITHUB_ASSETS.values()}
+GITHUB_REDIRECTS={"release-assets.githubusercontent.com","objects.githubusercontent.com"}
 
 def check_url(url):
     u=urlsplit(url)
-    if u.scheme!="https" or u.hostname not in CDN or u.username or u.password or u.port not in (None,443):
+    if u.scheme!="https" or (u.hostname not in CDN and url not in GITHUB_URLS) or u.username or u.password or u.port not in (None,443):
         raise ValueError("Unapproved artifact origin")
     return url
 
@@ -28,9 +33,19 @@ def artifact_request(url, key=None):
         req.add_unredirected_header("x-api-key",key)
     return req
 
+class GitHubRedirect(HTTPRedirectHandler):
+    def redirect_request(self,req,fp,code,msg,headers,newurl):
+        u=urlsplit(newurl)
+        if u.scheme!="https" or u.hostname not in GITHUB_REDIRECTS or u.username or u.password or u.port not in (None,443):raise ValueError("Unapproved GitHub asset redirect")
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self,*args,**kwargs):return None
+
 class SafeRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         check_url(newurl)
+        if urlsplit(newurl).hostname not in CDN:raise ValueError("Unapproved CDN redirect")
         # Never forward credentials across redirects, even to another approved CDN.
         result=super().redirect_request(req,fp,code,msg,headers,newurl)
         if result is not None and urlsplit(newurl).hostname in CF_CDN and urlsplit(req.full_url).hostname in CF_CDN:
@@ -61,13 +76,29 @@ def pins(root):
             if not isinstance(fid,int) or fid<=0: raise ValueError("invalid CurseForge file")
             url=f"https://mediafilez.forgecdn.net/files/{fid//1000}/{fid%1000:03d}/{quote(name)}"
         check_url(url)
+        if url in GITHUB_URLS and not any(a["url"]==url and a["name"]==name and alg=="sha256" and a["sha"]==d["hash"] for a in GITHUB_ASSETS.values()):raise ValueError("GitHub asset identity mismatch")
         yield m,url
 
+def cf_download_url(m,key):
+    if not key:raise ValueError("Missing CURSEFORGE_API_KEY")
+    p=m["update"]["curseforge"]
+    req=Request(f'https://api.curseforge.com/v1/mods/{p["project-id"]}/files/{p["file-id"]}',headers={"x-api-key":key,"User-Agent":"TooMuchTech-CI/1.0"})
+    with build_opener(NoRedirect()).open(req,timeout=30) as response:f=json.load(response)["data"]
+    if f["id"]!=p["file-id"] or f["modId"]!=p["project-id"] or f["fileName"]!=m["filename"]:raise ValueError("CF API identity mismatch")
+    if not any(h["algo"]==1 and h["value"].lower()==m["download"]["hash"].lower() for h in f["hashes"]):raise ValueError("CF API hash mismatch")
+    url=f.get("downloadUrl")
+    if not url or urlsplit(url).hostname not in CF_CDN:raise ValueError("Provider has no permitted download URL")
+    return check_url(url)
+
 def fetch(m,url):
-    with build_opener(SafeRedirect()).open(artifact_request(url,os.environ.get("CF_API_KEY")),timeout=90) as response:
-        data=response.read()
+    key=os.environ.get("CF_API_KEY")
+    if m["download"].get("mode")=="metadata:curseforge":url=cf_download_url(m,key)
+    opener=build_opener(GitHubRedirect() if url in GITHUB_URLS else SafeRedirect())
+    try:
+        with opener.open(artifact_request(url,key),timeout=90) as response:data=response.read()
+    except HTTPError as exc:raise ValueError(f'Download failed for {m["filename"]}: HTTP {exc.code}') from None
     d=m["download"]
-    if hashlib.new(d["hash-format"],data).hexdigest()!=d["hash"].lower(): raise ValueError("hash mismatch: "+m["filename"])
+    if hashlib.new(d["hash-format"],data).hexdigest()!=d["hash"].lower():raise ValueError("hash mismatch: "+m["filename"])
     return data
 
 def main():
@@ -83,6 +114,7 @@ def main():
         args.target.mkdir(parents=True,exist_ok=False)
         for m,url in roster:
             if m["side"] not in {args.side,"both"}: continue
+            print("Downloading",m["filename"],flush=True)
             data=fetch(m,url)
             (args.target/m["filename"]).write_bytes(data)
             print("Verified",m["filename"],len(data))

@@ -64,7 +64,7 @@
       "selection_source": "owner 2026-11-20: broad biotechnology roster as tech inclusion candidates; overlap alone not exclusion",
       "target_version_policy": "selection target only; verify exact 1.21.1 NeoForge provider artifact, transitive dependencies, license, server behavior and runtime before pin",
       "goal_phase": "primary",
-      "sandbox_pin_blocker": "No unique official provider project returned."
+      "sandbox_pin_blocker": "Numeric project 1367211 returned no compatible NeoForge file; identity needs further review."
     },
     {
       "id": "biomancy-unofficial-port",
@@ -131,7 +131,7 @@
       "selection_source": "owner 2026-11-20: broad biotechnology roster as tech inclusion candidates; overlap alone not exclusion",
       "target_version_policy": "selection target only; verify exact 1.21.1 NeoForge provider artifact, transitive dependencies, license, server behavior and runtime before pin",
       "goal_phase": "provider-alternative",
-      "sandbox_pin_blocker": "Alternative to dependency-selected Biomancy unofficial port; do not co-install."
+      "sandbox_pin_blocker": "Alternative port, would conflict with BioFactory-required installed port."
     },
     {
       "id": "biomation",
@@ -153,7 +153,7 @@
       "target_version_policy": "selection target only; verify exact 1.21.1 NeoForge provider artifact, transitive dependencies, license, server behavior and runtime before pin",
       "goal_phase": "isolated-experiment",
       "selection_gate": "Run in disposable singleplayer and dedicated-server worlds first, then consider combined build if stable. Inclusion goal remains approved; not runtime accepted.",
-      "sandbox_pin_blocker": "Existing isolated-test gate; not selected for combined sandbox without individual QA."
+      "sandbox_pin_blocker": "Provider slug did not resolve to unique project."
     },
     {
       "id": "biotech-machinery",
@@ -174,7 +174,7 @@
       "selection_source": "owner 2026-11-20: broad biotechnology roster as tech inclusion candidates; overlap alone not exclusion",
       "target_version_policy": "selection target only; verify exact 1.21.1 NeoForge provider artifact, transitive dependencies, license, server behavior and runtime before pin",
       "goal_phase": "primary",
-      "sandbox_pin_blocker": "provider does not permit third-party download"
+      "sandbox_pin_blocker": "GitHub release exact 2.5 exists; required CF project 1149915 lacks permitted compatible file; 1661978 resolved but orphaned."
     },
     {
       "id": "chimera-lab",
@@ -229,7 +229,7 @@
     {
       "id": "cloning-bug",
       "name": "Cloning Bug",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
       "category": "biotechnology",
@@ -239,14 +239,22 @@
       "priority": "experimental",
       "survey_date": "2026-11-20",
       "bio_role": "self-replicating-organism",
-      "notes": "Containable self-replicating inventory parasite used to multiply items. Real duping/exploit and unbounded inventory/world-entity risk; treat as isolated test until safe.",
-      "packwiz_installed": false,
+      "notes": "Containable self-replicating inventory parasite used to multiply items. Real duping/exploit and unbounded inventory/world-entity risk; treat as isolated test until safe. Owner explicitly allowed combined disposable test, not stable acceptance.",
+      "packwiz_installed": true,
       "compatibility": "provider-listed Minecraft 1.21.1 NeoForge; no actual TMT jar/dependency/plugin conflicts, save or gameplay runtime tested",
       "selection_source": "owner 2026-11-20: broad biotechnology roster as tech inclusion candidates; overlap alone not exclusion",
       "target_version_policy": "selection target only; verify exact 1.21.1 NeoForge provider artifact, transitive dependencies, license, server behavior and runtime before pin",
-      "goal_phase": "isolated-experiment",
+      "goal_phase": "experimental-sandbox",
       "selection_gate": "Run in disposable singleplayer and dedicated-server worlds first, then consider combined build if stable. Inclusion goal remains approved; not runtime accepted.",
-      "sandbox_pin_blocker": "Existing isolated-test gate; not selected for combined sandbox without individual QA."
+      "packwiz_file": "mods/cloning-bug.pw.toml",
+      "version": "bugclonagem-0.1.0",
+      "provider_project_id": 1582454,
+      "provider_file_id": 8289427,
+      "declared_dependencies": [],
+      "provider_license": "original provider download permitted; redistribution review pending",
+      "distribution_review_pending": true,
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46353984123"
     },
     {
       "id": "create-bio-chemical",
@@ -329,7 +337,7 @@
     {
       "id": "create-biotech",
       "name": "Create: Biotech",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
       "category": "biotechnology",
@@ -340,7 +348,7 @@
       "survey_date": "2026-11-20",
       "bio_role": "biological-create-machines",
       "notes": "Mobs as Create machine components: slime drive, ghast balloon, blaze burner, spider assembly, etc.; 2.0.0 released 2026-11-19; CurseForge requires Ponderer Lib 0.1.1, while Modrinth package reportedly bundles it.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "provider-listed Minecraft 1.21.1 NeoForge; no actual TMT jar/dependency/plugin conflicts, save or gameplay runtime tested",
       "depends_on": [
         "create"
@@ -348,7 +356,40 @@
       "selection_source": "owner 2026-11-20: broad biotechnology roster as tech inclusion candidates; overlap alone not exclusion",
       "target_version_policy": "selection target only; verify exact 1.21.1 NeoForge provider artifact, transitive dependencies, license, server behavior and runtime before pin",
       "goal_phase": "primary",
-      "sandbox_pin_blocker": "provider does not permit third-party download"
+      "packwiz_file": "mods/create-biotech.pw.toml",
+      "version": "2.0.1",
+      "provider_project_id": "UW0IjVT0",
+      "provider_version_id": "trH2kDWS",
+      "provider_license": "MIT",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "LNytGWDc",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": "zGf6mIsf",
+          "project_id": "voXQB5Hr",
+          "file_name": null,
+          "dependency_type": "embedded"
+        },
+        {
+          "version_id": null,
+          "project_id": "nvQzSEkH",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "u6dRKJwZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46353984123"
     },
     {
       "id": "crossbreeding",
@@ -398,7 +439,7 @@
       "selection_source": "owner 2026-11-20: broad biotechnology roster as tech inclusion candidates; overlap alone not exclusion",
       "target_version_policy": "selection target only; verify exact 1.21.1 NeoForge provider artifact, transitive dependencies, license, server behavior and runtime before pin",
       "goal_phase": "primary",
-      "sandbox_pin_blocker": "provider does not permit third-party download"
+      "sandbox_pin_blocker": "No authorized alternate binary; CF opted out; source build unverified."
     },
     {
       "id": "forestry-community-edition",
@@ -624,7 +665,7 @@
     {
       "id": "micro-mayhem",
       "name": "Micro Mayhem",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
       "category": "biotechnology",
@@ -634,14 +675,22 @@
       "priority": "experimental",
       "survey_date": "2026-11-20",
       "bio_role": "microbiology-ecosystem",
-      "notes": "Invisible pathogens in blocks, air, water, mobs and players, mutation and strain splicing. Author explicitly HIGHLY WIP; broad world-level simulation warrants tick/memory and unwanted infection QA.",
-      "packwiz_installed": false,
+      "notes": "Invisible pathogens in blocks, air, water, mobs and players, mutation and strain splicing. Author explicitly HIGHLY WIP; broad world-level simulation warrants tick/memory and unwanted infection QA. Owner explicitly allowed combined disposable test, not stable acceptance.",
+      "packwiz_installed": true,
       "compatibility": "provider-listed Minecraft 1.21.1 NeoForge; no actual TMT jar/dependency/plugin conflicts, save or gameplay runtime tested",
       "selection_source": "owner 2026-11-20: broad biotechnology roster as tech inclusion candidates; overlap alone not exclusion",
       "target_version_policy": "selection target only; verify exact 1.21.1 NeoForge provider artifact, transitive dependencies, license, server behavior and runtime before pin",
-      "goal_phase": "isolated-experiment",
+      "goal_phase": "experimental-sandbox",
       "selection_gate": "Run in disposable singleplayer and dedicated-server worlds first, then consider combined build if stable. Inclusion goal remains approved; not runtime accepted.",
-      "sandbox_pin_blocker": "Existing isolated-test gate; not selected for combined sandbox without individual QA."
+      "packwiz_file": "mods/micro-mayhem.pw.toml",
+      "version": "micromayhem-2.5.5",
+      "provider_project_id": 1534289,
+      "provider_file_id": 8055051,
+      "declared_dependencies": [],
+      "provider_license": "original provider download permitted; redistribution review pending",
+      "distribution_review_pending": true,
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46353984123"
     },
     {
       "id": "neepmeat",
@@ -1346,7 +1395,7 @@
       "packwiz_installed": false,
       "compatibility": "Minecraft 1.21.1 NeoForge 21.1.265 Java21 source; TMM runtime/API currently in development; no new JAR assembled or tested for TMT",
       "target_version_policy": "source target only, freeze TMM exact approved source SHA when upstream ready; no unstable code replay or automatic game assembly",
-      "sandbox_pin_blocker": "TMT-specific source implementation not available; TMM is not a compatible donor."
+      "sandbox_pin_blocker": "Shared engine integration not source-ready."
     },
     {
       "id": "botania-revived",
@@ -1588,11 +1637,11 @@
       "id": "celestech",
       "name": "CelesTech",
       "category": "space-industrial-tech",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
       "priority": "high",
-      "goal_phase": "isolated-experiment",
+      "goal_phase": "experimental-sandbox",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/celestech",
       "provider_file_url": "https://www.curseforge.com/minecraft/mc-mods/celestech/files/9741328",
       "survey_version": "0.1.4-alpha-1.21.1-neoforge",
@@ -1618,12 +1667,37 @@
         "body-implants",
         "custom-global-night-sky"
       ],
-      "notes": "Early alpha space-tech/astronomy mod by RushOnly; 0.1.4 alpha released 2026-11-21 specifically for Minecraft 1.21.1 NeoForge. Requires GeckoLib >=4.9.3 and Java 21; listed 21.1+ NeoForge, earlier file specifies 21.1.264+ which TMT 21.1.265 satisfies. Tiered radar, shoot stars for stellar materials, generate new stars and black holes, asteroid mining rockets, drones, 40+ implants, robotic fabricator, novel sky renderer. Alpha 0.1.4 fixed Flywheel required-dependency bug (no longer asks for Flywheel), JEI names, sky multiplayer sync, assembly and logistics bugs; rendering and multiblock defects remain. It is an intentional overlap with Ad Astra/space systems and other cybernetics, not an exclusion. No direct installation or game test authorized.",
+      "notes": "Early alpha space-tech/astronomy mod by RushOnly; 0.1.4 alpha released 2026-11-21 specifically for Minecraft 1.21.1 NeoForge. Requires GeckoLib >=4.9.3 and Java 21; listed 21.1+ NeoForge, earlier file specifies 21.1.264+ which TMT 21.1.265 satisfies. Tiered radar, shoot stars for stellar materials, generate new stars and black holes, asteroid mining rockets, drones, 40+ implants, robotic fabricator, novel sky renderer. Alpha 0.1.4 fixed Flywheel required-dependency bug (no longer asks for Flywheel), JEI names, sky multiplayer sync, assembly and logistics bugs; rendering and multiblock defects remain. It is an intentional overlap with Ad Astra/space systems and other cybernetics, not an exclusion. No direct installation or game test authorized. Owner explicitly allowed combined disposable test, not stable acceptance.",
       "selection_source": "owner 2026-11-21 'Agreed. Nice.' accepting prior recommendation to add as a high-priority technology candidate",
       "compatibility": "Public CurseForge file 9741328 is NeoForge MC 1.21.1, Java 21, both client/server, requires GeckoLib 4.9.3+. Project license All Rights Reserved but author explicitly permits inclusion in modpacks; no byte download, hash/packwiz pin or game QA.",
       "selection_gate": "Isolated disposable client/server and dedicated multiplayer test before combined integration. Validate GeckoLib 4.9.3 dependency, starfield/renderer vs other space mods and shaders, flywheel optional not hard, meteor radar global sky sync, mining rockets, multiblock persistence and resources, player surgery/implant serialization across NeoSync/Synthetics/Chromeware and future Progression, drone projectiles and claims.",
-      "packwiz_installed": false,
-      "sandbox_pin_blocker": "Existing isolated-test gate; not selected for combined sandbox without individual QA."
+      "packwiz_installed": true,
+      "packwiz_file": "mods/celestech.pw.toml",
+      "version": "celestech-0.1.12-alpha-1.21.1-neoforge",
+      "provider_project_id": 1797008,
+      "provider_file_id": 9921040,
+      "declared_dependencies": [
+        {
+          "modId": 309927,
+          "relationType": 2
+        },
+        {
+          "modId": 328085,
+          "relationType": 2
+        },
+        {
+          "modId": 388172,
+          "relationType": 3
+        },
+        {
+          "modId": 238222,
+          "relationType": 2
+        }
+      ],
+      "provider_license": "original provider download permitted; redistribution review pending",
+      "distribution_review_pending": true,
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46353984123"
     },
     {
       "id": "ad-astra",
@@ -3735,7 +3809,7 @@
     {
       "id": "ad-astra-planets",
       "name": "Ad Astra: Planets",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
       "category": "tech-dimensions",
@@ -3746,7 +3820,7 @@
       "survey_date": "2026-11-20",
       "notes": "Adds Mercury, outer planets/moons, tier 5–10 rockets, biome/worldgen JSON, solar maps, environmental protection; 1.21.1 NeoForge, requires Ad Astra 1.16.26+, GeckoLib, libraries. Data-first strong custom planet blueprint.",
       "dimension_role": "solar-system-expansion",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "provider-listed 1.21.1 NeoForge or datadriven concept; no combined runtime validation",
       "depends_on": [
         "ad-astra"
@@ -3755,7 +3829,29 @@
       "goal_phase": "primary",
       "goal_purpose": "Curated solar system, custom planet definitions and seeded terrain",
       "inclusion_notes": "Goal selection only; requires independently verified Minecraft 1.21.1 NeoForge file, dependencies, licensing, exact provider hashes, cross-mod/world-save/return safety review; no JAR pinned, no assembly authorized.",
-      "sandbox_pin_blocker": "provider does not permit third-party download"
+      "packwiz_file": "mods/ad-astra-planets.pw.toml",
+      "version": "adastraplanets-1.21.1-1.0.1",
+      "provider_project_id": 1765411,
+      "provider_file_id": 9581943,
+      "declared_dependencies": [
+        {
+          "modId": 635042,
+          "relationType": 3
+        },
+        {
+          "modId": 388172,
+          "relationType": 3
+        },
+        {
+          "modId": 309927,
+          "relationType": 2
+        }
+      ],
+      "provider_license": "Publisher GitHub release; private QA download only; distribution review pending",
+      "distribution_review_pending": true,
+      "runtime_tested": false,
+      "provider_asset_url": "https://github.com/duduslugee/ad-astra-planets/releases/download/v1.0.1/adastraplanets-1.21.1-1.0.1.jar",
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46353984123"
     },
     {
       "id": "ad-astra-planetsplus",
@@ -3889,7 +3985,7 @@
       "goal_purpose": "Investigate procedural cosmos and seamless spacecraft transitions; isolate complex physics/dependencies",
       "inclusion_notes": "Goal selection only; requires independently verified Minecraft 1.21.1 NeoForge file, dependencies, licensing, exact provider hashes, cross-mod/world-save/return safety review; no JAR pinned, no assembly authorized.",
       "experiment_gate": "Evaluate separately in disposable worlds first. Verify actual claimed procedural capability, supported loader/versions, dependencies, multiplayer save/restart persistence and resource/TPS costs prior to combined-pack inclusion.",
-      "sandbox_pin_blocker": "Existing isolated-test gate; not selected for combined sandbox without individual QA."
+      "sandbox_pin_blocker": "Required CF project 676721 unresolved; physics dependencies not closed."
     },
     {
       "id": "deep-space-unofficial-port",
@@ -3987,7 +4083,7 @@
     {
       "id": "infinite-dimensions",
       "name": "Infinite Dimensions",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
       "category": "tech-dimensions",
@@ -3998,13 +4094,40 @@
       "survey_date": "2026-11-20",
       "notes": "Runtime creation of billions of quirky procedural dimensions from book + quill and portals; 1.21.1 NeoForge. Works as optional random-dimension engine for Deep Space; persistent save/runtime registration QA high.",
       "dimension_role": "runtime-random-dimensional-registry",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "provider-listed 1.21.1 NeoForge or datadriven concept; no combined runtime validation",
       "selection_source": "owner direction 2026-11-20: agree with five primary dimension goals and MACHINA/Create: Universe isolated evaluation",
       "goal_phase": "primary",
       "goal_purpose": "Runtime procedural destination generation with save persistence",
       "inclusion_notes": "Goal selection only; requires independently verified Minecraft 1.21.1 NeoForge file, dependencies, licensing, exact provider hashes, cross-mod/world-save/return safety review; no JAR pinned, no assembly authorized.",
-      "sandbox_pin_blocker": "provider does not permit third-party download"
+      "packwiz_file": "mods/infinite-dimensions.pw.toml",
+      "version": "2.7.3+1.21.1-neoforge",
+      "provider_project_id": "KgKqTqPj",
+      "provider_version_id": "xYRChlab",
+      "provider_license": "LGPL-3.0-or-later",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "fRiHVvU7",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "9s6osm5g",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "lhGA9TYQ",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46353984123"
     },
     {
       "id": "machina-mod",
@@ -4027,7 +4150,7 @@
       "goal_purpose": "Investigate claimed infinite procedural planets; verify genuine content and stable multiplayer persistence",
       "inclusion_notes": "Goal selection only; requires independently verified Minecraft 1.21.1 NeoForge file, dependencies, licensing, exact provider hashes, cross-mod/world-save/return safety review; no JAR pinned, no assembly authorized.",
       "experiment_gate": "Evaluate separately in disposable worlds first. Verify actual claimed procedural capability, supported loader/versions, dependencies, multiplayer save/restart persistence and resource/TPS costs prior to combined-pack inclusion.",
-      "sandbox_pin_blocker": "Existing isolated-test gate; not selected for combined sandbox without individual QA."
+      "sandbox_pin_blocker": "Provider requires GeckoLib version not satisfied by current exact pin; check version compatibility."
     },
     {
       "id": "modded-gateways",
@@ -5641,7 +5764,7 @@
     {
       "id": "keysets",
       "name": "KeySets",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://github.com/Meneleet-official/keyset/releases/tag/v1.3.0",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -5653,12 +5776,19 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
       "selection_state": "targeted",
-      "sandbox_pin_blocker": "GitHub exact asset origin not yet integrated."
+      "packwiz_file": "mods/keysets.pw.toml",
+      "version": "keyset-neoforge-1.3.0+mc1.21.1",
+      "declared_dependencies": [],
+      "provider_license": "Publisher GitHub release; private QA download only; distribution review pending",
+      "distribution_review_pending": true,
+      "runtime_tested": false,
+      "provider_asset_url": "https://github.com/Meneleet-official/keyset/releases/download/v1.3.0/keyset-neoforge-1.3.0%2Bmc1.21.1.jar",
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46353984123"
     },
     {
       "id": "leaves-be-gone",
