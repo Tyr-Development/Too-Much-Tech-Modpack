@@ -148,7 +148,7 @@ def inspect(row, donor_rows, key):
         return {"id":rid,"status":"already-pinned","path":row["packwiz_file"]}
     if row["status"]!="approved" or not row.get("targeted_inclusion"):
         return {"id":rid,"status":"not-active","reason":row["status"]}
-    if row.get("selection_state")=="targeted_alternative" or row.get("goal_phase")=="isolated-experiment" or rid=="scorched-guns-2":
+    if row.get("selection_state")=="targeted_alternative" or row.get("goal_phase")=="isolated-experiment":
         return {"id":rid,"status":"isolated-review","reason":"alternative or isolated test selection required"}
     result={"id":rid}
     donor=donor_rows.get(rid)

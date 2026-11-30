@@ -12,7 +12,7 @@ from download_pinned_mods import check_url
 ROOT=Path(__file__).resolve().parents[1]
 STANDARD_LICENSES={"MIT","Apache-2.0","BSD-2-Clause","BSD-3-Clause","ISC","MPL-2.0","LGPL-2.1-only","LGPL-2.1-or-later","LGPL-3.0-only","LGPL-3.0-or-later","GPL-2.0-only","GPL-2.0-or-later","GPL-3.0-only","GPL-3.0-or-later","AGPL-3.0-only","AGPL-3.0-or-later","CC0-1.0","Unlicense","CC-BY-4.0","CC-BY-SA-4.0"}
 # Exact publisher-hosted originals for private QA only; no rehosting or redistribution.
-DOWNLOAD_ONLY={"create":"LicenseRef-Create-Mod-License","draconic-evolution":"LicenseRef-CoFH-Dont-Be-a-Jerk-License","applied-energistics-2":"LicenseRef-Multiple","cc-tweaked":"LicenseRef-CCPL","patchouli":"CC-BY-NC-SA-3.0","enderio-evolution":"LicenseRef-All-Rights-Reserved","dep-guideme":"LicenseRef-Multiple-OSS-Licenses","dep-brandons-core":"LicenseRef-CoFH-Dont-Be-a-Jerk-License","dep-ender-io-conduit-optimizer":"LicenseRef-All-Rights-Reserved","ad-astra":"LicenseRef-Terrarium-Licence","immersive-engineering":"LicenseRef-Custom","almostunified":"LicenseRef-All-Rights-Reserved","jade":"CC-BY-NC-SA-4.0","lootr":"LicenseRef-All-Rights-Reserved","corail-tombstone":"LicenseRef-All-Rights-Reserved","cooking-for-blockheads":"LicenseRef-All-Rights-Reserved","default-options":"LicenseRef-All-Rights-Reserved","brewin-and-chewin":"LicenseRef-All-Rights-Reserved","entity-culling":"LicenseRef-tr7zw-Protective-License","just-enough-resources-jer":"LicenseRef-Dont-Be-a-Jerk","just-zoom":"LicenseRef-DSMSLv3.1","more-darkness":"LicenseRef-All-Rights-Reserved","trashslot":"LicenseRef-All-Rights-Reserved","genetic-playground":"LicenseRef-All-Rights-Reserved","symbiont":"LicenseRef-All-Rights-Reserved"}
+DOWNLOAD_ONLY={"create":"LicenseRef-Create-Mod-License","draconic-evolution":"LicenseRef-CoFH-Dont-Be-a-Jerk-License","applied-energistics-2":"LicenseRef-Multiple","cc-tweaked":"LicenseRef-CCPL","patchouli":"CC-BY-NC-SA-3.0","enderio-evolution":"LicenseRef-All-Rights-Reserved","dep-guideme":"LicenseRef-Multiple-OSS-Licenses","dep-brandons-core":"LicenseRef-CoFH-Dont-Be-a-Jerk-License","dep-ender-io-conduit-optimizer":"LicenseRef-All-Rights-Reserved","ad-astra":"LicenseRef-Terrarium-Licence","immersive-engineering":"LicenseRef-Custom","almostunified":"LicenseRef-All-Rights-Reserved","jade":"CC-BY-NC-SA-4.0","lootr":"LicenseRef-All-Rights-Reserved","corail-tombstone":"LicenseRef-All-Rights-Reserved","cooking-for-blockheads":"LicenseRef-All-Rights-Reserved","default-options":"LicenseRef-All-Rights-Reserved","brewin-and-chewin":"LicenseRef-All-Rights-Reserved","entity-culling":"LicenseRef-tr7zw-Protective-License","just-enough-resources-jer":"LicenseRef-Dont-Be-a-Jerk","just-zoom":"LicenseRef-DSMSLv3.1","more-darkness":"LicenseRef-All-Rights-Reserved","trashslot":"LicenseRef-All-Rights-Reserved","genetic-playground":"LicenseRef-All-Rights-Reserved","symbiont":"LicenseRef-All-Rights-Reserved","patientzero":"LicenseRef-All-Rights-Reserved"}
 
 def sha(data): return hashlib.sha256(data.encode()).hexdigest()
 def q(value): return json.dumps(value,ensure_ascii=True)
@@ -56,6 +56,19 @@ def plan(root, census):
         names.add(m["filename"])
         d=m.get("update",{}).get("modrinth")
         if d: old[d["mod-id"]]=d["version"]
+    # Exact byte identity between a pinned CF artifact and MR candidate satisfies dependency.
+    cf_hashes={}
+    for path in existing:
+        if not path.startswith("mods/") or not path.endswith(".pw.toml"):continue
+        m=tomllib.loads((root/path).read_text())
+        if m.get("update",{}).get("curseforge") and m["download"]["hash-format"]=="sha1":cf_hashes[m["download"]["hash"]]=m["filename"]
+    for result in census["rows"]:
+        c=result.get("candidate",{})
+        if c.get("provider")!="modrinth":continue
+        f=c["file"];h=f["hashes"].get("sha1")
+        if h in cf_hashes and f["filename"]==cf_hashes[h]:
+            old[c["project_id"]]=c["version_id"]
+            print("MR_ALIAS_MATCH",c["project_id"],c["version_id"],f["filename"])
     candidates={}
     blocked={}
     by_project={}
@@ -67,7 +80,7 @@ def plan(root, census):
         if row["status"]!="approved" or not row.get("targeted_inclusion"): continue
         try:
             name,url,h,side,lic=describe(c, rid)
-            if c["project_id"] in old or c["project_id"] in by_project or name in names: raise ValueError("duplicate project or filename")
+            if c["project_id"] in old or c["project_id"] in by_project or name in names: raise ValueError("duplicate project or filename (alias satisfies dependencies if exact)")
             by_project[c["project_id"]]=rid
             names.add(name)
             candidates[rid]=(c,name,url,h,side,lic)

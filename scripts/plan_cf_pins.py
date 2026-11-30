@@ -20,6 +20,7 @@ ALIASES={
   531761:("dep-balm","balm"),
   306770:("patchouli","patchouli"),
   238222:("jei","jei"),
+  637808:("brewin-and-chewin","brewin-and-chewin"),
   309927:("dep-curios","curios")
 }
 # Only shared provider-required dependencies, not optional add-ons.

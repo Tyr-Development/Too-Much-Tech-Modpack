@@ -9,6 +9,7 @@ on:
       - 'scripts/download_pinned_mods.py'
       - 'scripts/plan_sandbox_pins.py'
       - 'scripts/plan_cf_pins.py'
+      - 'scripts/review_active_pins.py'
       - 'manifest/mods.json'
       - '.github/workflows/roster-metadata.yml'
 permissions:
@@ -34,6 +35,10 @@ jobs:
         env:
           CF_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
         run: python3 scripts/plan_cf_pins.py roster-census.json --output cf-pin-plan.json
+      - name: Review every active pinned original (metadata only)
+        env:
+          CF_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
+        run: python3 scripts/review_active_pins.py --output active-pin-review.json
       - uses: actions/upload-artifact@v4
         with:
           name: tmt-roster-census-review-only
@@ -41,4 +46,5 @@ jobs:
             roster-census.json
             sandbox-pin-plan.json
             cf-pin-plan.json
+            active-pin-review.json
           if-no-files-found: error
