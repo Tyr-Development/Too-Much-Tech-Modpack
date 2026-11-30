@@ -1,13 +1,13 @@
 # Build channels, source integration and acceptance
 
-Adapted from the Too Much Magic [build channel policy](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/test/full-integration/docs/BUILD-CHANNELS-AND-TESTING.md). No functional build pipeline or release exists for Too Much Tech yet.
+Adapted from the Too Much Magic [build channel policy](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/test/full-integration/docs/BUILD-CHANNELS-AND-TESTING.md). The first authorized server smoke and Prism packaging passed in run 46442383321.
 
 ## Channels
 
 - **Integration (UNSTABLE):** source under active development at `test/full-integration`. May be incomplete or broken; quick CI is mandatory but does not imply gameplay.
 - **Candidate:** an owner-authorized assembled/tested *frozen full commit*, exact pinned dependencies and recorded artifact digest. Candidate is a reviewable target, not a moving branch pointer.
 - **Stable:** immutable explicitly owner-promoted release after client launch and targeted gameplay/multiplayer acceptance, with release notes, known issues and rollback path. No stable exists now.
-- **Rolling unstable download:** useful only *after* a canonical Prism QA pipeline has demonstrated assembly/server/package and immutable provenance. A publication-only job may replace its link with an already-verified approved artifact, retaining the prior valid asset on failure. It may never launch/retry a full build, and never imply Stable.
+- **Rolling unstable download:** useful only *after* a canonical Prism QA pipeline has demonstrated assembly/server/package and immutable provenance. Owner approved rolling Unstable publication on 2026-11-30. The fixed link is [Too-Much-Tech-Unstable.zip](https://github.com/heatwaveqc/Too-Much-Tech-Modpack/releases/download/unstable/Too-Much-Tech-Unstable.zip). A publication-only job may replace its link with an already-verified approved artifact, retaining the prior valid asset on failure. It may never launch/retry a full build, and never imply Stable.
 
 ## Preflight and build scope
 
@@ -17,7 +17,7 @@ Review the actual packwiz index (not merely the wish-list in `manifest/mods.json
 
 ## Owner gate per run
 
-Automated push/PR steps may perform **Repository CI**, **Module CI** and **read-only Integration Preflight** only. Complete source assembly, full NeoForge boot, full Prism pack creation, full artifact publication and release promotion cannot be triggered by push, PR or schedule. A future build runner requires a new explicit owner authorization for the **specific** SHA/scope and guarded `workflow_dispatch` options.
+Automated push/PR steps may perform **Repository CI**, **Module CI** and **read-only Integration Preflight** only. Complete source assembly, full NeoForge boot, full Prism pack creation, Candidate/Stable publication and release promotion cannot be triggered by push, PR or schedule. The rolling Unstable publication-only workflow may consume an already-authorized, successful Prism artifact; no build, retry, or Stable promotion. A future build runner requires a new explicit owner authorization for the **specific** SHA/scope and guarded `workflow_dispatch` options.
 
 Do not port TMM's existing `/tmm smoke`, `/tmm prism`, issue numbers, nonce receipts or publication tags. They are wired to a different repository and cannot be reused as TMT authorization. A TMT bridge, if eventually needed, requires an independent authenticated/replay-guarded implementation and authorization review.
 
