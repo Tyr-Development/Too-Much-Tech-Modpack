@@ -669,7 +669,7 @@
     {
       "id": "patientzero",
       "name": "PatientZero",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
       "category": "biotechnology",
@@ -680,12 +680,33 @@
       "survey_date": "2026-11-20",
       "bio_role": "programmable-viruses",
       "notes": "Programmable virtual infections, diagnosis, vaccines, sequencers, client/server 1.21.1 NeoForge with optional CC:Tweaked. Verify transmission/cooldown/throttle in multiplayer before allowing uncontrolled outbreaks.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "compatibility": "provider-listed Minecraft 1.21.1 NeoForge; no actual TMT jar/dependency/plugin conflicts, save or gameplay runtime tested",
       "selection_source": "owner 2026-11-20: broad biotechnology roster as tech inclusion candidates; overlap alone not exclusion",
       "target_version_policy": "selection target only; verify exact 1.21.1 NeoForge provider artifact, transitive dependencies, license, server behavior and runtime before pin",
       "goal_phase": "primary",
-      "sandbox_pin_blocker": "Manual custom-license/download-only and side/dependency review pending."
+      "packwiz_file": "mods/patientzero.pw.toml",
+      "version": "1.0-SNAPSHOT",
+      "provider_project_id": "wJzAh2aA",
+      "provider_version_id": "lcKd6j5f",
+      "provider_license": "LicenseRef-All-Rights-Reserved",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "lMJdP3PH",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "gu7yAYhd",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": true,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46334830635"
     },
     {
       "id": "project-helix",
@@ -4752,7 +4773,7 @@
     {
       "id": "cocktails-delight",
       "name": "Cocktails Delight",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/cocktails-delight/files/9482953",
       "category": "tmm-carryover",
       "tmm_category": "food_beverage",
@@ -4764,12 +4785,25 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
       "selection_state": "targeted",
-      "sandbox_pin_blocker": "missing required CF project 637808"
+      "packwiz_file": "mods/cocktails-delight.pw.toml",
+      "version": "Cocktails-Delight-1.21.1-NeoForge-1.1.12",
+      "provider_project_id": 1198178,
+      "provider_file_id": 9482953,
+      "declared_dependencies": [
+        {
+          "modId": 637808,
+          "relationType": 3
+        }
+      ],
+      "provider_license": "original provider download permitted; redistribution review pending",
+      "distribution_review_pending": true,
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46334830635"
     },
     {
       "id": "colorful-hearts",
@@ -4869,7 +4903,7 @@
     {
       "id": "cooking-for-blockheads",
       "name": "Cooking for Blockheads",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/cooking-for-blockheads/version/MQCIy6VF",
       "category": "tmm-carryover",
       "tmm_category": "food",
@@ -4881,12 +4915,27 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
       "selection_state": "targeted",
-      "sandbox_pin_blocker": "Metadata plan not yet promoted; dependency/side/license review required."
+      "packwiz_file": "mods/cooking-for-blockheads.pw.toml",
+      "version": "21.1.24+neoforge-1.21.1",
+      "provider_project_id": "vJnhuDde",
+      "provider_version_id": "MQCIy6VF",
+      "provider_license": "LicenseRef-All-Rights-Reserved",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "MBAkmtvl",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": true,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46334830635"
     },
     {
       "id": "corail-tombstone",
@@ -4956,7 +5005,7 @@
     {
       "id": "default-options",
       "name": "Default Options",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/WEg59z5b/version/1zt17WsC",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -4968,12 +5017,27 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
       "selection_state": "targeted",
-      "sandbox_pin_blocker": "Metadata plan not yet promoted; dependency/side/license review required."
+      "packwiz_file": "mods/default-options.pw.toml",
+      "version": "21.1.8+neoforge-1.21.1",
+      "provider_project_id": "WEg59z5b",
+      "provider_version_id": "1zt17WsC",
+      "provider_license": "LicenseRef-All-Rights-Reserved",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "MBAkmtvl",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": true,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46334830635"
     },
     {
       "id": "embeddium",
@@ -6214,7 +6278,7 @@
     {
       "id": "trashslot",
       "name": "TrashSlot",
-      "status": "approved",
+      "status": "pinned",
       "project_url": "https://modrinth.com/mod/trashslot/version/HY8Ybozd",
       "category": "tmm-carryover",
       "tmm_category": "qol",
@@ -6226,12 +6290,27 @@
       "source_revision": "7d1be155bf1334995b65ebe88566bd4d7ae54635",
       "survey_date": "2026-11-20",
       "notes": "TMM historical source roster; index entry appears on donor branch; do not copy donor version without current upstream/dependency review.",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "targeted_inclusion": true,
       "selection_source": "owner direction 2026-11-20: include surveyed technology and TMM food/QoL candidates",
       "target_version_policy": "research_snapshot_only; require exact 1.21.1 NeoForge artifact, hash, dependency/license review before packwiz pin",
       "selection_state": "targeted",
-      "sandbox_pin_blocker": "Metadata plan not yet promoted; dependency/side/license review required."
+      "packwiz_file": "mods/trashslot.pw.toml",
+      "version": "21.1.11+neoforge-1.21.1",
+      "provider_project_id": "vRYk0bv7",
+      "provider_version_id": "HY8Ybozd",
+      "provider_license": "LicenseRef-All-Rights-Reserved",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "MBAkmtvl",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": true,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46334830635"
     },
     {
       "id": "lost-cities",
@@ -6275,13 +6354,90 @@
       "project_url": "https://www.curseforge.com/minecraft/mc-mods/scorched-guns-2-0-5-5-unofficial-port",
       "survey_version": "1.1.6.1",
       "category": "tech",
-      "status": "approved",
+      "status": "pinned",
       "targeted_inclusion": true,
       "selection_state": "targeted",
-      "packwiz_installed": false,
+      "packwiz_installed": true,
       "selection_source": "Owner approval, PR #16",
-      "notes": "Port choice unresolved; competing Modrinth port must not co-install.",
-      "sandbox_pin_blocker": "Competing port identity and compatibility review outstanding."
+      "notes": "Port choice unresolved; competing Modrinth port must not co-install. Selected previously surveyed unofficial 1.21.1 port (1.1.6.1), official provider file and required dependencies verified; no other port co-installed.",
+      "packwiz_file": "mods/scorched-guns-2.pw.toml",
+      "version": "scguns-1.1.6.1",
+      "provider_project_id": 1709719,
+      "provider_file_id": 9747357,
+      "declared_dependencies": [
+        {
+          "modId": 639842,
+          "relationType": 2
+        },
+        {
+          "modId": 231951,
+          "relationType": 2
+        },
+        {
+          "modId": 676721,
+          "relationType": 2
+        },
+        {
+          "modId": 549225,
+          "relationType": 3
+        },
+        {
+          "modId": 388800,
+          "relationType": 2
+        },
+        {
+          "modId": 398521,
+          "relationType": 2
+        },
+        {
+          "modId": 905861,
+          "relationType": 2
+        },
+        {
+          "modId": 360203,
+          "relationType": 2
+        },
+        {
+          "modId": 1312371,
+          "relationType": 2
+        },
+        {
+          "modId": 268560,
+          "relationType": 2
+        },
+        {
+          "modId": 355044,
+          "relationType": 2
+        },
+        {
+          "modId": 388172,
+          "relationType": 3
+        },
+        {
+          "modId": 309927,
+          "relationType": 3
+        },
+        {
+          "modId": 649832,
+          "relationType": 2
+        },
+        {
+          "modId": 662413,
+          "relationType": 2
+        },
+        {
+          "modId": 1374153,
+          "relationType": 2
+        },
+        {
+          "modId": 328085,
+          "relationType": 2
+        }
+      ],
+      "provider_license": "original provider download permitted; redistribution review pending",
+      "distribution_review_pending": true,
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46334830635"
     },
     {
       "id": "create-gunsmithing",
@@ -7413,6 +7569,57 @@
       "distribution_review_pending": true,
       "runtime_tested": false,
       "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46334596640"
+    },
+    {
+      "id": "dep-cf-curios",
+      "name": "Curios API",
+      "category": "required-library",
+      "status": "pinned",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/curios",
+      "packwiz_installed": true,
+      "selection_source": "Required CurseForge dependency of scorched-guns-2",
+      "notes": "Provider-required only; private QA, runtime not tested.",
+      "packwiz_file": "mods/dep-cf-curios.pw.toml",
+      "version": "curios-neoforge-9.6.1-1.21.1",
+      "provider_project_id": 309927,
+      "provider_file_id": 9806453,
+      "declared_dependencies": [],
+      "provider_license": "original provider download permitted; redistribution review pending",
+      "distribution_review_pending": true,
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46334830635"
+    },
+    {
+      "id": "dep-cf-framework",
+      "name": "Framework",
+      "category": "required-library",
+      "status": "pinned",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/framework",
+      "packwiz_installed": true,
+      "selection_source": "Required CurseForge dependency of scorched-guns-2",
+      "notes": "Provider-required only; private QA, runtime not tested.",
+      "packwiz_file": "mods/dep-cf-framework.pw.toml",
+      "version": "framework-neoforge-1.21.1-0.13.11",
+      "provider_project_id": 549225,
+      "provider_file_id": 7530361,
+      "declared_dependencies": [
+        {
+          "modId": 457570,
+          "relationType": 2
+        },
+        {
+          "modId": 459701,
+          "relationType": 2
+        }
+      ],
+      "provider_license": "original provider download permitted; redistribution review pending",
+      "distribution_review_pending": true,
+      "runtime_tested": false,
+      "pin_evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/actions/runs/46334830635"
     }
   ],
   "target_intake": {

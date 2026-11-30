@@ -844,3 +844,43 @@ metafile = true
 file = "mods/xnet.pw.toml"
 hash = "2f83ce45ee056a4594e24c93a81a9d46cdd99f0883f47c2d791e683c276fa259"
 metafile = true
+
+[[files]]
+file = "mods/cooking-for-blockheads.pw.toml"
+hash = "de075d5a6a9ec9bef5e928fa8c8cbe6faf56cd76a72785d75bd680b33beb1516"
+metafile = true
+
+[[files]]
+file = "mods/default-options.pw.toml"
+hash = "bd7691aeac9cf55b27631a520c900dde3f4c27abc89e04aa009330d169e998cb"
+metafile = true
+
+[[files]]
+file = "mods/patientzero.pw.toml"
+hash = "cc49aeeb3ace0fd286461f67498ede1b3fe3fef28ef8eb2e4577cc0400b11b1e"
+metafile = true
+
+[[files]]
+file = "mods/trashslot.pw.toml"
+hash = "01e078a57813c1e27c5b64ac3bb134c575abf5e59a9c3e2c69a3dff601b4c879"
+metafile = true
+
+[[files]]
+file = "mods/cocktails-delight.pw.toml"
+hash = "8e964099270a49184b5d2ed3df46b916339a317ad10ff932a141c1176af26e21"
+metafile = true
+
+[[files]]
+file = "mods/dep-cf-curios.pw.toml"
+hash = "463e67bec8ef1591b4b3fa9a72613a9484399017fe1509b42e8545fb6b133558"
+metafile = true
+
+[[files]]
+file = "mods/dep-cf-framework.pw.toml"
+hash = "d6a8910634206925cbbf7ec5046a15d729e25141162820f3373d4c410273ea92"
+metafile = true
+
+[[files]]
+file = "mods/scorched-guns-2.pw.toml"
+hash = "000b154aa571656f0f32b1919772728535f47e76323051959f332a63d54c0e1e"
+metafile = true

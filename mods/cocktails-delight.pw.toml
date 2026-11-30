@@ -1,0 +1,12 @@
+name = "Cocktails Delight"
+filename = "Cocktails-Delight-1.21.1-NeoForge-1.1.12.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "82dac0277825f7224cd3f74fbad266766aac9249"
+mode = "metadata:curseforge"
+
+[update.curseforge]
+file-id = 9482953
+project-id = 1198178
