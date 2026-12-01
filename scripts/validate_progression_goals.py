@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the three owner-selected shared-Progression goals without treating them as runtime data."""
+"""Verify the five owner-selected shared-Progression goals without treating them as runtime data."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 import sys
 
-REQUIRED = {"tmt:cyborg", "tmt:meatbag", "tmt:alien"}
+REQUIRED = {"tmt:cyborg", "tmt:mad_scientist", "tmt:alien", "tmt:psion", "tmt:technopath"}
 HEX40 = re.compile(r"^[0-9a-fA-F]{40}$")
 
 
@@ -51,8 +51,16 @@ def validate(root: Path) -> list[str]:
             errors.append(f"progression goals: {path_id} cannot claim runtime completion")
         if not isinstance(goal.get("possible_milestones"), list) or not goal["possible_milestones"]:
             errors.append(f"progression goals: {path_id} needs proposed milestones")
-    if not REQUIRED.issubset(seen):
+        advanced = goal.get("transcendent")
+        if (not isinstance(advanced, dict) or advanced.get("status") != "tentative"
+                or advanced.get("mechanics_locked") is not False
+                or not isinstance(advanced.get("display_name"), str)
+                or not advanced["display_name"].strip()):
+            errors.append(f"progression goals: {path_id} needs a tentative transcendent form")
+    if REQUIRED - seen:
         errors.append(f"progression goals: missing {sorted(REQUIRED - seen)}")
+    if seen - REQUIRED:
+        errors.append(f"progression goals: unexpected {sorted(seen - REQUIRED)}")
     return errors
 
 

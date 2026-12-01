@@ -1,6 +1,8 @@
-# Shared Progression in Too Much Tech — Cyborg, Meatbag, Alien
+# Shared Progression in Too Much Tech — original three-path research
 
 **State:** selected future target, **not implemented**. Owner request 2026-11-20. [Machine-readable goal design](../../manifest/progression-goals.json).
+
+**Superseded roster (2026-11-30):** TMT-0036/0037 in [the decision ledger](../DECISIONS.md) and the [current machine-readable goals](../../manifest/progression-goals.json) govern the five starting paths and tentative transcendent forms. The original three-path proposals below are retained as historical research, not current gameplay requirements. The shared-engine architectural intent remains.
 
 ## Reuse one engine; don't fork it
 
