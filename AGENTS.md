@@ -2,7 +2,11 @@
 
 Applies to AI agents, human contributors, scheduled maintenance, coding sessions and all branches. **Read this, [branch lifecycle](docs/BRANCH-LIFECYCLE.md), [integration sources](docs/INTEGRATION-SOURCES.md) and [QA standards](docs/qa/README.md) before writing.**
 
-Policy parity: adapted from the Too Much Magic (TMM) project's [main governance](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/main/AGENTS.md), [branch lifecycle](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/main/docs/BRANCH-LIFECYCLE.md) and [active integration rules](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/test/full-integration/AGENTS.md), audited 2026-11-20. This copy is **independently authoritative for TMT**: future TMM edits do not silently alter TMT.
+Shared repository: heatwaveqc/Tyr-Development-Standards
+Governance ref: main (resolve full SHA at session startup)
+Profile: Minecraft
+
+General engineering governance is the [current shared core](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/main/AGENTS.md). Resolve current shared main SHA at startup, read applicable routes and Minecraft profile at that exact snapshot, and record it. Recheck before mutations/build decisions, material scope change and handoff; reload at a safe transaction boundary. If unavailable stop affected mutations. Follow [adoption and downstream review](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/main/workflows/adoption.md) and the [shared integration-manager role](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/main/roles/integration-manager.md). TMT-specific and stricter rules below remain binding; TMM's game design and local operating rules are not inherited. Resolve conflicts before writing. Executable CI/build tooling and software artifacts remain pinned.
 
 ## Identity and authoritative sources
 
@@ -39,6 +43,7 @@ Use [the canonical levels](docs/qa/TEST-LEVELS-AND-TERMINOLOGY.md):
 - Only the first three may run automatically on PR/push. Quick CI cannot download/assemble the complete pack, start the modded game, or produce a distributable Prism ZIP.
 - **Each** complete assembly, full Minecraft server smoke, Prism package or release requires new explicit owner authorization for the exact run and scope. Preparing a build, asking for readiness, running quick checks, or a green PR does not grant this permission. Do not re-dispatch, retry, schedule, or indirectly invoke a full run without fresh authorization.
 - Any future full-build workflow must use `workflow_dispatch`, default-false opt-in input(s) and a job-level guard requiring **both** the exact manual event and approval, including every OR branch; no push/PR/schedule/workflow_call backdoor.
+- Before selecting or dispatching any build, check current shared governance and open downstream standards-review issues. Flag applicable tool upgrades, compatibility/policy gaps, exact revision, owner and next action; preserve existing build gates. Do not automatically upgrade tooling or software pins.
 - Before each authorized full build, review the **entire active packwiz roster** and dependencies against compatible upstream versions, decide update/hold/unknown, run lightweight checks, freeze exact source SHA/pins and preserve a rollback path. Review is not itself permission to build.
 - The canonical rolling **unstable** artifact is enabled by owner approval, at `releases/download/unstable/Too-Much-Tech-Unstable.zip`. Only a previously successful *authorized* Prism artifact may be published/reconciled automatically; publication cannot start/retry a build and failed publication preserves the old asset. Candidate and Stable require explicit approval and immutable provenance.
 - Follow [A/B/C execution types](docs/qa/QA-EXECUTION-TYPES.md) for every live-test handoff. A = offline/source/Codex; B = verified in-game commands; C = manual play/UI/setups. Never mark in-world PASS from A evidence.

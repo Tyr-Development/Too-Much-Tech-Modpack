@@ -13,6 +13,8 @@
 
 ## Operating procedure
 
+Before build selection or dispatch, resolve current shared standards, consult the [shared integration-manager role](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/main/roles/integration-manager.md) and reconcile open standards-review issues. Flag applicable pinned tooling upgrades and gaps with evidence, owner and next action. Existing local QA authorization and immutable candidate inputs remain mandatory.
+
 1. Read current integration SHA, actual packwiz index/manifest and frozen source lock. A PR reported SOURCE READY may not yet be installed in the artifact.
 2. Before proposing a comprehensive build, search all chats/PR handoffs/issues/branch references for reported ready-for-test work; reconcile every one in inclusion register as INCLUDED / BLOCKED with evidence / explicit OWNER-DEFERRED.
 3. Start with existing A offline source/fixture/log results. Do not run any Minecraft process without the relevant new owner authorization.
