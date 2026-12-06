@@ -20,7 +20,7 @@
       "id": "tmt:cyborg",
       "display_name": "Cyborg",
       "stage": "goal",
-      "theme": "Mechanical and neural augmentation",
+      "theme": "Mechanical transcendence, including android and superhuman mechanical forms",
       "candidate_systems": [
         "oritech",
         "cybernetics",
@@ -41,68 +41,142 @@
         "Avoid duplicated awards from multiple addon events",
         "Use configurable compat adapters per mod"
       ],
-      "mechanics_locked": false
+      "mechanics_locked": false,
+      "transcendent": {
+        "display_name": "Deus Ex Machina",
+        "status": "tentative",
+        "mechanics_locked": false
+      }
     },
     {
-      "id": "tmt:meatbag",
-      "display_name": "Meatbag",
+      "id": "tmt:mad_scientist",
+      "display_name": "Mad Scientist",
       "stage": "goal",
-      "theme": "Biological ingenuity, training and physical resilience as an alternative technological fantasy",
+      "theme": "Formerly Meatbag: human-origin biological transcendence through experimentation and permanent genetic manipulation, not cybernetics; includes biological super-soldier concepts.",
       "candidate_systems": [
-        "tmt-unified-progression",
-        "pams-harvestcraft-2-food-core",
-        "farmers-delight"
+        "genetics-resequenced",
+        "enhanced-genetics",
+        "chimera-lab",
+        "genetic-playground",
+        "project-helix",
+        "bioforge-disease",
+        "biomancy-reforged",
+        "crossroads",
+        "tmt-unified-progression"
       ],
       "possible_milestones": [
-        "biological training or endurance",
-        "survive hazardous environments with preparation",
-        "human-scale combat and engineering aptitude",
-        "biological resilience and medicine"
+        "conduct a recognized experiment for MXP",
+        "isolate and install a genetic modification",
+        "achieve permanent biological enhancement"
       ],
       "implementation_requirements": [
-        "Do not impose a no-implant prohibition unless separately authorized",
-        "Avoid dependency on unapproved biological mods",
-        "Use data-defined gameplay that can coexist with other selected systems"
+        "No cybernetic self-modification for this path; exact enforcement and interaction with other paths remain open",
+        "Use trusted experiment success events; distinguish repeat experiments and automation in later reward design",
+        "Audit permanent gene and effect stacking, persistence and provider overlap"
       ],
-      "mechanics_locked": false
+      "mechanics_locked": false,
+      "transcendent": {
+        "display_name": "Abomination",
+        "status": "tentative",
+        "mechanics_locked": false
+      }
     },
     {
       "id": "tmt:alien",
       "display_name": "Alien",
       "stage": "goal",
-      "theme": "Extraterrestrial discovery, adaptation and optional alien physiology",
+      "theme": "A fundamentally nonhuman organism developing its natural capabilities; not a transformed human.",
       "candidate_systems": [
         "ad-astra",
+        "tmt-unified-progression",
+        "galaxy-comes-alive"
+      ],
+      "possible_milestones": [
+        "develop native alien capabilities",
+        "adapt to extraterrestrial environments",
+        "discover and master species-specific abilities"
+      ],
+      "implementation_requirements": [
+        "Species/origin selection and eligibility remain open",
+        "Separate planet visits from species state",
+        "Verify species provider and persistence before committing runtime mechanics"
+      ],
+      "mechanics_locked": false,
+      "transcendent": {
+        "display_name": "Apex Lifeform",
+        "status": "tentative",
+        "mechanics_locked": false
+      }
+    },
+    {
+      "id": "tmt:psion",
+      "display_name": "Psion",
+      "stage": "goal",
+      "theme": "Mental transcendence and innate programmable psionics through Psi",
+      "candidate_systems": [
+        "Psi (inclusion/integration target; exact artifact and manifest status require separate review)",
         "tmt-unified-progression"
       ],
       "possible_milestones": [
-        "first verified off-world landing",
-        "research exotic biology or artifacts",
-        "environmental adaptation/alien survival",
-        "discover or adopt alien characteristics"
+        "successful application of Psi powers",
+        "master programmable casting",
+        "develop tool-free casting"
       ],
       "implementation_requirements": [
-        "No invented species/mod required to join",
-        "Separate detecting a planet visit from body/transformation changes",
-        "Future dimensions may add optional data-driven milestones",
-        "Avoid code dependencies before selecting alien biology providers"
+        "Investigate native or virtual player-bound CAD integration; do not assume API support",
+        "Preserve ordinary crafted CAD gameplay and verify innate casting costs and persistence"
       ],
-      "mechanics_locked": false
+      "mechanics_locked": false,
+      "transcendent": {
+        "display_name": "Ultra Psion",
+        "status": "tentative",
+        "mechanics_locked": false,
+        "design_direction": "Earned advanced form analogous to Unlimited Monk; creative flight and other extreme psychic powers are design goals, not implemented skills."
+      }
+    },
+    {
+      "id": "tmt:technopath",
+      "display_name": "Technopath",
+      "stage": "goal",
+      "theme": "Direct interface with and control of external machinery, energy systems and robots, distinct from self-augmentation",
+      "candidate_systems": [
+        "cc-tweaked",
+        "mekanism",
+        "oritech",
+        "tmt-unified-progression"
+      ],
+      "possible_milestones": [
+        "demonstrate machine interfacing",
+        "master external energy or network interaction",
+        "develop technological control capabilities"
+      ],
+      "implementation_requirements": [
+        "Favor passive bonuses and existing mod APIs; machine-specific hooks require review",
+        "Prevent idle or automated XP farming; precise rewards undecided"
+      ],
+      "mechanics_locked": false,
+      "transcendent": {
+        "display_name": "Singularity",
+        "status": "tentative",
+        "mechanics_locked": false
+      }
     }
   ],
   "open_decisions": [
     "Are these paths exclusive, compatible, or partially branching? Do NOT impose mutual exclusion by default.",
     "What specific powers and max ranks fit each path and existing tech mods?",
-    "Do ranks use native Progression XP or Tyz/MXP? Follow shared source wallet contract once frozen.",
     "How are Cyborg upgrades and NeoSync shell swaps persisted and awarded without duplicate credit?",
-    "How do Alien abilities interact with Ad Astra environments, new procedural dimensions and any future species mods?"
+    "How do Alien abilities interact with Ad Astra environments, new procedural dimensions and any future species mods?",
+    "Transcendent names, graduation requirements, exact powers, skill costs, ranks, restrictions and balance are open; Ultra Psion creative flight is a design goal.",
+    "Use the shared engine's current XP wallet contract when frozen; MXP through experimentation is the Mad Scientist design intent."
   ],
   "qa_gates": [
     "Upstream Progression engine built and API/version reviewed",
     "Source donor SHA frozen with explicit ownership",
-    "Three strict data-defined path JSONs validated",
+    "Five strict data-defined path JSONs validated",
     "All client/server events or trusted adapters tested",
     "Save/load, death, shell transfer, dimension travel and relog tested",
     "No approved full assembly without fresh owner run authorization"
-  ]
+  ],
+  "design_update_date": "2026-11-30"
 }
