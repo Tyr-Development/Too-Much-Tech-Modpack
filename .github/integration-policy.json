@@ -1,0 +1,48 @@
+{
+  "candidate_targets": [
+    "test/full-integration"
+  ],
+  "candidate_workflow": "quick-checks.yml",
+  "dashboard_issue": 42,
+  "default_branch": "main",
+  "ledger_issue": 45,
+  "ordinary_policy": {
+    "test/full-integration": {
+      "scope": "production-v1",
+      "workflows": {
+        "quick-checks.yml": {
+          "allowed_skipped": [],
+          "blob": "63c93a9e246f44897cb914183ead6ba61e9502bc",
+          "jobs": [
+            "Verify bootstrap / metadata"
+          ]
+        }
+      }
+    }
+  },
+  "packwiz_targets": [
+    "test/full-integration"
+  ],
+  "publishers": [
+    "heatwaveqc"
+  ],
+  "queue_workflow": "integration-inventory.yml",
+  "receipt_policy": {
+    "test/full-integration": {
+      "fields": [
+        "identity",
+        "freshness"
+      ],
+      "job": "Verify bootstrap / metadata",
+      "steps": [
+        "Run actions/checkout@v4",
+        "Repository and preflight unit tests"
+      ]
+    }
+  },
+  "repository": "heatwaveqc/Too-Much-Tech-Modpack",
+  "schema": 1,
+  "targets": [
+    "test/full-integration"
+  ]
+}
