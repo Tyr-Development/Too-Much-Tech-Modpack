@@ -1,0 +1,103 @@
+{
+  "allow_clean_advance": false,
+  "authorization": {
+    "allowed_app_ids": [
+      null,
+      1144995
+    ],
+    "issue_id": 6821080131,
+    "issue_number": 45,
+    "mode": "issue-comment"
+  },
+  "baseline": {
+    "evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/42#issuecomment-7450158749",
+    "no_bypass": true,
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "parameters": {
+          "allowed_merge_methods": [
+            "merge",
+            "squash",
+            "rebase"
+          ],
+          "dismiss_stale_reviews_on_push": false,
+          "require_code_owner_review": false,
+          "require_extra_approval_for_unattributed_changes": true,
+          "require_last_push_approval": false,
+          "required_approving_review_count": 0,
+          "required_review_thread_resolution": false,
+          "required_reviewers": []
+        },
+        "type": "pull_request"
+      },
+      {
+        "parameters": {
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "Verify bootstrap / metadata",
+              "integration_id": 15368
+            }
+          ],
+          "strict_required_status_checks_policy": true
+        },
+        "type": "required_status_checks"
+      }
+    ],
+    "ruleset_id": 28846484,
+    "verified_at": "2026-12-06T02:43:31Z"
+  },
+  "caller": "native-clean.yml",
+  "candidate_workflow_blob": "63c93a9e246f44897cb914183ead6ba61e9502bc",
+  "integrator_ids": [
+    22598785
+  ],
+  "ledger": {
+    "app_ids": [
+      15368
+    ],
+    "issue_id": 6821080131,
+    "issue_number": 45,
+    "writer_id": 41898282
+  },
+  "mode": "native",
+  "native_profile": {
+    "gates": [
+      {
+        "app_id": 15368,
+        "context": "Verify bootstrap / metadata",
+        "identity_format": "checkout-v1",
+        "required_steps": [
+          "Run actions/checkout@v4",
+          "Repository and preflight unit tests"
+        ],
+        "workflow": "quick-checks.yml",
+        "workflow_blob": "63c93a9e246f44897cb914183ead6ba61e9502bc",
+        "workflow_id": 425414688
+      }
+    ],
+    "repository_id": 1465876972
+  },
+  "production_policy": {
+    "excluded_paths": [
+      "docs/BRANCH-LIFECYCLE.md",
+      "docs/INTEGRATION-SOURCES.md",
+      "docs/REPO-SETTINGS.md",
+      "docs/DECISIONS.md",
+      "docs/qa",
+      "scripts/tmt_qa_dispatch_bridge.py"
+    ],
+    "kind": "pack",
+    "schema": 1
+  },
+  "repository": "heatwaveqc/Too-Much-Tech-Modpack",
+  "schema": 2,
+  "target": "test/full-integration",
+  "tooling_sha": "bf9654dafcc1318d7b962aead191e9077ac52f0e"
+}

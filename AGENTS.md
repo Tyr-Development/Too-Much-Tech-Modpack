@@ -14,7 +14,7 @@ General engineering governance is the [current shared core](https://github.com/h
 - Provisional baseline: Minecraft 1.21.1, NeoForge 21.1.265, Java 21. Reassess before committing to an incompatible tech ecosystem.
 - The mod intent/approval register is `manifest/mods.json`; the **actually indexed** pack contents are `pack.toml` and `index.toml`; `manifest/integration-sources.json` records frozen source ownership/provenance; `manifest/feature-checklist.json` is acceptance tracking. Proposals are not pins, pins are not boot evidence, and merged source is not necessarily runtime-activated.
 - Decisions live in `docs/DECISIONS.md`; issue descriptions, assistant suggestions and research do not silently supersede owner decisions.
-- No mod is installed and no full pack or gameplay test has occurred as of bootstrap. Do not fabricate runtime results, commands, downloads, or releases.
+- Bootstrap statements are historical. Use the current QA ledger and exact installed/frozen artifact evidence for runtime state; do not infer current acceptance from source or fabricate results.
 
 ## Ownership, independent workstreams and code placement
 
@@ -43,7 +43,7 @@ Use [the canonical levels](docs/qa/TEST-LEVELS-AND-TERMINOLOGY.md):
 - Only the first three may run automatically on PR/push. Quick CI cannot download/assemble the complete pack, start the modded game, or produce a distributable Prism ZIP.
 - **Each** complete assembly, full Minecraft server smoke, Prism package or release requires new explicit owner authorization for the exact run and scope. Preparing a build, asking for readiness, running quick checks, or a green PR does not grant this permission. Do not re-dispatch, retry, schedule, or indirectly invoke a full run without fresh authorization.
 - Any future full-build workflow must use `workflow_dispatch`, default-false opt-in input(s) and a job-level guard requiring **both** the exact manual event and approval, including every OR branch; no push/PR/schedule/workflow_call backdoor.
-- Before selecting or dispatching any build, check current shared governance and open downstream standards-review issues. Flag applicable tool upgrades, compatibility/policy gaps, exact revision, owner and next action; preserve existing build gates. Do not automatically upgrade tooling or software pins.
+- Before selecting or dispatching any build, check current shared governance and applicable actionable tooling/compatibility handoffs. Flag applicable tool upgrades, compatibility/policy gaps, exact revision, owner and next action; preserve existing build gates. Do not automatically upgrade tooling or software pins.
 - Before each authorized full build, review the **entire active packwiz roster** and dependencies against compatible upstream versions, decide update/hold/unknown, run lightweight checks, freeze exact source SHA/pins and preserve a rollback path. Review is not itself permission to build.
 - The canonical rolling **unstable** artifact is enabled by owner approval, at `releases/download/unstable/Too-Much-Tech-Unstable.zip`. Only a previously successful *authorized* Prism artifact may be published/reconciled automatically; publication cannot start/retry a build and failed publication preserves the old asset. Candidate and Stable require explicit approval and immutable provenance.
 - Follow [A/B/C execution types](docs/qa/QA-EXECUTION-TYPES.md) for every live-test handoff. A = offline/source/Codex; B = verified in-game commands; C = manual play/UI/setups. Never mark in-world PASS from A evidence.
@@ -62,3 +62,7 @@ Use [the canonical levels](docs/qa/TEST-LEVELS-AND-TERMINOLOGY.md):
 Every PR/release/test summary supplies exact branch/commit, affected paths and dependencies, source and pin provenance, actual quick checks (with links), what was **not** run, observed failures, next workstream action and A/B/C acceptance tasks. Use `SOURCE READY`, `PREFLIGHT PASS`, `ASSEMBLED`, `SERVER PASS`, `PRISM PACKAGED`, `CLIENT PASS`, `GAMEPLAY PASS`, `BLOCKED`, `FAIL` and `NOT RUN` correctly. An automatically generated ZIP does not imply a launched client or stable release.
 
 Repository settings, CODEOWNERS, branch protections and Actions permissions must be verified in GitHub; documents alone do not enforce them. See [admin checklist](docs/REPO-SETTINGS.md).
+
+## Owner-authorized integration infrastructure
+
+The current owner TMT rollout reactivates Standards103/local41–42 infrastructure. Follow [production integration operations](docs/INTEGRATION-OPERATIONS.md) and the verified [settings mirror](docs/repository-settings.md). The designated integrator may issue bounded routine source grants after technical review; native execution is enabled only for test/full-integration, with main protected and manually integrated. No repeated owner merge click is required within delegated approved scope. Main/control changes, novel design and per-run expensive build/release/retirement gates remain separate.
