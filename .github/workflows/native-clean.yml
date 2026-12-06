@@ -42,9 +42,9 @@ jobs:
     concurrency:
       group: tyr-native-integration-local
       cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-observe.yml@bf9654dafcc1318d7b962aead191e9077ac52f0e
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-observe.yml@a00a43feebb70cbabb9a544fbe4663f147b72efe
     with:
-      tooling_sha: 'bf9654dafcc1318d7b962aead191e9077ac52f0e'
+      tooling_sha: 'a00a43feebb70cbabb9a544fbe4663f147b72efe'
   execute:
     if: >-
       github.repository == 'heatwaveqc/Too-Much-Tech-Modpack' &&
@@ -69,9 +69,9 @@ jobs:
     concurrency:
       group: tyr-native-integration-local
       cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-execute.yml@bf9654dafcc1318d7b962aead191e9077ac52f0e
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-execute.yml@a00a43feebb70cbabb9a544fbe4663f147b72efe
     with:
-      tooling_sha: 'bf9654dafcc1318d7b962aead191e9077ac52f0e'
+      tooling_sha: 'a00a43feebb70cbabb9a544fbe4663f147b72efe'
   revoke:
     if: >-
       github.repository == 'heatwaveqc/Too-Much-Tech-Modpack' &&
@@ -90,6 +90,6 @@ jobs:
     concurrency:
       group: tyr-native-integration-local
       cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-revoke.yml@bf9654dafcc1318d7b962aead191e9077ac52f0e
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-revoke.yml@a00a43feebb70cbabb9a544fbe4663f147b72efe
     with:
-      tooling_sha: 'bf9654dafcc1318d7b962aead191e9077ac52f0e'
+      tooling_sha: 'a00a43feebb70cbabb9a544fbe4663f147b72efe'

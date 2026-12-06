@@ -1,6 +1,6 @@
 # TMT production integration operations
 
-Owner-requested rollout uses shared pinned source `bf9654dafcc1318d7b962aead191e9077ac52f0e`. Main is the trusted configuration/policy home; `test/full-integration` is the active native executor target. Both permanent refs are protected. Main source/control changes use the designated integrator's normal reviewed protected PR route; a second automatic main-target profile is not installed or claimed.
+Owner-requested rollout uses shared pinned source `a00a43feebb70cbabb9a544fbe4663f147b72efe`. Main is the trusted configuration/policy home; `test/full-integration` is the active native executor target. Both permanent refs are protected. Main source/control changes use the designated integrator's normal reviewed protected PR route; a second automatic main-target profile is not installed or claimed.
 
 Read current shared governance and the canonical main AGENTS/lifecycle/source/QA contracts at their resolved exact SHAs; non-main copies have no authority. Native control/execution ledger: #45; adoption/dashboard: #42; settings: #41. The read-only Integration inventory covers both permanent branches on PR/CI events, daily recovery and manual dispatch. Native observe/execute/revoke caller has relevant CI events, authenticated issue commands, manual fallback/daily reconciliation and30-minute revocation fallback. Review its latest run summary and actual local ledger; a successful idle poll is not a production merge.
 
