@@ -1,0 +1,42 @@
+name: Publish verified rolling unstable Prism package
+on:
+  workflow_dispatch:
+    inputs:
+      source_run:
+        description: 'Exact successful already-authorized TMT Prism run ID'
+        required: true
+        type: string
+  workflow_run:
+    workflows: ["Authorized sandbox server smoke"]
+    types: [completed]
+  # Recovery for suppressed/missed workflow_run events; publication only.
+  schedule:
+    - cron: '17,47 * * * *'
+  push:
+    branches: [main]
+    paths: ['manifest/unstable-publication-seed.json']
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: tmt-rolling-unstable-prism
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: ${{ github.repository == 'heatwaveqc/Too-Much-Tech-Modpack' && (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.actor_id == '22598785') || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.head_branch == 'test/full-integration')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify and publish existing successful Prism artifact only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_RUN: ${{ github.event.inputs.source_run || github.event.workflow_run.id }}
+          RECONCILE_LATEST: ${{ github.event_name == 'schedule' && '1' || '' }}
+        run: python3 scripts/publish_unstable_prism.py

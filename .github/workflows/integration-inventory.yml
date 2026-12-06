@@ -1,0 +1,23 @@
+name: TMT integration inventory
+on:
+  pull_request_target:
+    branches: [main, test/full-integration]
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled, closed]
+  workflow_run:
+    workflows: ['Quick checks']
+    types: [completed]
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+  checks: read
+concurrency:
+  group: tmt-integration-inventory
+  cancel-in-progress: false
+jobs:
+  inventory:
+    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/integration-inventory.yml@bf9654dafcc1318d7b962aead191e9077ac52f0e
+    with:
+      targets: 'main,test/full-integration'

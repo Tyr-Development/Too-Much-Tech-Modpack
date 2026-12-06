@@ -2,7 +2,11 @@
 
 Applies to AI agents, human contributors, scheduled maintenance, coding sessions and all branches. **Read this, [branch lifecycle](docs/BRANCH-LIFECYCLE.md), [integration sources](docs/INTEGRATION-SOURCES.md) and [QA standards](docs/qa/README.md) before writing.**
 
-Policy parity: adapted from the Too Much Magic (TMM) project's [main governance](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/main/AGENTS.md), [branch lifecycle](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/main/docs/BRANCH-LIFECYCLE.md) and [active integration rules](https://github.com/heatwaveqc/Too-Much-Magic-Modpack/blob/test/full-integration/AGENTS.md), audited 2026-11-20. This copy is **independently authoritative for TMT**: future TMM edits do not silently alter TMT.
+Shared repository: heatwaveqc/Tyr-Development-Standards
+Governance ref: main (resolve full SHA at session startup)
+Profile: Minecraft
+
+General engineering governance is the [current shared core](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/main/AGENTS.md). Resolve current shared main SHA at startup, read applicable routes and Minecraft profile at that exact snapshot, and record it. Recheck before mutations/build decisions, material scope change and handoff; reload at a safe transaction boundary. If unavailable stop affected mutations. Follow [adoption and downstream review](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/main/workflows/adoption.md) and the [shared integration-manager role](https://github.com/heatwaveqc/Tyr-Development-Standards/blob/main/roles/integration-manager.md). TMT-specific and stricter rules below remain binding; TMM's game design and local operating rules are not inherited. Resolve conflicts before writing. Executable CI/build tooling and software artifacts remain pinned.
 
 ## Identity and authoritative sources
 
@@ -10,16 +14,16 @@ Policy parity: adapted from the Too Much Magic (TMM) project's [main governance]
 - Provisional baseline: Minecraft 1.21.1, NeoForge 21.1.265, Java 21. Reassess before committing to an incompatible tech ecosystem.
 - The mod intent/approval register is `manifest/mods.json`; the **actually indexed** pack contents are `pack.toml` and `index.toml`; `manifest/integration-sources.json` records frozen source ownership/provenance; `manifest/feature-checklist.json` is acceptance tracking. Proposals are not pins, pins are not boot evidence, and merged source is not necessarily runtime-activated.
 - Decisions live in `docs/DECISIONS.md`; issue descriptions, assistant suggestions and research do not silently supersede owner decisions.
-- No mod is installed and no full pack or gameplay test has occurred as of bootstrap. Do not fabricate runtime results, commands, downloads, or releases.
+- Bootstrap statements are historical. Use the current QA ledger and exact installed/frozen artifact evidence for runtime state; do not infer current acceptance from source or fabricate results.
 
 ## Ownership, independent workstreams and code placement
 
-- **One designated integration writer** owns shared `test/full-integration`, packwiz locks, source manifests, version pins, cross-mod configs, quest runtime, staged sources and build/release decisions. Feature agents write isolated PR branches; do not directly overwrite shared integration trees.
-- Search existing issues, PRs, branches, already integrated code, and current donor records **before starting/resuming**. Reuse the same workstream after chat failure; don't duplicate a completed implementation. Exactly one writer per shared branch and owned path set.
+- **One active serialized integration transaction** per target; the designated pack integrator coordinates shared `test/full-integration`, Packwiz locks, source manifests, version pins, cross-mod configs, quest runtime and staged sources, and retains sensitive and pack-wide semantic exceptions. Feature agents write isolated PR branches; do not directly overwrite shared integration trees.
+- Search existing issues, PRs, branches, already integrated code, and current donor records **before starting/resuming**. Reuse the same workstream after chat failure; don't duplicate a completed implementation. Exactly one active integration transaction per shared branch and one accountable writer per owned path set.
 - Every temporary branch gets a meaningful draft/ready PR promptly, within 24 hours. PR handoff must list owner, scope, base/head and exact commit, touched paths, dependencies, current checks, blockers, A/B/C QA, and next action.
 - **Source architecture:** keep reusable executable functionality in its single, designated engine/module; feature-specific declarative data, recipes, configs and tags in their feature owners. A feature needing shared runtime hooks uses a reviewed engine PR, not a new competing implementation or ad hoc KubeJS copy. Do not create a TMM-style permanent Progression subsystem branch until TMT actually needs one and owner approves it.
 - Prefer native config/data/tag interoperability first; custom Java/KubeJS/other runtime code requires a demonstrated need, ownership, versioning and tests. Track source and content licenses, dependencies, intentional conflicts and rollback.
-- Source-ready coherent slices within **already owner-approved scope** may be merged by the designated integration writer after quick checks and provenance review without asking for every routine merge again. This does **not** delegate novel gameplay/balance/roster/architectural choices or any full build authorization.
+- Source-ready coherent slices within **already owner-approved scope** may be integrated by the accountable coding agent on the activated test/full-integration target under the owner decision 2026-12-05 (#103): documented critical second pass, exact candidate CI, trusted binding, own bounded authenticated grant, protected controller execution and verified readback. Coordinate the target reservation; no separate routine sign-off. Main remains on the designated integrator's protected manual route. This does **not** delegate novel gameplay/balance/roster/architectural choices or any full build authorization.
 
 ## Frozen donor provenance and safe merges
 
@@ -39,8 +43,9 @@ Use [the canonical levels](docs/qa/TEST-LEVELS-AND-TERMINOLOGY.md):
 - Only the first three may run automatically on PR/push. Quick CI cannot download/assemble the complete pack, start the modded game, or produce a distributable Prism ZIP.
 - **Each** complete assembly, full Minecraft server smoke, Prism package or release requires new explicit owner authorization for the exact run and scope. Preparing a build, asking for readiness, running quick checks, or a green PR does not grant this permission. Do not re-dispatch, retry, schedule, or indirectly invoke a full run without fresh authorization.
 - Any future full-build workflow must use `workflow_dispatch`, default-false opt-in input(s) and a job-level guard requiring **both** the exact manual event and approval, including every OR branch; no push/PR/schedule/workflow_call backdoor.
+- Before selecting or dispatching any build, check current shared governance and applicable actionable tooling/compatibility handoffs. Flag applicable tool upgrades, compatibility/policy gaps, exact revision, owner and next action; preserve existing build gates. Do not automatically upgrade tooling or software pins.
 - Before each authorized full build, review the **entire active packwiz roster** and dependencies against compatible upstream versions, decide update/hold/unknown, run lightweight checks, freeze exact source SHA/pins and preserve a rollback path. Review is not itself permission to build.
-- The canonical rolling **unstable** artifact is a future channel, not automatically enabled. Only a previously successful *authorized* Prism artifact may be published/reconciled automatically; publication cannot start/retry a build and failed publication preserves the old asset. Candidate and Stable require explicit approval and immutable provenance.
+- The canonical rolling **unstable** artifact is enabled by owner approval, at `releases/download/unstable/Too-Much-Tech-Unstable.zip`. Only a previously successful *authorized* Prism artifact may be published/reconciled automatically; publication cannot start/retry a build and failed publication preserves the old asset. Candidate and Stable require explicit approval and immutable provenance.
 - Follow [A/B/C execution types](docs/qa/QA-EXECUTION-TYPES.md) for every live-test handoff. A = offline/source/Codex; B = verified in-game commands; C = manual play/UI/setups. Never mark in-world PASS from A evidence.
 - No client options, saves, world files or personal keys in public QA/stable packages. Any QA-only preference helper must be opt-in, private, version-checked, and absent from Stable.
 
@@ -57,3 +62,7 @@ Use [the canonical levels](docs/qa/TEST-LEVELS-AND-TERMINOLOGY.md):
 Every PR/release/test summary supplies exact branch/commit, affected paths and dependencies, source and pin provenance, actual quick checks (with links), what was **not** run, observed failures, next workstream action and A/B/C acceptance tasks. Use `SOURCE READY`, `PREFLIGHT PASS`, `ASSEMBLED`, `SERVER PASS`, `PRISM PACKAGED`, `CLIENT PASS`, `GAMEPLAY PASS`, `BLOCKED`, `FAIL` and `NOT RUN` correctly. An automatically generated ZIP does not imply a launched client or stable release.
 
 Repository settings, CODEOWNERS, branch protections and Actions permissions must be verified in GitHub; documents alone do not enforce them. See [admin checklist](docs/REPO-SETTINGS.md).
+
+## Owner-authorized integration infrastructure
+
+The current owner TMT rollout reactivates Standards103/local41–42 infrastructure. Follow [production integration operations](docs/INTEGRATION-OPERATIONS.md) and the verified [settings mirror](docs/repository-settings.md). The accountable coding agent may issue its own bounded ordinary own-scope grant after critical technical review and exact current CI; the designated integrator retains sensitive scope and genuine exceptions; native execution is enabled only for test/full-integration, with main protected and manually integrated. No repeated owner merge click is required within delegated approved scope. Main/control changes, novel design and per-run expensive build/release/retirement gates remain separate.
