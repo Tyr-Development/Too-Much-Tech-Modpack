@@ -13,8 +13,8 @@ Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](
       "value": false,
       "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
       "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
-      "verified_at": "2026-12-07T03:31:33.520970+00:00",
-      "verified_by": "heatwaveqc / owner-local Codex",
+      "verified_at": "2026-12-07T03:31:33Z",
+      "verified_by": "heatwaveqc",
       "workstream": "#42 organization migration settings"
     },
     "repository.allow_merge_commit": {
@@ -22,8 +22,8 @@ Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](
       "value": true,
       "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
       "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
-      "verified_at": "2026-12-07T03:31:33.520970+00:00",
-      "verified_by": "heatwaveqc / owner-local Codex",
+      "verified_at": "2026-12-07T03:31:33Z",
+      "verified_by": "heatwaveqc",
       "workstream": "#42 organization migration settings"
     },
     "repository.delete_branch_on_merge": {
@@ -31,8 +31,8 @@ Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](
       "value": false,
       "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
       "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
-      "verified_at": "2026-12-07T03:31:33.520970+00:00",
-      "verified_by": "heatwaveqc / owner-local Codex",
+      "verified_at": "2026-12-07T03:31:33Z",
+      "verified_by": "heatwaveqc",
       "workstream": "#42 organization migration settings"
     },
     "actions.setting.allowed_actions": {
@@ -40,8 +40,8 @@ Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](
       "value": "selected",
       "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
       "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
-      "verified_at": "2026-12-07T03:31:33.520970+00:00",
-      "verified_by": "heatwaveqc / owner-local Codex",
+      "verified_at": "2026-12-07T03:31:33Z",
+      "verified_by": "heatwaveqc",
       "workstream": "#42 organization migration settings"
     },
     "actions.setting.github_owned_allowed": {
@@ -49,8 +49,8 @@ Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](
       "value": true,
       "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
       "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
-      "verified_at": "2026-12-07T03:31:33.520970+00:00",
-      "verified_by": "heatwaveqc / owner-local Codex",
+      "verified_at": "2026-12-07T03:31:33Z",
+      "verified_by": "heatwaveqc",
       "workstream": "#42 organization migration settings"
     },
     "actions.setting.verified_allowed": {
@@ -58,8 +58,8 @@ Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](
       "value": false,
       "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
       "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
-      "verified_at": "2026-12-07T03:31:33.520970+00:00",
-      "verified_by": "heatwaveqc / owner-local Codex",
+      "verified_at": "2026-12-07T03:31:33Z",
+      "verified_by": "heatwaveqc",
       "workstream": "#42 organization migration settings"
     },
     "actions.setting.default_workflow_permissions": {
@@ -67,8 +67,8 @@ Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](
       "value": "read",
       "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
       "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
-      "verified_at": "2026-12-07T03:31:33.520970+00:00",
-      "verified_by": "heatwaveqc / owner-local Codex",
+      "verified_at": "2026-12-07T03:31:33Z",
+      "verified_by": "heatwaveqc",
       "workstream": "#42 organization migration settings"
     },
     "actions.setting.can_approve_pull_request_reviews": {
@@ -76,8 +76,8 @@ Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](
       "value": false,
       "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
       "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
-      "verified_at": "2026-12-07T03:31:33.520970+00:00",
-      "verified_by": "heatwaveqc / owner-local Codex",
+      "verified_at": "2026-12-07T03:31:33Z",
+      "verified_by": "heatwaveqc",
       "workstream": "#42 organization migration settings"
     },
     "actions.variable.TYR_NATIVE_INTEGRATION_ENABLED": {
@@ -85,8 +85,8 @@ Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](
       "value": "false",
       "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
       "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
-      "verified_at": "2026-12-07T03:31:33.520970+00:00",
-      "verified_by": "heatwaveqc / owner-local Codex",
+      "verified_at": "2026-12-07T03:31:33Z",
+      "verified_by": "heatwaveqc",
       "workstream": "#42 organization migration settings"
     },
     "actions.secret.CURSEFORGE_API_KEY": {
@@ -94,8 +94,8 @@ Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](
       "value": true,
       "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
       "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
-      "verified_at": "2026-12-07T03:31:33.520970+00:00",
-      "verified_by": "heatwaveqc / owner-local Codex",
+      "verified_at": "2026-12-07T03:31:33Z",
+      "verified_by": "heatwaveqc",
       "workstream": "#42 organization migration settings"
     }
   }
