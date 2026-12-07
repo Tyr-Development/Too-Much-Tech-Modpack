@@ -12,3 +12,8 @@ class SourcePathSafetyTests(unittest.TestCase):
         for path in ("/absolute", "../escape", "src/../escape", "src/*", "src\\file", "src//file", "", None):
             with self.subTest(path=path):
                 self.assertFalse(safe_path(path))
+
+    def test_valid_source_paths_are_accepted(self):
+        for path in ("src", "src/example.py", "config/example.json"):
+            with self.subTest(path=path):
+                self.assertTrue(safe_path(path))
