@@ -10,7 +10,7 @@ NONCE="b"*32
 NOW=dt.datetime(2026,11,28,tzinfo=dt.timezone.utc)
 USER={"id":b.OWNER_ID,"login":b.OWNER,"type":"User"}
 def event(body):
-    return {"action":"created","repository":{"full_name":b.REPO,"owner":USER},"issue":{"number":23,"state":"open"},"comment":{"id":9,"author_association":"OWNER","user":USER,"body":body},"sender":USER}
+    return {"action":"created","repository":{"full_name":b.REPO,"id":b.REPO_ID,"owner":{"id":b.ORG_ID}},"issue":{"number":23,"id":b.ISSUE_ID,"state":"open"},"comment":{"id":9,"author_association":"MEMBER","user":USER,"body":body},"sender":USER}
 class Fake:
     def __init__(self,e,sha=SHA,green=True):
         self.e=e; self.sha=sha; self.green=green; self.posts=[]; self.used=set()
@@ -22,7 +22,7 @@ class Fake:
             self.posts.append((path,body)); return {}
         if path=="issues/comments/9":
             return {**self.e["comment"],"updated_at":NOW.isoformat(),"created_at":NOW.isoformat(),"issue_url":f"https://api.github.com/repos/{b.REPO}/issues/23"}
-        if path=="issues/23":return {"state":"open"}
+        if path=="issues/23":return {"state":"open","id":b.ISSUE_ID}
         if path.startswith("git/ref/heads/"):return {"object":{"sha":self.sha}}
         if path.startswith("actions/runs/1/jobs"):
             return {"jobs":[{"name":"Verify bootstrap / metadata","conclusion":"success","steps":[{"name":n,"conclusion":"success"} for n in ("Repository CI — packwiz/mod index","Integration Preflight — local schema/source ownership, read-only","Repository and preflight unit tests")]}]}
@@ -56,3 +56,13 @@ class Tests(unittest.TestCase):
         with self.assertRaises(b.Refused):b.validate_event(e)
         with self.assertRaises(b.Refused):b.parse("/tmt prism "+SHA+" invalid")
         with self.assertRaises(b.Refused):b.parse("/tmt smoke "+SHA+" "+NONCE+"; echo bad")
+
+    def test_org_member_not_owner_rejected(self):
+        e=event("/tmt check "+SHA); e["comment"]["user"]={"id":1,"login":"other-member","type":"User"}; e["sender"]=e["comment"]["user"]
+        with self.assertRaises(b.Refused):b.validate_event(e)
+    def test_wrong_repo_or_org_or_issue_id(self):
+        for field, value in (("id",1),("owner",{"id":1})):
+            e=event("/tmt check "+SHA);e["repository"][field]=value
+            with self.assertRaises(b.Refused):b.validate_event(e)
+        e=event("/tmt check "+SHA);e["issue"]["id"]=1
+        with self.assertRaises(b.Refused):b.validate_event(e)

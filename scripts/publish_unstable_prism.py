@@ -15,7 +15,15 @@ import tempfile
 import time
 import zipfile
 
-REPO = "heatwaveqc/Too-Much-Tech-Modpack"
+REPO = "Tyr-Development/Too-Much-Tech-Modpack"
+REPO_ID = 1465876972
+# Only the two previously verified immutable pre-transfer artifacts use the legacy raw URL.
+LEGACY_REPO = "heatwaveqc/Too-Much-Tech-Modpack"
+LEGACY_SNAPSHOTS = {46442383321: "2c242bfbf6b26265240e0010f756cb8afd10c20f", 46449899296: "f11861175d703733b86182be85dbf66a7b182b03"}
+
+def installer_repo(run_id, snap):
+    return LEGACY_REPO if LEGACY_SNAPSHOTS.get(int(run_id)) == snap else REPO
+
 ROOT = Path(__file__).resolve().parents[1]
 ARTIFACT = "Too-Much-Tech-Experimental-Prism"
 FIXED = "Too-Much-Tech-Unstable.zip"
@@ -39,7 +47,7 @@ def api(path, *args):
 def read_run(run_id):
     require(re.fullmatch(r"[0-9]+", str(run_id)), "Invalid source run ID")
     run = api(f"actions/runs/{run_id}")
-    require(run["id"] == int(run_id) and run["status"] == "completed" and run["conclusion"] == "success"
+    require(run["repository"]["id"] == REPO_ID and run["head_repository"]["id"] == REPO_ID and run["id"] == int(run_id) and run["status"] == "completed" and run["conclusion"] == "success"
             and run["event"] == "workflow_dispatch" and run["head_branch"] == "test/full-integration"
             and run["path"].split("@")[0] == ".github/workflows/sandbox-smoke.yml"
             and run["run_attempt"] == 1, "Source is not a successful authorized TMT QA run")
@@ -57,7 +65,7 @@ def read_run(run_id):
                if a["name"] == ARTIFACT and not a["expired"]]
     require(len(matches) == 1, "No unique unexpired Prism artifact")
     artifact = matches[0]
-    require(artifact["workflow_run"]["id"] == int(run_id) and artifact["workflow_run"]["head_sha"] == snap
+    require(artifact["workflow_run"]["repository_id"] == REPO_ID and artifact["workflow_run"]["id"] == int(run_id) and artifact["workflow_run"]["head_sha"] == snap
             and re.fullmatch(r"sha256:[a-f0-9]{64}", artifact.get("digest","") or ""), "Missing verified source artifact digest")
     return run, 1, snap, artifact
 
@@ -84,7 +92,7 @@ def validate_zip(path, snap, run_id, attempt):
         require(meta["versions"] == {"minecraft":"1.21.1","neoforge":"21.1.265"}, "Wrong game or loader")
         mmc = json.loads(z.read("mmc-pack.json"))
         require(mmc == {"formatVersion":1,"components":[{"uid":"net.minecraft","version":"1.21.1","important":True},{"uid":"net.neoforged","version":"21.1.265"}]}, "Unexpected Prism components")
-        expected = '[General]\nInstanceType=OneSix\nname=Too Much Tech - Experimental Sandbox\nOverrideCommands=true\nPreLaunchCommand="$INST_JAVA" -jar packwiz-installer-bootstrap.jar -s client https://raw.githubusercontent.com/'+REPO+'/'+snap+'/pack.toml\nOverrideMemory=true\nMinMemAlloc=2048\nMaxMemAlloc=8192\n'
+        expected = '[General]\nInstanceType=OneSix\nname=Too Much Tech - Experimental Sandbox\nOverrideCommands=true\nPreLaunchCommand="$INST_JAVA" -jar packwiz-installer-bootstrap.jar -s client https://raw.githubusercontent.com/'+installer_repo(run_id,snap)+'/'+snap+'/pack.toml\nOverrideMemory=true\nMinMemAlloc=2048\nMaxMemAlloc=8192\n'
         require(z.read("instance.cfg").decode() == expected, "Unexpected launcher commands or floating commit")
         boot = z.read("minecraft/packwiz-installer-bootstrap.jar")
         require(len(boot) == 98989 and hashlib.sha256(boot).hexdigest() == meta["bootstrap_sha256"], "Bootstrap digest mismatch")

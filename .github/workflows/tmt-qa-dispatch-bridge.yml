@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   authorize-and-dispatch:
-    if: ${{ github.repository == 'heatwaveqc/Too-Much-Tech-Modpack' && github.event.issue.number == 23 && !github.event.issue.pull_request && github.event.comment.author_association == 'OWNER' && github.event.comment.user.id == 22598785 && github.event.sender.id == 22598785 && startsWith(github.event.comment.body, '/tmt ') && github.run_attempt == 1 }}
+    if: ${{ github.repository == 'Tyr-Development/Too-Much-Tech-Modpack' && github.event.repository.id == 1465876972 && github.event.repository.owner.id == 365746652 && github.event.issue.id == 6675593816 && github.event.issue.number == 23 && !github.event.issue.pull_request && (github.event.comment.author_association == 'OWNER' || github.event.comment.author_association == 'MEMBER') && github.event.comment.user.id == 22598785 && github.event.sender.id == 22598785 && startsWith(github.event.comment.body, '/tmt ') && github.run_attempt == 1 }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

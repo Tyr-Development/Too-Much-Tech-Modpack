@@ -23,7 +23,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   publish:
-    if: ${{ github.repository == 'heatwaveqc/Too-Much-Tech-Modpack' && (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.actor_id == '22598785') || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.head_branch == 'test/full-integration')) }}
+    if: ${{ github.repository == 'Tyr-Development/Too-Much-Tech-Modpack' && github.repository_id == '1465876972' && github.repository_owner_id == '365746652' && (github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.actor_id == '22598785') || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_dispatch' && github.event.workflow_run.head_branch == 'test/full-integration')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

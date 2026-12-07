@@ -5,6 +5,8 @@ on:
     branches: [main, test/full-integration]
   pull_request:
     branches: [main, test/full-integration]
+  merge_group:
+    types: [checks_requested]
   workflow_dispatch:
 
 permissions:

@@ -26,3 +26,9 @@ class ReconciliationTests(unittest.TestCase):
         asset={'name':p.FIXED,'label':'QA run 1 attempt 1 snapshot '+'a'*40,'state':'uploaded','digest':'sha256:'+'b'*64}
         with patch.object(p,'release_or_none',return_value={'assets':[asset]}):
             with self.assertRaises(RuntimeError):p.verify_fixed('1',1,'a'*40,'sha256:'+'c'*64,False)
+
+    def test_legacy_installer_identity_is_exact(self):
+        snap=p.LEGACY_SNAPSHOTS[46449899296]
+        self.assertEqual(p.installer_repo(46449899296,snap),p.LEGACY_REPO)
+        self.assertEqual(p.installer_repo(46449899297,snap),p.REPO)
+        self.assertEqual(p.installer_repo(46449899296,"a"*40),p.REPO)
