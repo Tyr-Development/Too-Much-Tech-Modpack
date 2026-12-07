@@ -16,7 +16,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-REPO = "heatwaveqc/Too-Much-Tech-Modpack"
+REPO = "Tyr-Development/Too-Much-Tech-Modpack"
 PERMANENT = {"main", "test/full-integration"}
 
 
