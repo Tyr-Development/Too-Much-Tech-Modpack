@@ -17,3 +17,8 @@ class SourcePathSafetyTests(unittest.TestCase):
         for path in ("src", "src/example.py", "config/example.json"):
             with self.subTest(path=path):
                 self.assertTrue(safe_path(path))
+
+    def test_non_string_and_dot_paths_are_rejected(self):
+        for path in (0, False, [], {}, ".", "src/./file"):
+            with self.subTest(path=path):
+                self.assertFalse(safe_path(path))
