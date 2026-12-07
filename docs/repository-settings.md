@@ -1,122 +1,50 @@
 # Verified repository settings
 
-Owner-authorized TMT infrastructure readback 2026-12-06T02:43:31Z. [Receipt](https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/42#issuecomment-7450158749). Governance `bf9654dafcc1318d7b962aead191e9077ac52f0e`. No credential values. Native setup targets test/full-integration; main retains the protected integrator route. This is a modpack, not a standalone module: no tyr-release environment or module release flag is copied. Current CurseForge authentication was not retested.
+Post-transfer readback during [#42 / PR #50](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50), December 6, 2026 America/Phoenix. Public repository ID 1465876972, organization ID 365746652, admin connector access verified. Previous personal-account settings mirror preserved in immutable main snapshot [ab035cd](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/blob/ab035cdfe8f7890863edb3ba00ceded0afb57d9c/docs/repository-settings.md). Prior secret-presence/Actions policy observations are historical, not fresh post-transfer verification. Admin API for Actions variables/secrets/settings inaccessible via connector; owner/Codex must verify presence and settings (never values). No administrator write performed. Custom controller explicitly suspended pending native queue acceptance; do not reuse old grants.
 
 <!-- tyr-settings:begin -->
 ```json
 {
-  "repository": "heatwaveqc/Too-Much-Tech-Modpack",
+  "repository": "Tyr-Development/Too-Much-Tech-Modpack",
   "schema": 1,
   "settings": {
-    "actions.secret.CURSEFORGE_API_KEY": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/42#issuecomment-7450158749",
-      "kind": "secret-presence",
-      "value": true,
-      "verified_at": "2026-12-06T02:43:31Z",
-      "verified_by": "heatwaveqc",
-      "workstream": "Codex TMT infrastructure rollout"
-    },
-    "actions.setting.allowed_actions": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/42#issuecomment-7450158749",
-      "kind": "nonsecret",
-      "value": "selected",
-      "verified_at": "2026-12-06T02:43:31Z",
-      "verified_by": "heatwaveqc",
-      "workstream": "Codex TMT infrastructure rollout"
-    },
-    "actions.setting.can_approve_pull_request_reviews": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/42#issuecomment-7450158749",
-      "kind": "nonsecret",
-      "value": false,
-      "verified_at": "2026-12-06T02:43:31Z",
-      "verified_by": "heatwaveqc",
-      "workstream": "Codex TMT infrastructure rollout"
-    },
-    "actions.setting.default_workflow_permissions": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/42#issuecomment-7450158749",
-      "kind": "nonsecret",
-      "value": "read",
-      "verified_at": "2026-12-06T02:43:31Z",
-      "verified_by": "heatwaveqc",
-      "workstream": "Codex TMT infrastructure rollout"
-    },
-    "actions.setting.enabled": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/42#issuecomment-7450158749",
-      "kind": "nonsecret",
-      "value": true,
-      "verified_at": "2026-12-06T02:43:31Z",
-      "verified_by": "heatwaveqc",
-      "workstream": "Codex TMT infrastructure rollout"
-    },
-    "actions.setting.github_owned_allowed": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/42#issuecomment-7450158749",
-      "kind": "nonsecret",
-      "value": true,
-      "verified_at": "2026-12-06T02:43:31Z",
-      "verified_by": "heatwaveqc",
-      "workstream": "Codex TMT infrastructure rollout"
-    },
-    "actions.setting.verified_allowed": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/42#issuecomment-7450158749",
-      "kind": "nonsecret",
-      "value": false,
-      "verified_at": "2026-12-06T02:43:31Z",
-      "verified_by": "heatwaveqc",
-      "workstream": "Codex TMT infrastructure rollout"
-    },
-    "actions.variable.TYR_NATIVE_INTEGRATION_ENABLED": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/42#issuecomment-7450158749",
-      "kind": "nonsecret",
-      "value": "true",
-      "verified_at": "2026-12-06T02:43:31Z",
-      "verified_by": "heatwaveqc",
-      "workstream": "Codex TMT infrastructure rollout"
-    },
     "repository.allow_auto_merge": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/42#issuecomment-7450158749",
       "kind": "nonsecret",
       "value": false,
-      "verified_at": "2026-12-06T02:43:31Z",
-      "verified_by": "heatwaveqc",
-      "workstream": "Codex TMT infrastructure rollout"
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50",
+      "verified_at": "2026-12-07T02:56:00Z",
+      "verified_by": "TMT integration vertical (GitHub API readback)",
+      "workstream": "#42 organization migration"
     },
     "repository.allow_merge_commit": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/42#issuecomment-7450158749",
       "kind": "nonsecret",
       "value": true,
-      "verified_at": "2026-12-06T02:43:31Z",
-      "verified_by": "heatwaveqc",
-      "workstream": "Codex TMT infrastructure rollout"
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50",
+      "verified_at": "2026-12-07T02:56:00Z",
+      "verified_by": "TMT integration vertical (GitHub API readback)",
+      "workstream": "#42 organization migration"
     },
     "repository.delete_branch_on_merge": {
-      "authorization": "https://github.com/heatwaveqc/Tyr-Development-Standards/issues/103",
-      "evidence": "https://github.com/heatwaveqc/Too-Much-Tech-Modpack/issues/42#issuecomment-7450158749",
       "kind": "nonsecret",
       "value": false,
-      "verified_at": "2026-12-06T02:43:31Z",
-      "verified_by": "heatwaveqc",
-      "workstream": "Codex TMT infrastructure rollout"
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50",
+      "verified_at": "2026-12-07T02:56:00Z",
+      "verified_by": "TMT integration vertical (GitHub API readback)",
+      "workstream": "#42 organization migration"
     }
   }
 }
 ```
 <!-- tyr-settings:end -->
 
-## Permanent native rules
+## Current permanent native rules
 
-### main — 28846477
+### Protect main — 28846477
 
-Active, no bypass. Exact rules:
+Enforcement: active; bypass actors: 0; target: {"exclude":[],"include":["refs/heads/main"]}. Verified via [ruleset](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/rules/28846477).
 
 ```json
 [
@@ -133,6 +61,10 @@ Active, no bypass. Exact rules:
       "dismiss_stale_reviews_on_push": false,
       "required_reviewers": [],
       "require_code_owner_review": false,
+      "dismissal_restriction": {
+        "enabled": false,
+        "allowed_actors": []
+      },
       "require_last_push_approval": false,
       "required_review_thread_resolution": false,
       "require_extra_approval_for_unattributed_changes": true,
@@ -159,9 +91,9 @@ Active, no bypass. Exact rules:
 ]
 ```
 
-### test-full-integration — 28846484
+### Protect test/full-integration — 28846484
 
-Active, no bypass. Exact rules:
+Enforcement: active; bypass actors: 0; target: {"exclude":[],"include":["refs/heads/test/full-integration"]}. Verified via [ruleset](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/rules/28846484).
 
 ```json
 [
@@ -178,6 +110,10 @@ Active, no bypass. Exact rules:
       "dismiss_stale_reviews_on_push": false,
       "required_reviewers": [],
       "require_code_owner_review": false,
+      "dismissal_restriction": {
+        "enabled": false,
+        "allowed_actors": []
+      },
       "require_last_push_approval": false,
       "required_review_thread_resolution": false,
       "require_extra_approval_for_unattributed_changes": true,
@@ -204,3 +140,4 @@ Active, no bypass. Exact rules:
 ]
 ```
 
+Native merge queue is not configured in either ruleset as of this readback. Do not enable until CI migration is integrated and the queue-admission plan is reviewed. Owner must verify organization Actions permissions, selected allowed workflows (including existing shared Standards caller), and CurseForge secret presence/authentication before affected operations.

@@ -11,9 +11,13 @@ import urllib.parse
 import urllib.request
 from dataclasses import dataclass
 
-REPO = "heatwaveqc/Too-Much-Tech-Modpack"
+REPO = "Tyr-Development/Too-Much-Tech-Modpack"
 OWNER = "heatwaveqc"
 OWNER_ID = 22598785
+REPO_ID = 1465876972
+ORG_ID = 365746652
+ISSUE_ID = 6675593816
+ASSOCIATIONS = {'OWNER', 'MEMBER'}
 ISSUE = 23
 BRANCH = "test/full-integration"
 LAUNCHER = ".github/workflows/sandbox-smoke.yml"
@@ -45,9 +49,9 @@ def validate_event(event: dict) -> Request:
     comment = event.get("comment", {})
     repo = event.get("repository", {})
     if (event.get("action") != "created" or repo.get("full_name") != REPO
-        or repo.get("owner", {}).get("id") != OWNER_ID
-        or issue.get("number") != ISSUE or issue.get("state") != "open"
-        or issue.get("pull_request") is not None or comment.get("author_association") != "OWNER"
+        or repo.get("id") != REPO_ID or repo.get("owner", {}).get("id") != ORG_ID
+        or issue.get("id") != ISSUE_ID or issue.get("number") != ISSUE or issue.get("state") != "open"
+        or issue.get("pull_request") is not None or comment.get("author_association") not in ASSOCIATIONS
         or not owner(comment.get("user", {})) or not owner(event.get("sender", {}))):
         raise Refused("Untrusted identity, issue, repository, or event")
     if not isinstance(comment.get("id"), int): raise Refused("Invalid comment ID")
@@ -79,14 +83,14 @@ def live_comment(api, event, now):
     current = api(f"issues/comments/{c['id']}")
     if (current.get("id") != c["id"] or current.get("body") != c["body"]
         or current.get("updated_at") != current.get("created_at")
-        or current.get("author_association") != "OWNER" or not owner(current.get("user", {}))
+        or current.get("author_association") not in ASSOCIATIONS or not owner(current.get("user", {}))
         or current.get("issue_url") != f"https://api.github.com/repos/{REPO}/issues/{ISSUE}"):
         raise Refused("Comment was changed, removed or has incorrect provenance")
     timestamp = dt.datetime.fromisoformat(current["created_at"].replace("Z","+00:00"))
     if not dt.timedelta(0) <= now - timestamp <= dt.timedelta(minutes=30):
         raise Refused("Request expired; obtain fresh owner approval, no retry")
     issue = api(f"issues/{ISSUE}")
-    if issue.get("state") != "open" or issue.get("pull_request") is not None:
+    if issue.get("id") != ISSUE_ID or issue.get("state") != "open" or issue.get("pull_request") is not None:
         raise Refused("Command console is not an open ordinary issue")
 
 def head(api):
