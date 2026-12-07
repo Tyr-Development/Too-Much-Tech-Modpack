@@ -1,6 +1,6 @@
 # Verified repository settings
 
-Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959), repository ID 1465876972 / organization ID 365746652. Owner explicitly authorized these settings changes. Custom executor is disabled; native merge queue is configured only on test/full-integration. Queue-admission acceptance remains outstanding with the existing TMT vertical; no PR was admitted by this administration. Secret presence is metadata only; CurseForge provider authentication was not tested.
+Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959), repository ID 1465876972 / organization ID 365746652. Owner explicitly authorized these settings changes. Custom executor is disabled; native merge queue is configured only on test/full-integration. Two compatible PRs passed native queue acceptance; negative-case acceptance remains outstanding. Secret presence is metadata only; CurseForge provider authentication was not tested.
 
 <!-- tyr-settings:begin -->
 ```json
@@ -10,12 +10,12 @@ Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](
   "settings": {
     "repository.allow_auto_merge": {
       "kind": "nonsecret",
-      "value": false,
-      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
-      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
-      "verified_at": "2026-12-07T03:31:33Z",
+      "value": true,
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7471015449",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7471015449",
+      "verified_at": "2026-12-07T03:39:30Z",
       "verified_by": "heatwaveqc",
-      "workstream": "#42 organization migration settings"
+      "workstream": "#42 native queue admission"
     },
     "repository.allow_merge_commit": {
       "kind": "nonsecret",
@@ -217,6 +217,6 @@ Active, no bypass actors. Exact target: `refs/heads/test/full-integration`. [Liv
 
 ## Actions and authority
 
-Actions policy remains selected, with GitHub-owned actions allowed, verified third-party actions disabled, and explicit allowed patterns empty. Every current `uses` reference on both permanent refs is GitHub-owned. A future cross-owner reusable workflow must receive its own scoped policy review; no broad allowance was introduced to restore suspended callers. Default workflow token remains read-only and cannot approve PRs. Repository auto-merge remains disabled and deliberate merged-head retention remains enabled (`delete_branch_on_merge=false`).
+Actions policy remains selected, with GitHub-owned actions allowed, verified third-party actions disabled, and explicit allowed patterns empty. Every current `uses` reference on both permanent refs is GitHub-owned. A future cross-owner reusable workflow must receive its own scoped policy review; no broad allowance was introduced to restore suspended callers. Default workflow token remains read-only and cannot approve PRs. Repository auto-merge is enabled (owner enabled; verified by connector and actual queue admission) and deliberate merged-head retention remains enabled (`delete_branch_on_merge=false`).
 
-Native queue parameters: MERGE, build concurrency 2, min/max merge group 1/2, ALLGREEN, minimum group-size wait 0 minutes, check response timeout 10 minutes. Existing strict required GitHub Actions app 15368 context, PR rules, no bypass, deletion and non-fast-forward protections are retained. Main has no merge-queue requirement. No queued PR admission, custom executor activation, build, release or runtime acceptance follows from this configuration. Existing #42 admission and negative-case testing remains required.
+Native queue parameters: MERGE, build concurrency 2, min/max merge group 1/2, ALLGREEN, minimum group-size wait 0 minutes, check response timeout 10 minutes. Existing strict required GitHub Actions app 15368 context, PR rules, no bypass, deletion and non-fast-forward protections are retained. Main has no merge-queue requirement. Positive-path admission #54/#55 is verified in #42; negative-case acceptance remains required. No custom executor activation, build, release or runtime acceptance follows from this configuration.
