@@ -66,3 +66,32 @@ class Tests(unittest.TestCase):
             with self.assertRaises(b.Refused):b.validate_event(e)
         e=event("/tmt check "+SHA);e["issue"]["id"]=1
         with self.assertRaises(b.Refused):b.validate_event(e)
+
+    def test_legacy_issue_url_requires_exact_current_issue_id(self):
+        e=event("/tmt check "+SHA)
+        class Transferred(Fake):
+            def __call__(self,path,method="GET",body=None):
+                result=super().__call__(path,method,body)
+                if path=="issues/comments/9":
+                    result["issue_url"]="https://api.github.com/repos/heatwaveqc/Too-Much-Tech-Modpack/issues/23"
+                    result["author_association"]="COLLABORATOR"
+                return result
+        f=Transferred(e)
+        self.assertEqual(b.execute(f,e,NOW)["status"],"CHECK-PASS")
+        class WrongIssue(Transferred):
+            def __call__(self,path,method="GET",body=None):
+                result=super().__call__(path,method,body)
+                if path=="issues/23":result["id"]=1
+                return result
+        with self.assertRaises(b.Refused):b.execute(WrongIssue(e),e,NOW)
+    def test_live_comment_edit_and_wrong_author_refused(self):
+        e=event("/tmt check "+SHA)
+        for field,value in (("body","different"),("updated_at","later"),("user",{"id":1,"login":"other","type":"User"}),("issue_url","https://api.github.com/repos/other/project/issues/23")):
+            class Altered(Fake):
+                def __call__(self,path,method="GET",body=None):
+                    result=super().__call__(path,method,body)
+                    if path=="issues/comments/9":result[field]=value
+                    return result
+            f=Altered(e)
+            with self.assertRaises(b.Refused):b.execute(f,e,NOW)
+            self.assertEqual(f.posts,[])
