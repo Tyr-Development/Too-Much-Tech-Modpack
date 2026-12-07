@@ -68,7 +68,7 @@ MIRRORS = {
 
 
 def get(url, headers=None):
-    request = Request(url, headers={"User-Agent":"heatwaveqc/Too-Much-Tech-Modpack metadata audit", **(headers or {})})
+    request = Request(url, headers={"User-Agent":"Tyr-Development/Too-Much-Tech-Modpack metadata audit", **(headers or {})})
     if headers and "x-api-key" in headers:
         if urlsplit(url).netloc!="api.curseforge.com" or urlsplit(url).scheme!="https": raise ValueError("invalid credential destination")
         with build_opener(NoRedirect()).open(request,timeout=20) as response: return response.read()
