@@ -1,97 +1,10 @@
-# Suspended for organization-native merge queue pilot (#42 / Standards #135).
-# Retain implementation and historical evidence until replacement is accepted.
-name: Tyr local integration
+name: Tyr local integration (suspended)
+# Former controller retained in Git history. No scheduled/event triggers or reusable calls during native queue pilot.
 on:
-  issue_comment:
-    types: [created]
-  workflow_run:
-    workflows: ["Quick checks"]
-    types: [completed]
-  schedule:
-    - cron: '17 7 * * *'
-    - cron: '5,35 * * * *'
   workflow_dispatch:
-    inputs:
-      operation:
-        type: choice
-        description: Repository-local integration operation (not a grant)
-        required: true
-        default: observe
-        options: [observe, execute, revoke]
 permissions: {}
 jobs:
-  observe:
-    if: >-
-      false && github.repository == 'Tyr-Development/Too-Much-Tech-Modpack' &&
-      github.ref == 'refs/heads/main' &&
-      ((github.event_name == 'issue_comment' &&
-        github.event.issue.number == 45 &&
-        github.event.issue.id == 6821080131 &&
-        !github.event.issue.pull_request &&
-        startsWith(github.event.comment.body, 'tyr-integration-refresh:v1 ')) ||
-       (github.event_name == 'workflow_dispatch' && inputs.operation == 'observe') ||
-       (vars.TYR_NATIVE_INTEGRATION_ENABLED != 'true' &&
-        ((github.event_name == 'schedule' && github.event.schedule == '17 7 * * *') ||
-         (github.event_name == 'workflow_run' &&
-          github.event.workflow_run.event == 'pull_request' &&
-          github.event.workflow_run.head_repository.full_name == github.repository))))
-    permissions:
-      contents: read
-      actions: read
-      checks: read
-      pull-requests: read
-      issues: read
-    concurrency:
-      group: tyr-native-integration-local
-      cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-observe.yml@a00a43feebb70cbabb9a544fbe4663f147b72efe
-    with:
-      tooling_sha: 'a00a43feebb70cbabb9a544fbe4663f147b72efe'
-  execute:
-    if: >-
-      false && github.repository == 'Tyr-Development/Too-Much-Tech-Modpack' &&
-      github.ref == 'refs/heads/main' &&
-      vars.TYR_NATIVE_INTEGRATION_ENABLED == 'true' &&
-      ((github.event_name == 'issue_comment' &&
-        github.event.issue.number == 45 &&
-        github.event.issue.id == 6821080131 &&
-        !github.event.issue.pull_request &&
-        startsWith(github.event.comment.body, 'tyr-integration-execute:v1 ')) ||
-       (github.event_name == 'workflow_dispatch' && inputs.operation == 'execute') ||
-       (github.event_name == 'schedule' && github.event.schedule == '17 7 * * *') ||
-       (github.event_name == 'workflow_run' &&
-        github.event.workflow_run.event == 'pull_request' &&
-        github.event.workflow_run.head_repository.full_name == github.repository))
-    permissions:
-      contents: write
-      actions: read
-      checks: read
-      pull-requests: write
-      issues: write
-    concurrency:
-      group: tyr-native-integration-local
-      cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-execute.yml@a00a43feebb70cbabb9a544fbe4663f147b72efe
-    with:
-      tooling_sha: 'a00a43feebb70cbabb9a544fbe4663f147b72efe'
-  revoke:
-    if: >-
-      false && github.repository == 'Tyr-Development/Too-Much-Tech-Modpack' &&
-      github.ref == 'refs/heads/main' &&
-      ((github.event_name == 'issue_comment' &&
-        github.event.issue.number == 45 &&
-        github.event.issue.id == 6821080131 &&
-        !github.event.issue.pull_request &&
-        startsWith(github.event.comment.body, 'tyr-integration-revoke:v1 ')) ||
-       (github.event_name == 'workflow_dispatch' && inputs.operation == 'revoke') ||
-       (github.event_name == 'schedule' && github.event.schedule == '5,35 * * * *'))
-    permissions:
-      contents: read
-      actions: read
-      issues: write
-    concurrency:
-      group: tyr-native-integration-local
-      cancel-in-progress: false
-    uses: heatwaveqc/Tyr-Development-Standards/.github/workflows/reusable-native-revoke.yml@a00a43feebb70cbabb9a544fbe4663f147b72efe
-    with:
-      tooling_sha: 'a00a43feebb70cbabb9a544fbe4663f147b72efe'
+  suspended:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Custom controller suspended by organization migration; see issue #42. No writes or grants.'

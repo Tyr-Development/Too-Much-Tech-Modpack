@@ -214,6 +214,19 @@ def verify_fixed(run_id, attempt, snap, digest, download_bytes=True):
             subprocess.run(["curl","--fail","--silent","--show-error","--location","--retry","2","--header","Cache-Control: no-cache","--output",str(dest),f"https://github.com/{REPO}/releases/download/{RELEASE}/{FIXED}"],check=True)
             require("sha256:"+hashlib.sha256(dest.read_bytes()).hexdigest()==digest,"Public fixed URL serves wrong bytes")
             validate_zip(dest,snap,run_id,attempt)
+            # The existing ZIP must remain usable after ownership transfer:
+            # raw.githubusercontent.com redirects are not assumed.
+            canonical = Path(tmp)/"canonical-pack.toml"
+            embedded = Path(tmp)/"embedded-pack.toml"
+            source = installer_repo(run_id,snap)
+            def raw_pack(repo, target):
+                subprocess.run(["curl","--fail","--silent","--show-error","--location","--retry","2","--output",str(target),f"https://raw.githubusercontent.com/{repo}/{snap}/pack.toml"],check=True)
+            raw_pack(REPO,canonical)
+            require(canonical.stat().st_size > 0,"Empty canonical immutable pack file")
+            if source != REPO:
+                raw_pack(source,embedded)
+                require(embedded.read_bytes()==canonical.read_bytes(),"Legacy installer URL serves different pack bytes")
+            print("INSTALLER_SOURCE_VERIFIED",source,snap)
     print("FIXED_URL_VERIFIED",run_id,snap,digest)
 
 def main():

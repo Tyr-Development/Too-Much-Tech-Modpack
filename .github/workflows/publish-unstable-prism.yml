@@ -14,7 +14,7 @@ on:
     - cron: '17,47 * * * *'
   push:
     branches: [main]
-    paths: ['manifest/unstable-publication-seed.json']
+    paths: ['manifest/unstable-publication-seed.json', '.github/workflows/publish-unstable-prism.yml', 'scripts/publish_unstable_prism.py']
 permissions:
   actions: read
   contents: write
