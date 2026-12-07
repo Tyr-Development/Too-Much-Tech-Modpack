@@ -1,3 +1,5 @@
+import json
+import tomllib
 import sys
 from pathlib import Path
 import unittest
@@ -14,4 +16,14 @@ class SandboxFoundation(unittest.TestCase):
         for url in ("http://cdn.modrinth.com/a","https://example.com/a","https://user@cdn.modrinth.com/a"):
             with self.assertRaises(ValueError): check_url(url)
     def test_active_pins(self):
-        self.assertGreaterEqual(len(list(pins(Path(__file__).resolve().parents[1]))),2)
+        root=Path(__file__).resolve().parents[1]
+        register=json.loads((root/"manifest/mods.json").read_text())["mods"]
+        approved=[m["packwiz_file"] for m in register if m["status"]=="pinned"]
+        index=tomllib.loads((root/"index.toml").read_text())["files"]
+        indexed=[e["file"] for e in index if e.get("metafile") and e["file"].startswith("mods/")]
+        self.assertTrue(approved,"No approved pins")
+        self.assertCountEqual(approved,indexed,"Pinned register and effective mod index differ")
+        # Exercise the real assembly reader, but derive expected identities independently.
+        expected=[tomllib.loads((root/p).read_text())["filename"] for p in approved]
+        actual=[m["filename"] for m,_ in pins(root)]
+        self.assertCountEqual(expected,actual,"Assembly reader omits or adds a pinned JAR")
