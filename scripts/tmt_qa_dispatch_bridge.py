@@ -81,11 +81,21 @@ def query(path, **fields):
 def live_comment(api, event, now):
     c = event["comment"]
     current = api(f"issues/comments/{c['id']}")
-    if (current.get("id") != c["id"] or current.get("body") != c["body"]
-        or current.get("updated_at") != current.get("created_at")
-        or current.get("author_association") not in ASSOCIATIONS or not owner(current.get("user", {}))
-        or current.get("issue_url") != f"https://api.github.com/repos/{REPO}/issues/{ISSUE}"):
-        raise Refused("Comment was changed, removed or has incorrect provenance")
+    # The created-event is already authenticated against the specific human,
+    # repository, organization and issue IDs. A live API representation may
+    # differ in association/canonical namespace after an ownership transfer.
+    # Do not use either as a substitute for the exact author or issue identity.
+    valid_urls = {f"https://api.github.com/repos/{REPO}/issues/{ISSUE}".casefold(),
+                  f"https://api.github.com/repos/heatwaveqc/Too-Much-Tech-Modpack/issues/{ISSUE}".casefold()}
+    checks = {
+        "comment-id": current.get("id") == c["id"],
+        "comment-body": current.get("body") == c["body"],
+        "original-timestamp": current.get("updated_at") == current.get("created_at"),
+        "exact-author": owner(current.get("user", {})),
+        "issue-url": str(current.get("issue_url", "")).casefold() in valid_urls,
+    }
+    failed = [key for key, ok in checks.items() if not ok]
+    if failed: raise Refused("Live comment provenance failed: " + ", ".join(failed))
     timestamp = dt.datetime.fromisoformat(current["created_at"].replace("Z","+00:00"))
     if not dt.timedelta(0) <= now - timestamp <= dt.timedelta(minutes=30):
         raise Refused("Request expired; obtain fresh owner approval, no retry")
