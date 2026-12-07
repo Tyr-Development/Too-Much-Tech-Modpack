@@ -1,6 +1,6 @@
 # Verified repository settings
 
-Post-transfer readback during [#42 / PR #50](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50), December 6, 2026 America/Phoenix. Public repository ID 1465876972, organization ID 365746652, admin connector access verified. Previous personal-account settings mirror preserved in immutable main snapshot [ab035cd](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/blob/ab035cdfe8f7890863edb3ba00ceded0afb57d9c/docs/repository-settings.md). Prior secret-presence/Actions policy observations are historical, not fresh post-transfer verification. Admin API for Actions variables/secrets/settings inaccessible via connector; owner/Codex must verify presence and settings (never values). No administrator write performed. Custom controller explicitly suspended pending native queue acceptance; do not reuse old grants.
+Owner-local administrator readback 2026-12-07T03:31:33.520970+00:00 under [#42](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959), repository ID 1465876972 / organization ID 365746652. Owner explicitly authorized these settings changes. Custom executor is disabled; native merge queue is configured only on test/full-integration. Queue-admission acceptance remains outstanding with the existing TMT vertical; no PR was admitted by this administration. Secret presence is metadata only; CurseForge provider authentication was not tested.
 
 <!-- tyr-settings:begin -->
 ```json
@@ -11,40 +11,103 @@ Post-transfer readback during [#42 / PR #50](https://github.com/Tyr-Development/
     "repository.allow_auto_merge": {
       "kind": "nonsecret",
       "value": false,
-      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50",
-      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50",
-      "verified_at": "2026-12-07T02:56:00Z",
-      "verified_by": "TMT integration vertical (GitHub API readback)",
-      "workstream": "#42 organization migration"
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "verified_at": "2026-12-07T03:31:33.520970+00:00",
+      "verified_by": "heatwaveqc / owner-local Codex",
+      "workstream": "#42 organization migration settings"
     },
     "repository.allow_merge_commit": {
       "kind": "nonsecret",
       "value": true,
-      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50",
-      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50",
-      "verified_at": "2026-12-07T02:56:00Z",
-      "verified_by": "TMT integration vertical (GitHub API readback)",
-      "workstream": "#42 organization migration"
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "verified_at": "2026-12-07T03:31:33.520970+00:00",
+      "verified_by": "heatwaveqc / owner-local Codex",
+      "workstream": "#42 organization migration settings"
     },
     "repository.delete_branch_on_merge": {
       "kind": "nonsecret",
       "value": false,
-      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50",
-      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/pull/50",
-      "verified_at": "2026-12-07T02:56:00Z",
-      "verified_by": "TMT integration vertical (GitHub API readback)",
-      "workstream": "#42 organization migration"
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "verified_at": "2026-12-07T03:31:33.520970+00:00",
+      "verified_by": "heatwaveqc / owner-local Codex",
+      "workstream": "#42 organization migration settings"
+    },
+    "actions.setting.allowed_actions": {
+      "kind": "nonsecret",
+      "value": "selected",
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "verified_at": "2026-12-07T03:31:33.520970+00:00",
+      "verified_by": "heatwaveqc / owner-local Codex",
+      "workstream": "#42 organization migration settings"
+    },
+    "actions.setting.github_owned_allowed": {
+      "kind": "nonsecret",
+      "value": true,
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "verified_at": "2026-12-07T03:31:33.520970+00:00",
+      "verified_by": "heatwaveqc / owner-local Codex",
+      "workstream": "#42 organization migration settings"
+    },
+    "actions.setting.verified_allowed": {
+      "kind": "nonsecret",
+      "value": false,
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "verified_at": "2026-12-07T03:31:33.520970+00:00",
+      "verified_by": "heatwaveqc / owner-local Codex",
+      "workstream": "#42 organization migration settings"
+    },
+    "actions.setting.default_workflow_permissions": {
+      "kind": "nonsecret",
+      "value": "read",
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "verified_at": "2026-12-07T03:31:33.520970+00:00",
+      "verified_by": "heatwaveqc / owner-local Codex",
+      "workstream": "#42 organization migration settings"
+    },
+    "actions.setting.can_approve_pull_request_reviews": {
+      "kind": "nonsecret",
+      "value": false,
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "verified_at": "2026-12-07T03:31:33.520970+00:00",
+      "verified_by": "heatwaveqc / owner-local Codex",
+      "workstream": "#42 organization migration settings"
+    },
+    "actions.variable.TYR_NATIVE_INTEGRATION_ENABLED": {
+      "kind": "nonsecret",
+      "value": "false",
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "verified_at": "2026-12-07T03:31:33.520970+00:00",
+      "verified_by": "heatwaveqc / owner-local Codex",
+      "workstream": "#42 organization migration settings"
+    },
+    "actions.secret.CURSEFORGE_API_KEY": {
+      "kind": "secret-presence",
+      "value": true,
+      "authorization": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "evidence": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/42#issuecomment-7470880959",
+      "verified_at": "2026-12-07T03:31:33.520970+00:00",
+      "verified_by": "heatwaveqc / owner-local Codex",
+      "workstream": "#42 organization migration settings"
     }
   }
 }
 ```
 <!-- tyr-settings:end -->
 
-## Current permanent native rules
+## Permanent native rules — verified live
 
 ### Protect main — 28846477
 
-Enforcement: active; bypass actors: 0; target: {"exclude":[],"include":["refs/heads/main"]}. Verified via [ruleset](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/rules/28846477).
+Active, no bypass actors. Exact target: `refs/heads/main`. [Live rules](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/rules/28846477).
 
 ```json
 [
@@ -93,7 +156,7 @@ Enforcement: active; bypass actors: 0; target: {"exclude":[],"include":["refs/he
 
 ### Protect test/full-integration — 28846484
 
-Enforcement: active; bypass actors: 0; target: {"exclude":[],"include":["refs/heads/test/full-integration"]}. Verified via [ruleset](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/rules/28846484).
+Active, no bypass actors. Exact target: `refs/heads/test/full-integration`. [Live rules](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/rules/28846484).
 
 ```json
 [
@@ -136,8 +199,24 @@ Enforcement: active; bypass actors: 0; target: {"exclude":[],"include":["refs/he
         }
       ]
     }
+  },
+  {
+    "type": "merge_queue",
+    "parameters": {
+      "merge_method": "MERGE",
+      "max_entries_to_build": 2,
+      "min_entries_to_merge": 1,
+      "max_entries_to_merge": 2,
+      "min_entries_to_merge_wait_minutes": 0,
+      "grouping_strategy": "ALLGREEN",
+      "check_response_timeout_minutes": 10
+    }
   }
 ]
 ```
 
-Native merge queue is not configured in either ruleset as of this readback. Do not enable until CI migration is integrated and the queue-admission plan is reviewed. Owner must verify organization Actions permissions, selected allowed workflows (including existing shared Standards caller), and CurseForge secret presence/authentication before affected operations.
+## Actions and authority
+
+Actions policy remains selected, with GitHub-owned actions allowed, verified third-party actions disabled, and explicit allowed patterns empty. Every current `uses` reference on both permanent refs is GitHub-owned. A future cross-owner reusable workflow must receive its own scoped policy review; no broad allowance was introduced to restore suspended callers. Default workflow token remains read-only and cannot approve PRs. Repository auto-merge remains disabled and deliberate merged-head retention remains enabled (`delete_branch_on_merge=false`).
+
+Native queue parameters: MERGE, build concurrency 2, min/max merge group 1/2, ALLGREEN, minimum group-size wait 0 minutes, check response timeout 10 minutes. Existing strict required GitHub Actions app 15368 context, PR rules, no bypass, deletion and non-fast-forward protections are retained. Main has no merge-queue requirement. No queued PR admission, custom executor activation, build, release or runtime acceptance follows from this configuration. Existing #42 admission and negative-case testing remains required.
