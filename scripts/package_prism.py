@@ -10,7 +10,7 @@ def main(bootstrap,target,commit):
     target=Path(target);target.mkdir(parents=True,exist_ok=False)
     mc=target/"minecraft";mc.mkdir()
     p=tomllib.loads((ROOT/"pack.toml").read_text());vers=p["versions"]
-    (target/"instance.cfg").write_text('[General]\nInstanceType=OneSix\nname=Too Much Tech - Experimental Sandbox\nOverrideCommands=true\nPreLaunchCommand="$INST_JAVA" -jar packwiz-installer-bootstrap.jar -s client https://raw.githubusercontent.com/heatwaveqc/Too-Much-Tech-Modpack/'+commit+'/pack.toml\nOverrideMemory=true\nMinMemAlloc=2048\nMaxMemAlloc=8192\n')
+    (target/"instance.cfg").write_text('[General]\nInstanceType=OneSix\nname=Too Much Tech - Experimental Sandbox\nOverrideCommands=true\nPreLaunchCommand="$INST_JAVA" -jar packwiz-installer-bootstrap.jar -s client https://raw.githubusercontent.com/Tyr-Development/Too-Much-Tech-Modpack/'+commit+'/pack.toml\nOverrideMemory=true\nMinMemAlloc=2048\nMaxMemAlloc=8192\n')
     (target/"mmc-pack.json").write_text(json.dumps({"formatVersion":1,"components":[{"uid":"net.minecraft","version":vers["minecraft"],"important":True},{"uid":"net.neoforged","version":vers["neoforge"]}]},indent=2))
     (mc/"packwiz-installer-bootstrap.jar").write_bytes(b)
     mods=[{"filename":m["filename"],"side":m["side"],"hash":m["download"]["hash"],"hash_format":m["download"]["hash-format"]} for m,_ in pins(ROOT) if m["side"] in {"both","client"}]

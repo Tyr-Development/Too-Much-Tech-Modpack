@@ -23,7 +23,7 @@ permissions:
   contents: read
 jobs:
   smoke:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.approve_smoke == true && github.ref == 'refs/heads/test/full-integration' && github.run_attempt == 1 && (github.actor_id == '22598785' || inputs.request_nonce != '') }}
+    if: ${{ github.repository == 'Tyr-Development/Too-Much-Tech-Modpack' && github.repository_id == '1465876972' && github.repository_owner_id == '365746652' && github.event_name == 'workflow_dispatch' && inputs.approve_smoke == true && github.ref == 'refs/heads/test/full-integration' && github.run_attempt == 1 && (github.actor_id == '22598785' || inputs.request_nonce != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
