@@ -15,6 +15,8 @@ This ledger separates confirmed owner direction, bootstrap technical assumptions
 | TMT-0009 | 2026-11-20 | Owner-directed | Sister-project development policy | Adopt the mature TMM governance, frozen donor, QA, build authorization, branch hygiene, inclusion and quest-teaching methods; adapt to TMT without copying magic-only gameplay or old command consoles. See [parity map](SISTER-PROJECT-PARITY.md). |
 | TMT-0010 | 2026-11-20 | Bootstrap process | Safe reporting | A read-only daily branch inventory and PR collision advisory is permitted; no automatic branch deletion or full build authorization. |
 | TMT-0011 | 2026-11-28 | Owner-directed | Ohm and the Resistance | Ohm (they/them), last human-friendly AI and Resistance leader, is the cheerful, supportive quest-book narrator and companion throughout TMT. Humanity-first allegiance, escalating Resistance enforcement, unique destructible Ohm Base on Earth, global quest-book shutdown on Ohm's destruction, and first-Murderbot advancement are approved alongside the opening quest, narrative arc and no-betrayal rule: [narrative canon](NARRATIVE.md). |
+| TMT-AI-20261222 | 2026-12-22 | Owner-directed | Electrical names | Use electrical terms and puns for all AIs. Hurts created the cyberzombies. Jewel and Watt are examples with open roles. The alien swarm bioweapon is the Erg. See [AI names and the Erg](NARRATIVE.md#ai-names-and-the-erg). |
+| TMT-WORLD-20261222 | 2026-12-22 | Owner clarification | Origins and resettlement | Earth, the Moon, Orbit, and Mars are planned starts. Other origins remain open. Reserve Eden for the optional route to rebuild society there. See [starting locations and Eden](NARRATIVE.md#starting-locations-and-eden). |
 
 ### TMT-0011 — rationale and follow-up
 

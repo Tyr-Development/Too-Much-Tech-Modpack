@@ -1,6 +1,21 @@
 # Too Much Tech — Ohm and the Resistance
 
-**Status: owner-approved narrative canon, 2026-11-28.** See [decision ledger](DECISIONS.md). This is a narrative and quest-authoring specification, not evidence of implemented quests or an approved runtime architecture.
+**Owner-approved narrative canon, updated 2026-12-22.** See [decision ledger](DECISIONS.md). This is a narrative and quest-authoring specification, not evidence of implemented quests or an approved runtime architecture.
+
+## AI names and the Erg
+
+Give every AI a name drawn from electrical terminology. Puns and phonetic spellings are encouraged. Keep the joke in the name even when the consequences are deadly serious.
+
+| Name | Wordplay | Story role |
+| --- | --- | --- |
+| Ohm | The ohm measures electrical resistance. | Leads the Resistance. |
+| Hurts | Hertz measures frequency. | The rogue AI that created Earth’s cyberzombies. |
+| Jewel | Joule, a unit of energy. | Available for a future AI. |
+| Watt | Watt, a unit of power. | Available for a future AI. |
+
+**The Erg** is the alien swarm bioweapon. The name plays on *erg*, a unit of energy, and the sound of *Zerg*, the inspiration for the swarm. Use “the Erg” for the weapon itself. Its creator remains unspecified.
+
+See [the rogue AI campaign](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/63) and [cyberzombie behavior](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/46) for encounter design.
 
 ## Ohm
 
@@ -16,7 +31,13 @@ Civilization on Earth has collapsed amid a plague of cyborg zombies; other AIs h
 - Playfully sarcastic, especially about hostile AIs, dubious engineering decisions and Minecraft physics; never belittle the player.
 - Encourage, teach and collaborate. Keep actionable instructions accurate and clear; narrative flavor must not obscure quest requirements.
 - **Ohm is never secretly evil.** No inevitable betrayal, hidden sinister directive, or manipulation of humanity for its own good. Their friendship and loyalty are genuine.
-- Use Ohm as the consistent narrative voice across the quest book and across supported starting scenarios. Earth, lunar and space-station starts are narrative possibilities; this decision does not lock their technical implementation.
+- Keep Ohm’s voice consistent across all starting scenarios.
+
+## Starting locations and Eden
+
+The planned starts include **Earth, the Moon, Orbit, and Mars**. Other starts remain open. Write the opening for the player’s actual location. A survivor already in orbit has different immediate problems from someone surrounded by cyberzombies on Earth.
+
+**Eden is an optional destination where players can rebuild society.** Leave it out of the starting choices. Players can pursue other futures for humanity without settling there.
 
 ## Opening quest — Ohm, Sweet Ohm
 
@@ -32,7 +53,7 @@ Civilization on Earth has collapsed amid a plague of cyborg zombies; other AIs h
 >
 > Let's get to work!
 
-This is the approved opening voice and dialogue for the ruined-Earth premise. If alternate starts are implemented, adapt location-specific phrasing while preserving Ohm's identity and tone.
+This opening assumes a start on ruined Earth. Adapt the local details for the Moon, Orbit, and Mars while preserving Ohm’s identity and tone.
 
 ## Narrative progression
 
@@ -41,8 +62,8 @@ This is the approved opening voice and dialogue for the ruined-Earth premise. If
 | Survival | Keep humanity alive |
 | Industrialization | Rebuild manufacturing capabilities |
 | Cybernetics | Reclaim technology from humanity's enemies |
-| Spaceflight | Escape Earth |
-| Hope | Establish a new civilization |
+| Spaceflight | Escape Earth or establish travel between worlds, depending on the start |
+| Hope | Help humanity rebuild, including the option to settle Eden |
 | Advanced technology | Surpass the machines that destroyed Earth |
 | Endgame | Give humanity control of its own destiny |
 
