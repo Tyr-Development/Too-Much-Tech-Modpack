@@ -1,4 +1,18 @@
 {
   "schema_version": 1,
-  "features": []
+  "features": [
+    {
+      "id": "modular-equipment",
+      "title": "Hexa Tinkers port and Silent Gear",
+      "status": "pending",
+      "workstream": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/1",
+      "decision": "TMT-0038",
+      "pins": [
+        "hexa-tinkers-construct-unofficial-port",
+        "silent-gear",
+        "dep-silent-lib"
+      ],
+      "reason": "Check both mods together on client and server. Cast a part with Create brass, craft and repair a Silent Gear tool, then reconnect and verify both items. Check slime island generation against the intended dimension rules."
+    }
+  ]
 }
