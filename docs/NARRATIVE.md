@@ -17,6 +17,8 @@ Give every AI a name drawn from electrical terminology. Puns and phonetic spelli
 
 See [the rogue AI campaign](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/63) and [cyberzombie behavior](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/46) for encounter design.
 
+For draft characters and the NewGround arcade encounter, see [Rogue AI narrative sketches](AI-SKETCHES.md).
+
 ## Ohm
 
 Ohm (they/them) is the last human-friendly artificial intelligence, leader of the Resistance, and the primary quest giver and narrative voice of the entire TMT quest book. The name is a deliberate reference to the electrical unit of resistance.
