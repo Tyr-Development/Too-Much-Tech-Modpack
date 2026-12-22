@@ -924,3 +924,18 @@ metafile = true
 file = "mods/dep-kambrik.pw.toml"
 hash = "8a5e76693f22343bb2306011ad8018337971256a6f3b25cb03680b1d7d7470c1"
 metafile = true
+
+[[files]]
+file = "mods/dep-silent-lib.pw.toml"
+hash = "549fdd0b22458eb902c5a0be2ee353f085cab09ebecdfd37f029e07d708a3e5b"
+metafile = true
+
+[[files]]
+file = "mods/hexa-tinkers-construct-unofficial-port.pw.toml"
+hash = "08bc71c7d7f3c8f22a9e1828acde4e217cc11c474875b0793c5aa7de6214d413"
+metafile = true
+
+[[files]]
+file = "mods/silent-gear.pw.toml"
+hash = "f8683d5a427d34c5326e1201b3734bf69ad87dabe277b09b13ee36216a605760"
+metafile = true
