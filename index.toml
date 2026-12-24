@@ -949,3 +949,33 @@ metafile = true
 file = "mods/advancedae.pw.toml"
 hash = "1970787ad2a3cece55815b0032f5af9bb8978b2ea02248fce0db4d60d32785e1"
 metafile = true
+
+[[files]]
+file = "mods/dep-glodium.pw.toml"
+hash = "445663ef4e9dbcd9c03b9e3b2216c19a51832914dd6888ef8158e7a5fa37814f"
+metafile = true
+
+[[files]]
+file = "mods/extendedae.pw.toml"
+hash = "4ab3dcd6be6fd6b0f4b253292b1f7fbca26d6a4774eea2bab5703f78293c14d1"
+metafile = true
+
+[[files]]
+file = "mods/ae2wtlib.pw.toml"
+hash = "7eee3c7c6e9f46996ec5518283ec2a9ed5eebb035a4b705c3e2e3b2b694b51c2"
+metafile = true
+
+[[files]]
+file = "mods/applied-mekanistics.pw.toml"
+hash = "0a4dc35675322bea069e0ecc24309d5f35a0f80ee88fbc0caf1d66eb2dd625c2"
+metafile = true
+
+[[files]]
+file = "mods/megacells.pw.toml"
+hash = "11614d9056d1036e1014842751053a4bc872eb754a04994eb9a426235afa2ce2"
+metafile = true
+
+[[files]]
+file = "mods/applied-flux.pw.toml"
+hash = "2fc77b05c506abd4dcb78fd19c744b9d3850ce08afbc30fcee30bc7346e84e1b"
+metafile = true

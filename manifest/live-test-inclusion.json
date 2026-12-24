@@ -25,6 +25,22 @@
         "advancedae"
       ],
       "reason": "Check client and dedicated server startup, MI ores in new chunks and a steam drill. Link a wireless crafting terminal to AE2. Equip each Quantum set separately, test damage and ME access, then reconnect and check equipment state."
+    },
+    {
+      "id": "ae2-expansion",
+      "title": "AE2 automation, wireless access, chemical and energy storage",
+      "status": "pending",
+      "workstream": "https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/1",
+      "decision": "TMT-0040",
+      "pins": [
+        "dep-glodium",
+        "extendedae",
+        "ae2wtlib",
+        "applied-mekanistics",
+        "megacells",
+        "applied-flux"
+      ],
+      "reason": "Boot both sides and verify shared wireless API selection. Check Quantum Unit ingredients, pattern encoding, universal terminal range with and without a linked bridge, MEGA crafting, chemical storage and FE transfer. Reconnect and check retained contents."
     }
   ]
 }

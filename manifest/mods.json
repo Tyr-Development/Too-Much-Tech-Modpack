@@ -7957,6 +7957,291 @@
       ],
       "runtime_tested": false,
       "distribution_review_pending": false
+    },
+    {
+      "id": "dep-glodium",
+      "name": "Glodium",
+      "status": "pinned",
+      "project_url": "https://modrinth.com/mod/glodium/version/pfbmdJ3b",
+      "category": "required-library",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "selection_source": "Required dependency for TMT-0040",
+      "notes": "Required by ExtendedAE and Applied Flux.",
+      "mod_id": "glodium",
+      "release_channel": "release",
+      "review_date": "2026-12-23",
+      "pin_evidence": "https://api.modrinth.com/v2/version/pfbmdJ3b",
+      "packwiz_installed": true,
+      "packwiz_file": "mods/dep-glodium.pw.toml",
+      "version": "1.21-2.2-neoforge",
+      "provider_project_id": "UhW5uCKw",
+      "provider_version_id": "pfbmdJ3b",
+      "provider_license": "MIT",
+      "declared_dependencies": [],
+      "runtime_tested": false,
+      "distribution_review_pending": false
+    },
+    {
+      "id": "extendedae",
+      "name": "ExtendedAE",
+      "status": "pinned",
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/ex-pattern-provider/files/9884657",
+      "category": "tech",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "selection_source": "Owner decision TMT-0040, 2026-12-23",
+      "notes": "Requires AE2, GuideME and Glodium. Shares the nested wireless API with AdvancedAE and AE2WTLib. Check the alternate AdvancedAE Quantum Unit recipe.",
+      "mod_id": "extendedae",
+      "release_channel": "release",
+      "review_date": "2026-12-23",
+      "pin_evidence": "https://www.curseforge.com/minecraft/mc-mods/ex-pattern-provider/files/9884657",
+      "packwiz_installed": true,
+      "packwiz_file": "mods/extendedae.pw.toml",
+      "version": "1.21-2.2.44-neoforge",
+      "provider_project_id": 892005,
+      "provider_file_id": 9884657,
+      "provider_license": "LGPL-3.0",
+      "declared_dependencies": [
+        {
+          "modId": "neoforge",
+          "type": "REQUIRED",
+          "versionRange": "[21.1.243,)"
+        },
+        {
+          "modId": "minecraft",
+          "type": "REQUIRED",
+          "versionRange": "[1.21.1,)"
+        },
+        {
+          "modId": "ae2",
+          "type": "REQUIRED",
+          "versionRange": "[19.2.8,)"
+        },
+        {
+          "modId": "guideme",
+          "type": "REQUIRED",
+          "versionRange": "*"
+        },
+        {
+          "modId": "glodium",
+          "type": "REQUIRED",
+          "versionRange": "[1.21-2.0-neoforge,)"
+        },
+        {
+          "modId": "ae2wtlib_api",
+          "type": "REQUIRED",
+          "versionRange": "*"
+        },
+        {
+          "modId": "ae2wtlib",
+          "type": "OPTIONAL",
+          "versionRange": "[19.2.0,)"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false
+    },
+    {
+      "id": "ae2wtlib",
+      "name": "Applied Energistics 2 Wireless Terminals",
+      "status": "pinned",
+      "project_url": "https://modrinth.com/mod/applied-energistics-2-wireless-terminals/version/2qu7ZbnL",
+      "category": "tech",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "selection_source": "Owner decision TMT-0040, 2026-12-23",
+      "notes": "Supplies the shared AE2WTLib API 19.6.1 and adds universal terminals and Quantum Bridge Cards.",
+      "mod_id": "ae2wtlib",
+      "release_channel": "release",
+      "review_date": "2026-12-23",
+      "pin_evidence": "https://api.modrinth.com/v2/version/2qu7ZbnL",
+      "packwiz_installed": true,
+      "packwiz_file": "mods/ae2wtlib.pw.toml",
+      "version": "19.6.1",
+      "provider_project_id": "pNabrMMw",
+      "provider_version_id": "2qu7ZbnL",
+      "provider_license": "MIT",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "XxWD5pD3",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false
+    },
+    {
+      "id": "applied-mekanistics",
+      "name": "Applied Mekanistics",
+      "status": "pinned",
+      "project_url": "https://modrinth.com/mod/applied-mekanistics/version/TpUCzFaW",
+      "category": "tech",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "selection_source": "Owner decision TMT-0040, 2026-12-23",
+      "notes": "Requires Mekanism and AE2. Verify chemical routing and storage.",
+      "mod_id": "appmek",
+      "release_channel": "release",
+      "review_date": "2026-12-23",
+      "pin_evidence": "https://api.modrinth.com/v2/version/TpUCzFaW",
+      "packwiz_installed": true,
+      "packwiz_file": "mods/applied-mekanistics.pw.toml",
+      "version": "1.6.3",
+      "provider_project_id": "IiATswDj",
+      "provider_version_id": "TpUCzFaW",
+      "provider_license": "LGPL-3.0-only",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ce6I4WUE",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "XxWD5pD3",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false
+    },
+    {
+      "id": "megacells",
+      "name": "MEGA Cells",
+      "status": "pinned",
+      "project_url": "https://modrinth.com/mod/mega/version/RPG4EriK",
+      "category": "tech",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "selection_source": "Owner decision TMT-0040, 2026-12-23",
+      "notes": "Test high-capacity item and chemical cells with AE2 and Applied Mekanistics.",
+      "mod_id": "megacells",
+      "release_channel": "release",
+      "review_date": "2026-12-23",
+      "pin_evidence": "https://api.modrinth.com/v2/version/RPG4EriK",
+      "packwiz_installed": true,
+      "packwiz_file": "mods/megacells.pw.toml",
+      "version": "4.11.0",
+      "provider_project_id": "jjuIRIVr",
+      "provider_version_id": "RPG4EriK",
+      "provider_license": "LGPL-3.0-only",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "545hUrw9",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "IJI3QuK8",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "XxWD5pD3",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "SyKS54UY",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "pNabrMMw",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "oMgZ004U",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "IiATswDj",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "yKwUnZCV",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false
+    },
+    {
+      "id": "applied-flux",
+      "name": "Applied Flux",
+      "status": "pinned",
+      "project_url": "https://www.curseforge.com/minecraft/mc-mods/applied-flux/files/10326147",
+      "category": "tech",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "selection_source": "Owner decision TMT-0040, 2026-12-23",
+      "notes": "Requires AE2, Glodium and GuideME. Check FE transfer with the installed optional integrations.",
+      "mod_id": "appflux",
+      "release_channel": "release",
+      "review_date": "2026-12-23",
+      "pin_evidence": "https://www.curseforge.com/minecraft/mc-mods/applied-flux/files/10326147",
+      "packwiz_installed": true,
+      "packwiz_file": "mods/applied-flux.pw.toml",
+      "version": "1.21-2.2.1-neoforge",
+      "provider_project_id": 965012,
+      "provider_file_id": 10326147,
+      "provider_license": "LGPL-3.0",
+      "declared_dependencies": [
+        {
+          "modId": "neoforge",
+          "type": "REQUIRED",
+          "versionRange": "[21.1.113,)"
+        },
+        {
+          "modId": "minecraft",
+          "type": "REQUIRED",
+          "versionRange": "1.21.1"
+        },
+        {
+          "modId": "ae2",
+          "type": "REQUIRED",
+          "versionRange": "[19.2.2-beta,)"
+        },
+        {
+          "modId": "guideme",
+          "type": "REQUIRED",
+          "versionRange": "*"
+        },
+        {
+          "modId": "glodium",
+          "type": "REQUIRED",
+          "versionRange": "[1.21-2.0-neoforge,)"
+        },
+        {
+          "modId": "mekanism",
+          "type": "OPTIONAL",
+          "versionRange": "[10.6.6,)"
+        },
+        {
+          "modId": "modern_industrialization",
+          "type": "OPTIONAL",
+          "versionRange": "[2.3.2,)"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false
     }
   ],
   "target_intake": {

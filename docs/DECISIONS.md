@@ -67,3 +67,9 @@ Include both [Hexa’s unofficial Tinkers port](https://modrinth.com/mod/hexa-ti
 Pin [Modern Industrialization 2.5.14](https://modrinth.com/mod/modern-industrialization/version/RlOkEiCK) and [AdvancedAE 1.6.12-1.21.1](https://modrinth.com/mod/advancedae/version/ablTMAjP) for NeoForge 1.21.1. Both add Quantum equipment. Progression gates remain open.
 
 The existing AE2 19.2.20 pin already provides the [Wireless Crafting Terminal](https://guide.appliedenergistics.org/1.21.1/items-blocks-machines/wireless_terminals/) (`ae2:wireless_crafting_terminal`). ExtendedAE and AE2 Wireless Terminals remain candidates.
+
+### TMT-0040 — AE2 expansion (owner-directed, 2026-12-23)
+
+Make AE2 a powerful industrial automation option. Include [ExtendedAE](https://www.curseforge.com/minecraft/mc-mods/ex-pattern-provider/files/9884657), [AE2 Wireless Terminals](https://modrinth.com/mod/applied-energistics-2-wireless-terminals/version/2qu7ZbnL), [Applied Mekanistics](https://modrinth.com/mod/applied-mekanistics/version/TpUCzFaW), [MEGA Cells](https://modrinth.com/mod/mega/version/RPG4EriK) and [Applied Flux](https://www.curseforge.com/minecraft/mc-mods/applied-flux/files/10326147). ExtendedAE and Applied Flux require [Glodium](https://modrinth.com/mod/glodium/version/pfbmdJ3b).
+
+The [material and machine survey](research/TECH-GATES-2026-12-23.md) and [equipment survey](research/EQUIPMENT-2026-12-23.md) inform the tech tree. Tier assignments, recipe changes and planetary resource restrictions remain open.
