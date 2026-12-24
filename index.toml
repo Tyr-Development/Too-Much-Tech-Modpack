@@ -939,3 +939,13 @@ metafile = true
 file = "mods/silent-gear.pw.toml"
 hash = "f8683d5a427d34c5326e1201b3734bf69ad87dabe277b09b13ee36216a605760"
 metafile = true
+
+[[files]]
+file = "mods/modern-industrialization.pw.toml"
+hash = "e04b277fe79c823c6986ceb07206fd8331ba84f4660bd1c667034f91b2835bd1"
+metafile = true
+
+[[files]]
+file = "mods/advancedae.pw.toml"
+hash = "1970787ad2a3cece55815b0032f5af9bb8978b2ea02248fce0db4d60d32785e1"
+metafile = true

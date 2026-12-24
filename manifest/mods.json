@@ -7865,6 +7865,98 @@
       "selection_source": "Owner-approved Embeddium replacement following client incompatibility with Veil",
       "notes": "Exact TMM donor a9ccb9783ba0c2677f9b68cff414aebcff5bccec; TMM #507, audit 45543055707. Veil 4.5.2 supports 0.8.13; separate Sodium Veil Fix targets 0.8.14 beta, so not included. Client runtime pending.",
       "runtime_tested": false
+    },
+    {
+      "id": "modern-industrialization",
+      "name": "Modern Industrialization",
+      "status": "pinned",
+      "project_url": "https://modrinth.com/mod/modern-industrialization/version/RlOkEiCK",
+      "category": "tech",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "selection_source": "Owner decision TMT-0039, 2026-12-23",
+      "notes": "GuideME 21.1.22 satisfies the minimum of 21.1.19. GrandPower 3.0.0 is bundled. Check ore generation and overlapping metals in new chunks.",
+      "mod_id": "modern_industrialization",
+      "release_channel": "release",
+      "review_date": "2026-12-23",
+      "pin_evidence": "https://api.modrinth.com/v2/version/RlOkEiCK",
+      "packwiz_installed": true,
+      "packwiz_file": "mods/modern-industrialization.pw.toml",
+      "version": "2.5.14",
+      "provider_project_id": "Gov5Dboq",
+      "provider_version_id": "RlOkEiCK",
+      "provider_license": "MIT",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "Ck4E7v7R",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "u6dRKJwZ",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "fRiHVvU7",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "nfn13YXA",
+          "file_name": null,
+          "dependency_type": "optional"
+        },
+        {
+          "version_id": null,
+          "project_id": "nvQzSEkH",
+          "file_name": null,
+          "dependency_type": "optional"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false
+    },
+    {
+      "id": "advancedae",
+      "name": "AdvancedAE",
+      "status": "pinned",
+      "project_url": "https://modrinth.com/mod/advancedae/version/ablTMAjP",
+      "category": "tech",
+      "targeted_inclusion": true,
+      "selection_state": "targeted",
+      "selection_source": "Owner decision TMT-0039, 2026-12-23",
+      "notes": "Requires AE2 19.2.16+ and GeckoLib 4.8.2+. Bundles AE2 Addon Lib and the wireless terminal API. The full AE2WTLib mod is optional.",
+      "mod_id": "advanced_ae",
+      "release_channel": "release",
+      "review_date": "2026-12-23",
+      "pin_evidence": "https://api.modrinth.com/v2/version/ablTMAjP",
+      "packwiz_installed": true,
+      "packwiz_file": "mods/advancedae.pw.toml",
+      "version": "1.6.12-1.21.1",
+      "provider_project_id": "rxYaglEe",
+      "provider_version_id": "ablTMAjP",
+      "provider_license": "LGPL-3.0-or-later",
+      "declared_dependencies": [
+        {
+          "version_id": null,
+          "project_id": "XxWD5pD3",
+          "file_name": null,
+          "dependency_type": "required"
+        },
+        {
+          "version_id": null,
+          "project_id": "8BmcQJ2H",
+          "file_name": null,
+          "dependency_type": "required"
+        }
+      ],
+      "runtime_tested": false,
+      "distribution_review_pending": false
     }
   ],
   "target_intake": {
