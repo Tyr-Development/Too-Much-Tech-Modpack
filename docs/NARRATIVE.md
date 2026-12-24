@@ -37,7 +37,7 @@ Civilization on Earth has collapsed amid a plague of cyborg zombies; other AIs h
 
 ## Starting locations and Eden
 
-The planned starts include **Earth, the Moon, Orbit, and Mars**. Other starts remain open. Write the opening for the player’s actual location. A survivor already in orbit has different immediate problems from someone surrounded by cyberzombies on Earth.
+**Earth is The Lost Cities dimension and the default starting location.** The Moon, Orbit and Mars are planned alternatives. Other starts remain open. Write the opening for the player’s actual location. A survivor already in orbit has different immediate problems from someone surrounded by cyberzombies on Earth.
 
 **Eden is an optional destination where players can rebuild society.** Leave it out of the starting choices. Players can pursue other futures for humanity without settling there.
 
@@ -56,6 +56,14 @@ The planned starts include **Earth, the Moon, Orbit, and Mars**. Other starts re
 > Let's get to work!
 
 This opening assumes a start on ruined Earth. Adapt the local details for the Moon, Orbit, and Mars while preserving Ohm’s identity and tone.
+
+## Ohm Safety Advisory #17
+
+On Earth, skeleton snipers favor rooftops and upper floors. Their scopes glint before they fire. Use this [numbered advisory](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/46) to teach players what that flash means.
+
+> If you see a small, bright reflection in a distant window, please take cover immediately. Skeletons have excellent aim, unlimited patience, and no respiratory movement to compensate for.
+
+See [Earth skeleton snipers](https://github.com/Tyr-Development/Too-Much-Tech-Modpack/issues/69) for the encounter and gameplay checks.
 
 ## Narrative progression
 
