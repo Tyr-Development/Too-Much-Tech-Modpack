@@ -61,3 +61,9 @@ See [DESIGN.md](DESIGN.md) for the specific choices awaiting discussion.
 ### TMT-0038 — Modular equipment (owner-directed, 2026-12-22)
 
 Include both [Hexa’s unofficial Tinkers port](https://modrinth.com/mod/hexa-tinkers-construct-unofficial-port/version/SbT1iise) for foundry work and [Silent Gear](https://modrinth.com/mod/silent-gear/version/B99TbkEG) for modular equipment. The port registers as Modern Foundry. Silent Gear requires [Silent Lib](https://modrinth.com/mod/silent-lib/version/xavD8Lt3). This decision covers the pins only. Recipe and progression changes remain open.
+
+### TMT-0039 — Modern Industrialization and AdvancedAE (owner-directed, 2026-12-23)
+
+Pin [Modern Industrialization 2.5.14](https://modrinth.com/mod/modern-industrialization/version/RlOkEiCK) and [AdvancedAE 1.6.12-1.21.1](https://modrinth.com/mod/advancedae/version/ablTMAjP) for NeoForge 1.21.1. Both add Quantum equipment. Progression gates remain open.
+
+The existing AE2 19.2.20 pin already provides the [Wireless Crafting Terminal](https://guide.appliedenergistics.org/1.21.1/items-blocks-machines/wireless_terminals/) (`ae2:wireless_crafting_terminal`). ExtendedAE and AE2 Wireless Terminals remain candidates.
